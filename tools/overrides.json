@@ -1,4 +1,38 @@
 {
+  "115-2-L22-Q39": {
+    "stemLayout": {
+      "1": [{"code": "import numpy as np\n\na = np.array([1, 0, 1])\nb = np.array([1, 1, 1])\ncos = a.dot(b) / (np.linalg.norm(a) * np.linalg.norm(b))\nprint(round(cos, 3))"}]
+    }
+  },
+  "115-2-L22-Q40": {
+    "stemLayout": {
+      "2": [
+        {"table": [["user_id", "plan"], ["U1", "標準"], ["U2", "進階"], ["U3", "標準"], ["U4", "進階"]]},
+        "user_logs（App 原始觀看紀錄，每開啟一次影片產生一筆，含非會員的免費試看紀錄）："
+      ],
+      "3": [
+        {"table": [["user_id", "log_date", "watch_minutes"], ["U1", "10/01", "30"], ["U1", "10/01", "20"], ["U1", "10/03", "10"], ["U2", "10/02", "40"], ["U5", "10/02", "15"]]},
+        "分析師撰寫的程式碼如下："
+      ]
+    }
+  },
+  "115-2-L22-Q41": {
+    "stemLayout": {
+      "1": [{"code": "import pandas as pd\n\ndf = pd.DataFrame({\n    'OrderID': [101, 101, 102, 103],\n    'Amount': [300, 300, 450, 520]\n})\nclean_df = df.drop_duplicates(subset=['OrderID'], keep='first')\nprint(clean_df['OrderID'].tolist())"}]
+    }
+  },
+  "SIM-L22103-001": {
+    "stem": "某電商進行 A／B 測試，設定 α = 0.05。新版有 27,360 人轉換，舊版有 27,040 人轉換，兩組樣本各為 80 萬人，轉換率分別為 3.42% 與 3.38%。以雙尾兩比例 z 檢定比較新舊版，下列敘述何者最正確？",
+    "options": {
+      "A": "p 值約為 0.163，代表新舊版轉換率完全一樣的機率約為 16.3%",
+      "B": "p 值約為 0.163，未達統計顯著。新版樣本轉換率高 0.04 個百分點，仍須評估估計的不確定性與改版成本",
+      "C": "樣本數很大，只要新版樣本轉換率較高，就能確認新版確實較優",
+      "D": "應在看到結果後調高顯著水準，才能提高結論的可靠度"
+    },
+    "answer": "B",
+    "explanation": "兩組合併轉換率為 3.40%，虛無假設下的標準誤約為 0.000287；兩組轉換率相差 0.0004，因此 z ≈ 1.396，雙尾 p ≈ 0.163。結果未達事先設定的 0.05 顯著水準，無法拒絕兩組轉換率相同的虛無假設。p 值是在虛無假設成立時，觀察到同等或更極端檢定統計量的機率。應同時檢視效果量、信賴區間與改版成本。",
+    "_source": "NIST Dataplot, Difference of Proportions Hypothesis Test"
+  },
   "G-L11-3.2-03": {
     "ch": "ch07",
     "answer": "A",

@@ -90,3 +90,4 @@ for name, items in by_exam.items():
 
 print('\n'.join(errors) if errors else 'all checks passed')
 print(len(errors), 'problems')
+sys.exit(bool(errors))

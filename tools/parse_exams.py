@@ -1,4 +1,4 @@
-"""Parse the 16 official iPAS AI exam PDFs into structured questions.
+"""Parse official iPAS AI exam PDFs into structured questions.
 
 Usage: python -I -X utf8 tools/parse_exams.py
 Reads  source/exams/*.pdf
@@ -113,9 +113,15 @@ GROUP_RE = re.compile(r'(回答|作答).{0,5}?\d+\s*[~～至\-－]\s*\d+\s*題|�
 RANGE_RE = re.compile(r'(\d+)\s*[~～至\-－]\s*(\d+)\s*題')
 
 
-def split_group(parts):
+def split_group(parts, next_question):
     """If option D's lines swallowed a question-set preamble, cut it off and return it."""
     texts = [i for i, p in enumerate(parts) if 't' in p]
+    for i in texts[1:]:
+        t = parts[i]['t']
+        if t.startswith('請') and (m := RANGE_RE.search(t)) and int(m.group(1)) == next_question:
+            moved = parts[i:]
+            del parts[i:]
+            return moved
     def joined(k):
         nxt = next((parts[m]['t'] for m in texts if m > k), '')
         return parts[k]['t'] + nxt
@@ -182,7 +188,7 @@ def parse(path):
                 m = NUM_NODOT_RE.match(t.translate(FULL))
             if m and int(m.group(1)) == expected:
                 if cur is not None and not pending_group and len(cur['opts']) == 4:
-                    moved = split_group(cur['opts'][3][1])
+                    moved = split_group(cur['opts'][3][1], expected)
                     if moved:
                         pending_group = moved
                 last_num_x = it['x0']

@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 B = ROOT / 'build'
 REPO = ROOT / 'repo' / 'docs' / 'data'
 FIG = ROOT / 'site' / 'assets' / 'q'
+IMAGE_ALT = json.loads((ROOT / 'tools' / 'image_alt.json').read_text(encoding='utf-8'))
+INLINE_FORMULAS = {f'115-2_L23_{i:02}.png' for i in range(1, 5)}
 
 ALLOWED = {'p', 'code', 'pre', 'strong', 'em', 'ul', 'ol', 'li', 'br', 'sub', 'sup', 'figure', 'img'}
 
@@ -96,24 +98,39 @@ def webp(name):
 def blocks_html(blocks):
     out = []
     for b in blocks or []:
-        if isinstance(b, dict):
-            out.append(f'<figure><img src="{webp(b["img"])}" alt="題目附圖" width="{round(b["w"] * 1.35)}"></figure>')
+        if isinstance(b, dict) and 'code' in b:
+            out.append(f'<pre><code>{esc(b["code"])}</code></pre>')
+        elif isinstance(b, dict) and 'table' in b:
+            headings, *rows = b['table']
+            header = ''.join(f'<th scope="col">{esc(cell)}</th>' for cell in headings)
+            body = ''.join('<tr>' + ''.join(f'<td>{esc(cell)}</td>' for cell in row) + '</tr>' for row in rows)
+            out.append(f'<table class="question-table"><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table>')
+        elif isinstance(b, dict):
+            alt = html.escape(IMAGE_ALT.get(b['img'], '題目附圖'))
+            out.append(f'<figure><img src="{webp(b["img"])}" alt="{alt}" width="{round(b["w"] * 1.35)}"></figure>')
         elif b:
             out.append(f'<p>{esc(b)}</p>')
     return ''.join(out)
 
 
 def option_html(o):
-    parts = []
-    if o['text']:
-        parts.append(esc(o['text']))
+    parts = [esc(o['text'])] if o['text'] else []
     for im in o['imgs']:
-        parts.append(f'<img src="{webp(im["img"])}" alt="選項附圖" width="{round(im["w"] * 1.35)}">')
+        name = im['img']
+        alt = IMAGE_ALT.get(name, '選項附圖')
+        src = webp(name)
+        if name in INLINE_FORMULAS:
+            assert parts and '除以，' in parts[0], name
+            formula = f'<img class="inline-formula" src="{src}" alt="{alt}" width="{im["w"]}">'
+            parts[0] = parts[0].replace('除以，', f'除以 {formula}，', 1)
+        else:
+            parts.append(f'<img src="{src}" alt="{html.escape(alt)}" width="{round(im["w"] * 1.35)}">')
     return ''.join(parts)
 
 
 def main():
     bank = []
+    overrides = json.loads((ROOT / 'tools' / 'overrides.json').read_text(encoding='utf-8'))
     manifest = json.loads((REPO / 'manifest.json').read_text(encoding='utf-8'))
     chapters = {}
     for v in manifest['volumes']:
@@ -128,12 +145,14 @@ def main():
         key = f"OFFICIAL-{q['exam']}-{q['volume']}-Q{q['q']:02d}"
         meta = idx[key]
         assert meta['answer'] == q['pdfAnswer'], key
+        o = overrides.get(q['id'], {})
+        stem = [out for i, b in enumerate(q['stem']) for out in o.get('stemLayout', {}).get(str(i), [b])]
         bank.append({
             'id': q['id'], 'src': 'official', 'vol': q['volume'], 'ch': meta['chapter'],
             'section': meta['section'], 'topic': meta['summary'],
             'ref': f"{q['exam']} 公告試題 第 {q['q']} 題", 'exam': q['exam'], 'n': q['q'],
             'group': blocks_html(q['group']) if q['group'] else '',
-            'stem': blocks_html(q['stem']),
+            'stem': blocks_html(stem),
             'options': {k: option_html(v) for k, v in q['options'].items()},
             'answer': q['pdfAnswer'], 'explain': '', 'type': '公告試題',
         })
@@ -141,12 +160,16 @@ def main():
     # --- practice questions written by the ipasAI project (CC BY-NC-SA 4.0)
     sims = json.loads((REPO / 'quiz_bank.json').read_text(encoding='utf-8'))
     for q in sims:
+        o = overrides.get(q['id'], {})
+        stem = f'<p>{esc(o["stem"])}</p>' if 'stem' in o else q['stemHtml']
+        opts = {k: esc(v) for k, v in o['options'].items()} if 'options' in o else q['optionsHtml']
+        explain = f'<p>{esc(o["explanation"])}</p>' if 'explanation' in o else q['explanationHtml']
         bank.append({
             'id': q['id'], 'src': 'sim', 'vol': q['volume'], 'ch': q['chapter'], 'section': '',
             'topic': '', 'ref': f"ipasAI 模擬題 {q['id']}", 'group': '',
-            'stem': sanitize(fix_sim(q['id'], q['stemHtml'])),
-            'options': {k: sanitize(fix_sim(q['id'], v)) for k, v in q['optionsHtml'].items()},
-            'answer': q['answer'], 'explain': sanitize(fix_sim(q['id'], q['explanationHtml'])), 'type': q['type'],
+            'stem': sanitize(fix_sim(q['id'], stem)),
+            'options': {k: sanitize(fix_sim(q['id'], v)) for k, v in opts.items()},
+            'answer': o.get('answer', q['answer']), 'explain': sanitize(fix_sim(q['id'], explain)), 'type': q['type'],
         })
 
     # --- study-guide practice questions
@@ -164,7 +187,6 @@ def main():
         if g['set'] not in sets[g['volume']]:
             sets[g['volume']].append(g['set'])
     look = {(r['vol'], r['sec'], r['n']): r for r in gidx}
-    overrides = json.loads((ROOT / 'tools' / 'overrides.json').read_text(encoding='utf-8'))
     for g in guide:
         sec = secs[g['volume']][sets[g['volume']].index(g['set'])]
         r = look.get((g['volume'], sec, g['n']))
