@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" role="img" aria-labelledby="t">
+  <title id="t">輕黏土風格的鞋貓森林村地圖：左邊是基礎劍術道場，右邊是生成魔法工坊，小路穿過山丘與森林</title>
+  <defs>
+    <filter id="clay" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/>
+      <feSpecularLighting in="blur" surfaceScale="6" specularConstant=".5" specularExponent="14" lighting-color="#fffaf0" result="spec">
+        <feDistantLight azimuth="235" elevation="52"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feOffset in="SourceAlpha" dx="-4" dy="-7" result="off"/>
+      <feComposite in="SourceAlpha" in2="off" operator="out" result="rim"/>
+      <feGaussianBlur in="rim" stdDeviation="4" result="rimBlur"/>
+      <feFlood flood-color="#1d3b22" flood-opacity=".22"/>
+      <feComposite in2="rimBlur" operator="in" result="shade"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0" result="grain"/>
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="grainIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="specIn"/><feMergeNode in="grainIn"/></feMerge>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe6f2"/>
+      <stop offset="1" stop-color="#fff2d6"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d98c"/><stop offset="1" stop-color="#7cbf6a"/></linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcd7a"/><stop offset="1" stop-color="#5ea65a"/></linearGradient>
+    <linearGradient id="hill3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3e59a"/><stop offset="1" stop-color="#94c978"/></linearGradient>
+    <radialGradient id="tree" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#7fcf7c"/><stop offset="1" stop-color="#3f8f4f"/></radialGradient>
+    <radialGradient id="roof" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f07a5f"/><stop offset="1" stop-color="#b8453a"/></radialGradient>
+    <radialGradient id="roof2" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#9d86d8"/><stop offset="1" stop-color="#5f4aa6"/></radialGradient>
+    <radialGradient id="wall" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#ead2ae"/></radialGradient>
+  </defs>
+
+  <rect width="1120" height="720" fill="url(#sky)"/>
+  <circle cx="1030" cy="96" r="52" fill="#ffd86b" filter="url(#clay)"/>
+  <g fill="#ffffff" filter="url(#clay)" opacity=".95">
+    <path d="M120 120 a34 34 0 0 1 64 -10 a28 28 0 0 1 44 22 a22 22 0 0 1 -6 42 h-98 a26 26 0 0 1 -4 -54 z"/>
+    <path d="M620 80 a30 30 0 0 1 56 -8 a24 24 0 0 1 38 20 a20 20 0 0 1 -6 36 h-84 a22 22 0 0 1 -4 -48 z"/>
+  </g>
+
+  <g filter="url(#clay)">
+    <path d="M0 330 C160 250 330 300 470 280 C640 254 760 220 900 250 C1000 270 1070 250 1120 240 V720 H0 Z" fill="url(#hill3)"/>
+    <path d="M0 430 C140 380 300 410 430 400 C600 386 760 350 900 380 C1000 400 1070 380 1120 370 V720 H0 Z" fill="url(#hill1)"/>
+    <path d="M0 560 C180 520 360 560 560 540 C760 520 920 500 1120 520 V720 H0 Z" fill="url(#hill2)"/>
+  </g>
+
+  <!-- river -->
+  <path d="M760 720 C720 640 820 600 790 540 C770 500 840 470 880 420" fill="none" stroke="#8fd3e8" stroke-width="40" stroke-linecap="round" filter="url(#clay)"/>
+
+  <!-- path between the two stations -->
+  <path d="M120 690 C220 620 200 560 280 520 C380 470 520 520 600 470 C680 420 700 370 790 330" fill="none" stroke="#f3dcae" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 0" filter="url(#clay)"/>
+  <path d="M120 690 C220 620 200 560 280 520 C380 470 520 520 600 470 C680 420 700 370 790 330" fill="none" stroke="#e3c38a" stroke-width="4" stroke-dasharray="14 18" stroke-linecap="round"/>
+
+  <!-- trees -->
+  <g filter="url(#clay)">
+    <g><rect x="62" y="380" width="16" height="44" rx="6" fill="#8a5a33"/><circle cx="70" cy="364" r="40" fill="url(#tree)"/></g>
+    <g><rect x="452" y="330" width="16" height="44" rx="6" fill="#8a5a33"/><circle cx="460" cy="314" r="36" fill="url(#tree)"/></g>
+    <g><rect x="512" y="350" width="14" height="40" rx="6" fill="#8a5a33"/><circle cx="519" cy="338" r="30" fill="url(#tree)"/></g>
+    <g><rect x="972" y="300" width="16" height="46" rx="6" fill="#8a5a33"/><circle cx="980" cy="284" r="40" fill="url(#tree)"/></g>
+    <g><rect x="1042" y="330" width="14" height="40" rx="6" fill="#8a5a33"/><circle cx="1049" cy="318" r="30" fill="url(#tree)"/></g>
+    <g><rect x="404" y="600" width="16" height="44" rx="6" fill="#8a5a33"/><circle cx="412" cy="586" r="40" fill="url(#tree)"/></g>
+    <g><rect x="940" y="590" width="16" height="44" rx="6" fill="#8a5a33"/><circle cx="948" cy="574" r="42" fill="url(#tree)"/></g>
+  </g>
+
+  <!-- 基礎劍術道場 (left station) -->
+  <g filter="url(#clay)">
+    <rect x="160" y="440" width="200" height="110" rx="16" fill="url(#wall)"/>
+    <path d="M130 452 L260 372 L390 452 Q392 466 376 466 H144 Q128 466 130 452 Z" fill="url(#roof)"/>
+    <rect x="232" y="486" width="56" height="64" rx="12" fill="#8a5a33"/>
+    <rect x="178" y="474" width="36" height="30" rx="8" fill="#a9dcef"/>
+    <rect x="306" y="474" width="36" height="30" rx="8" fill="#a9dcef"/>
+  </g>
+  <g transform="translate(260 410)" filter="url(#clay)">
+    <rect x="-36" y="-18" width="72" height="26" rx="8" fill="#f3c85c"/>
+  </g>
+  <path d="M238 412 l44 -14 M244 398 l28 18" stroke="#7a4a25" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 生成魔法工坊 (right station) -->
+  <g filter="url(#clay)">
+    <rect x="740" y="230" width="170" height="120" rx="18" fill="url(#wall)"/>
+    <path d="M720 240 Q825 110 930 240 Q932 254 916 254 H734 Q718 254 720 240 Z" fill="url(#roof2)"/>
+    <circle cx="825" cy="292" r="26" fill="#a9dcef"/>
+    <rect x="800" y="306" width="50" height="44" rx="12" fill="#5f4aa6"/>
+    <rect x="890" y="150" width="26" height="70" rx="8" fill="#e8c08a"/>
+  </g>
+  <g fill="#ffd36b" filter="url(#clay)">
+    <path d="M900 120 l7 16 16 7 -16 7 -7 16 -7 -16 -16 -7 16 -7z"/>
+    <path d="M950 170 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z"/>
+    <path d="M700 170 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z"/>
+  </g>
+
+  <!-- flowers and stones -->
+  <g filter="url(#clay)">
+    <circle cx="560" cy="610" r="12" fill="#f7a7a0"/><circle cx="590" cy="624" r="10" fill="#ffd36b"/>
+    <circle cx="640" cy="606" r="11" fill="#f7a7a0"/><circle cx="160" cy="610" r="10" fill="#ffd36b"/>
+    <ellipse cx="660" cy="470" rx="26" ry="16" fill="#c9c1b0"/>
+    <ellipse cx="350" cy="640" rx="22" ry="13" fill="#c9c1b0"/>
+  </g>
+</svg>
