@@ -113,7 +113,7 @@ function home() {
         <p>跟著鞋貓劍客闖關：歷屆公告試題、學習指引練習題、模擬題全部收錄，每題都有解析，錯題自動收進錯題本。</p>
         <button type="button" class="button" data-action="choose-world">選擇修練地圖 <span aria-hidden="true">↓</span></button>
       </div>
-      <div class="hero-art"><img src="assets/puss.svg" alt="輕黏土風格的鞋貓劍客，戴羽毛帽、披紅圍巾，一手舉木劍、一手拿著寫有 AI 的卷軸" width="420" height="500"></div>
+      <div class="hero-art"><img src="assets/puss.svg" alt="羊毛氈風格的鞋貓劍客，戴羽毛帽、披紅圍巾，一手舉木劍、一手拿著寫有 AI 的卷軸" width="420" height="500"></div>
     </section>
     <section class="selection" id="worlds" aria-labelledby="worlds-title">
       <div class="section-heading"><h2 id="worlds-title" tabindex="-1">選擇鑑定級別</h2>

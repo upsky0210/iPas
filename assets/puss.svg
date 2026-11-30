@@ -1,27 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500" role="img" aria-labelledby="t">
-  <title id="t">輕黏土風格的鞋貓劍客：戴羽毛帽、披紅色圍巾、穿長靴，一手拿木劍、一手拿卷軸</title>
+  <title id="t">羊毛氈風格的鞋貓劍客：戴羽毛帽、披紅色圍巾、穿長靴，一手拿木劍、一手拿卷軸</title>
   <defs>
-    <!-- Clay look: soft highlight on the upper-left, darker rim below, fine matte grain -->
-    <filter id="clay" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
-      <feSpecularLighting in="blur" surfaceScale="5" specularConstant=".55" specularExponent="16" lighting-color="#fff6ea" result="spec">
-        <feDistantLight azimuth="235" elevation="50"/>
-      </feSpecularLighting>
-      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
-      <feOffset in="SourceAlpha" dx="-3" dy="-5" result="off"/>
+    <!-- Wool felt: fuzzy edges, crossing fibres, matte shading -->
+    <filter id="felt" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3" result="edgeNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="7" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation=".7" result="soft"/>
+      <feOffset in="SourceAlpha" dx="-4" dy="-6" result="off"/>
       <feComposite in="SourceAlpha" in2="off" operator="out" result="rim"/>
-      <feGaussianBlur in="rim" stdDeviation="3" result="rimBlur"/>
-      <feFlood flood-color="#3b1d0c" flood-opacity=".28"/>
-      <feComposite in2="rimBlur" operator="in" result="shade"/>
-      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="noise"/>
-      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0" result="grain"/>
-      <feComposite in="grain" in2="SourceAlpha" operator="in" result="grainIn"/>
-      <feMerge>
-        <feMergeNode in="SourceGraphic"/>
-        <feMergeNode in="shade"/>
-        <feMergeNode in="specIn"/>
-        <feMergeNode in="grainIn"/>
-      </feMerge>
+      <feDisplacementMap in="rim" in2="edgeNoise" scale="7" xChannelSelector="R" yChannelSelector="G" result="rimFuzz"/>
+      <feGaussianBlur in="rimFuzz" stdDeviation="5" result="rimBlur"/>
+      <feFlood flood-color="#4a240c" flood-opacity=".26"/>
+      <feComposite in2="rimBlur" operator="in" result="shadeRaw"/>
+      <feComposite in="shadeRaw" in2="soft" operator="in" result="shadeIn"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".55 2.2" numOctaves="2" seed="5" result="f1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="2.2 .55" numOctaves="2" seed="9" result="f2"/>
+      <feBlend in="f1" in2="f2" mode="screen" result="fibres"/>
+      <feColorMatrix in="fibres" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .97  1.6 0 0 0 -1.05" result="lightFibre"/>
+      <feColorMatrix in="fibres" type="matrix" values="0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .08  -1.5 0 0 0 .62" result="darkFibre"/>
+      <feComposite in="lightFibre" in2="soft" operator="in" result="lightIn"/>
+      <feComposite in="darkFibre" in2="soft" operator="in" result="darkIn"/>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="shadeIn"/><feMergeNode in="darkIn"/><feMergeNode in="lightIn"/></feMerge>
+    </filter>
+    <filter id="cloth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".5 1.8" numOctaves="2" seed="21" result="f1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.8 .5" numOctaves="2" seed="22" result="f2"/>
+      <feBlend in="f1" in2="f2" mode="screen" result="fibres"/>
+      <feColorMatrix in="fibres" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.4 0 0 0 -.98" result="light"/>
+      <feColorMatrix in="fibres" type="matrix" values="0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .08  -1.3 0 0 0 .5" result="dark"/>
+      <feComposite in="light" in2="SourceGraphic" operator="in" result="lightIn"/>
+      <feComposite in="dark" in2="SourceGraphic" operator="in" result="darkIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="darkIn"/><feMergeNode in="lightIn"/></feMerge>
     </filter>
     <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
       <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5a3315" flood-opacity=".25"/>
@@ -56,13 +65,13 @@
   <ellipse cx="210" cy="472" rx="120" ry="16" fill="#8a5a33" opacity=".18"/>
 
   <!-- tail -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <path d="M278 392 C330 392 350 340 338 300 C330 272 352 250 372 262" fill="none" stroke="url(#fur)" stroke-width="30" stroke-linecap="round"/>
     <path d="M330 330 l18 -6 M340 296 l18 2" stroke="#c9681f" stroke-width="7" stroke-linecap="round"/>
   </g>
 
   <!-- boots -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <path d="M150 400 h52 v48 q0 18 -18 18 h-62 q-16 0 -14 -14 q4 -16 26 -18 h16 z" fill="url(#boot)"/>
     <path d="M222 400 h52 v34 q24 2 28 18 q2 14 -14 14 h-48 q-18 0 -18 -18 z" fill="url(#boot)"/>
     <rect x="140" y="388" width="72" height="22" rx="11" fill="#e8c08a"/>
@@ -70,7 +79,7 @@
   </g>
 
   <!-- body -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <ellipse cx="213" cy="330" rx="82" ry="84" fill="url(#fur)"/>
     <ellipse cx="213" cy="342" rx="50" ry="60" fill="url(#cream)"/>
     <rect x="133" y="350" width="160" height="24" rx="12" fill="#6b3f1f"/>
@@ -79,10 +88,10 @@
   </g>
 
   <!-- arm with wooden sword (left side) -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <path d="M166 298 C140 292 118 270 104 244" fill="none" stroke="url(#fur)" stroke-width="34" stroke-linecap="round"/>
   </g>
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <rect x="44" y="96" width="18" height="150" rx="9" transform="rotate(-24 53 171)" fill="url(#wood)"/>
     <rect x="62" y="224" width="70" height="16" rx="8" transform="rotate(-24 97 232)" fill="#f3c85c"/>
     <rect x="94" y="236" width="20" height="40" rx="10" transform="rotate(-24 104 256)" fill="#7a4a25"/>
@@ -90,7 +99,7 @@
   </g>
 
   <!-- arm with scroll (right side) -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <path d="M262 300 C286 312 300 330 304 348" fill="none" stroke="url(#fur)" stroke-width="32" stroke-linecap="round"/>
     <rect x="292" y="326" width="70" height="44" rx="10" fill="#fff3d6"/>
     <rect x="286" y="320" width="16" height="56" rx="8" fill="#e3b66e"/>
@@ -100,13 +109,13 @@
   <text x="330" y="356" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="20" font-weight="700" fill="#1f6f66" text-anchor="middle">AI</text>
 
   <!-- scarf -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <path d="M140 262 q73 34 146 0 q8 14 0 28 q-73 30 -146 0 q-8 -14 0 -28 z" fill="url(#scarf)"/>
     <path d="M250 284 q22 30 8 70 l-24 -6 q8 -34 -8 -58 z" fill="url(#scarf)"/>
   </g>
 
   <!-- ears -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <path d="M112 128 C104 82 116 52 132 44 C152 60 172 84 180 108 z" fill="url(#fur)"/>
     <path d="M314 128 C322 82 310 52 294 44 C274 60 254 84 246 108 z" fill="url(#fur)"/>
     <path d="M128 112 C126 86 132 70 138 64 C150 76 160 90 164 104 z" fill="#f7a7a0"/>
@@ -114,7 +123,7 @@
   </g>
 
   <!-- head -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <ellipse cx="213" cy="182" rx="112" ry="96" fill="url(#fur)"/>
     <path d="M190 96 q8 26 -2 44 M214 92 v50 M238 96 q-8 26 2 44" stroke="#d06a20" stroke-width="9" stroke-linecap="round" fill="none"/>
     <path d="M104 186 q14 4 24 -2 M100 206 q16 2 26 -6 M322 186 q-14 4 -24 -2 M326 206 q-16 2 -26 -6" stroke="#d06a20" stroke-width="7" stroke-linecap="round" fill="none"/>
@@ -136,13 +145,13 @@
     <circle cx="262" cy="194" r="3" fill="#fff" opacity=".8"/>
     <ellipse cx="136" cy="222" rx="18" ry="10" fill="#f58c8c" opacity=".45"/>
     <ellipse cx="290" cy="222" rx="18" ry="10" fill="#f58c8c" opacity=".45"/>
-    <path d="M202 206 q11 -6 22 0 q-3 10 -11 12 q-8 -2 -11 -12 z" fill="#e86f7f" filter="url(#clay)"/>
+    <path d="M202 206 q11 -6 22 0 q-3 10 -11 12 q-8 -2 -11 -12 z" fill="#e86f7f" filter="url(#felt)"/>
     <path d="M213 218 v8 M213 226 q-10 10 -20 2 M213 226 q10 10 20 2" stroke="#7a3b22" stroke-width="4" stroke-linecap="round" fill="none"/>
     <path d="M164 222 l-46 -6 M164 232 l-44 6 M262 222 l46 -6 M262 232 l44 6" stroke="#fff6e6" stroke-width="3.5" stroke-linecap="round"/>
   </g>
 
   <!-- hat with feather -->
-  <g filter="url(#clay)">
+  <g filter="url(#felt)">
     <path d="M238 70 C284 20 352 16 384 30 C350 34 316 52 294 82 z" fill="#ffd36b"/>
     <path d="M262 62 C300 36 340 30 366 34" stroke="#e7a83b" stroke-width="4" fill="none" stroke-linecap="round"/>
     <ellipse cx="208" cy="100" rx="136" ry="26" transform="rotate(-7 208 100)" fill="url(#hat)"/>
