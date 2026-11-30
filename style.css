@@ -151,7 +151,10 @@ progress::-moz-progress-bar { background: #e0832f; border-radius: 99px; }
 .stem { margin: 18px 0 16px; font-size: clamp(1.05rem, 2.6vw, 1.22rem); font-weight: 700; }
 .stem p + p, .group-context p + p, .explain p + p { margin-top: 6px; }
 .stem figure, .group-context figure { margin: 12px 0; }
+.question-table { border-collapse: collapse; margin: 12px 0; font-size: .95rem; }
+.question-table th, .question-table td { border: 1px solid var(--stitch); padding: .3em .65em; text-align: left; }
 .stem img, .group-context img, .option img, .review-options img { border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(150, 92, 45, .18); max-width: 100%; height: auto; }
+.option .inline-formula, .review-options .inline-formula { vertical-align: middle; border-radius: 0; box-shadow: none; }
 pre { margin: 10px 0; padding: 12px 14px; border-radius: 14px; background: #2f2a3a; color: #f8f1e5; font-size: 13.5px; line-height: 1.55; overflow-x: auto; font-weight: 500; }
 code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .92em; }
 :not(pre) > code { padding: 1px 5px; border-radius: 6px; background: #f1e6d6; }

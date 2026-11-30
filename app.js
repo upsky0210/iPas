@@ -110,7 +110,7 @@ function home() {
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true">✦</span> iPAS AI 應用規劃師・初級／中級</p>
         <h1 id="hero-title">鞋貓劍客<br><span>AI 修練場</span></h1>
-        <p>跟著鞋貓劍客闖關：歷屆公告試題、學習指引練習題、模擬題全部收錄，每題都有解析，錯題自動收進錯題本。</p>
+        <p>跟著鞋貓劍客闖關，練習歷屆公告試題、學習指引練習題與模擬題。每題都有解析，錯題自動收進錯題本。</p>
         <button type="button" class="button" data-action="choose-world">選擇修練地圖 <span aria-hidden="true">↓</span></button>
       </div>
       <div class="hero-art"><img src="assets/puss.svg" alt="羊毛氈風格的鞋貓劍客，戴羽毛帽、披紅圍巾，一手舉木劍、一手拿著寫有 AI 的卷軸" width="420" height="500"></div>
@@ -208,7 +208,7 @@ function intro(key, level) {
     ? `本章題庫共 ${c.total} 題：公告試題 ${c.official} 題、學習指引 ${c.guide} 題、模擬題 ${c.sim} 題。每次隨機抽 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
     : level.kind === 'final'
       ? `從《${level.book.title}》全部 ${level.book.total} 題中隨機抽 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
-      : `依正式考試規格作答：50 題單選、限時 ${examMinutes[key]} 分鐘、每題 2 分，70 分及格。作答時不顯示對錯，交卷後才看成績與解析。`;
+      : `50 題單選、限時 ${examMinutes[key]} 分鐘、每題 2 分，單科 70 分及格。時間到自動交卷，交卷後可看成績與解析。`;
   return `
     <article class="inner narrow" data-world="${key}">
       ${back(path(key), worlds[key].title)}
@@ -282,7 +282,7 @@ function quiz(key, level, bank) {
       <section class="panel quiz">
         <span class="pill">${levelTitle(level)}</span>
         <div class="question-top"><span>第 ${draft.index + 1} / ${total} 題</span>
-          ${exam ? `<span class="timer" id="timer" data-start="${draft.started}" data-limit="${examMinutes[key] * 60}"></span>` : ''}
+          ${exam ? '<span class="timer" id="timer"></span>' : ''}
           <span class="tag">${sourceLabel(q)}${q.type && q.src === 'sim' ? '・' + esc(q.type) : ''}</span></div>
         <progress value="${exam ? draft.answers.filter(a => a !== undefined && a !== null).length : draft.index + Number(answered)}" max="${total}" aria-label="作答進度"></progress>
         ${questionBody(q)}
@@ -290,7 +290,7 @@ function quiz(key, level, bank) {
           const cls = answered ? (i === q.answer ? 'right' : i === picked ? 'wrong' : '') : exam && i === picked ? 'chosen' : '';
           const gone = !answered && !exam && i === removed;
           return `<button class="option ${cls} ${gone ? 'struck' : ''}" data-choice="${i}" type="button" ${answered || gone ? 'disabled' : ''} aria-pressed="${exam ? i === picked : 'false'}">
-            <strong aria-hidden="true">${letters[i]}</strong><span class="option-text">${html}</span>
+            <strong>${letters[i]}</strong><span class="option-text">${html}</span>
             ${answered && i === q.answer ? '<span class="answer-icon" aria-label="正確答案">✓</span>' : answered && i === picked ? '<span class="answer-icon" aria-label="你的答案">×</span>' : ''}
             ${gone ? '<span class="sr-only">（鞋貓已刪除這個選項）</span>' : ''}
           </button>`;
@@ -331,7 +331,7 @@ function results(key, level) {
         <img class="result-art" src="assets/puss.svg" alt="" width="140" height="167">
         <h1>${passed ? (exam ? '及格！劍術大成！' : '恭喜精熟！') : '修練完成！'}</h1>
         <p class="score">${exam ? `${score} 分` : `${r.score} / ${r.total}`}</p>
-        <p class="muted">${exam ? `答對 ${r.score} / 50 題，用時 ${formatTime(r.seconds || 0)}，最佳 ${r.best * 2} 分。${passed ? '' : '70 分及格，再練一下就到了！'}` : `本次答對 ${r.score} 題，最佳 ${r.best} 題。${passed ? '' : `答對 ${passMark(r.total)} 題以上就能精熟。`}`}答錯的題目已收進錯題本。</p>
+        <p class="muted">${exam ? `${r.timedOut ? '時間到，已自動交卷。' : ''}答對 ${r.score} / 50 題，用時 ${formatTime(r.seconds || 0)}，最佳 ${r.best * 2} 分。${passed ? '' : '70 分及格，再練一下就到了！'}` : `本次答對 ${r.score} 題，最佳 ${r.best} 題。${passed ? '' : `答對 ${passMark(r.total)} 題以上就能精熟。`}`}答錯的題目已收進錯題本。</p>
         <div class="actions">
           <a class="button" href="${path(key)}">回到地圖 →</a>
           <a class="secondary" href="${path(key, level.id, 'quiz')}" data-action="again">再次挑戰</a>
@@ -352,7 +352,7 @@ function mistakesPage() {
       <section class="panel mission-panel">
         <span class="pill">錯題本</span>
         <h1>鞋貓的錯題本</h1>
-        <p>答錯的題目會自動收進來；在錯題練習中答對就會移出。目前共 ${ids.length} 題。</p>
+        <p>闖關答錯時立即記錄，歷屆試卷在交卷時記錄。練習答對就會移出。目前共 ${ids.length} 題。</p>
         <ul class="book-counts">${perBook.map(({ b, n }) => `<li><span>${b.short}・${b.title}</span><strong>${n} 題</strong></li>`).join('')}</ul>
         <div class="actions">
           ${ids.length ? `<a class="button" href="#mistakes/quiz">練習錯題（每次最多 10 題）→</a>` : say('目前沒有錯題，去地圖闖關吧喵！')}
@@ -387,7 +387,7 @@ function mistakeQuiz() {
           const cls = answered ? (i === q.answer ? 'right' : i === picked ? 'wrong' : '') : '';
           const gone = !answered && i === removed;
           return `<button class="option ${cls} ${gone ? 'struck' : ''}" data-choice="${i}" type="button" ${answered || gone ? 'disabled' : ''}>
-            <strong aria-hidden="true">${letters[i]}</strong><span class="option-text">${html}</span>
+            <strong>${letters[i]}</strong><span class="option-text">${html}</span>
             ${answered && i === q.answer ? '<span class="answer-icon" aria-label="正確答案">✓</span>' : answered && i === picked ? '<span class="answer-icon" aria-label="你的答案">×</span>' : ''}</button>`;
         }).join('')}</div>
         ${answered ? feedback(q, picked) : ''}
@@ -401,13 +401,21 @@ function mistakeQuiz() {
 
 // ---------- render ----------
 let timerHandle = null;
+let renderVersion = 0;
 async function render(focus = null) {
+  const version = ++renderVersion;
+  const hash = location.hash;
   clearInterval(timerHandle);
   updateMistakeCount();
   const { world, special, id, screen } = route();
   try {
     if (special) {
-      if (screen === 'quiz') await Promise.all(Object.keys(mistakes()).map(volOf).filter((v, i, a) => a.indexOf(v) === i).map(loadBook));
+      if (screen === 'quiz') {
+        const picks = read('mistakes:draft', null)?.picks ?? [];
+        const volumes = new Set([...Object.keys(mistakes()), ...picks].map(volOf));
+        await Promise.all([...volumes].map(loadBook));
+        if (version !== renderVersion || hash !== location.hash) return;
+      }
       main.innerHTML = screen === 'quiz' ? mistakeQuiz() : mistakesPage();
     } else if (!world) {
       main.innerHTML = home();
@@ -418,12 +426,14 @@ async function render(focus = null) {
       } else if (screen === 'quiz' || screen === 'results') {
         main.innerHTML = `<p class="loading">${avatar()} 鞋貓正在搬題庫……</p>`;
         const bank = await loadBook(level.book.id);
+        if (version !== renderVersion || hash !== location.hash) return;
         main.innerHTML = screen === 'quiz' ? quiz(world, level, bank) : (results(world, level) ?? intro(world, level));
       } else {
         main.innerHTML = intro(world, level);
       }
     }
   } catch {
+    if (version !== renderVersion || hash !== location.hash) return;
     main.innerHTML = `<section class="panel"><h1>題庫載入失敗</h1><p>請確認 data 資料夾和網頁放在一起，再重新整理一次。</p></section>`;
   }
   startTimer();
@@ -447,24 +457,43 @@ async function render(focus = null) {
 function startTimer() {
   const el = document.getElementById('timer');
   if (!el) return;
+  const hash = location.hash;
+  const { world, id } = route();
+  const level = parseLevel(id);
   const tick = () => {
-    const left = Number(el.dataset.limit) - Math.floor((Date.now() - Number(el.dataset.start)) / 1000);
-    el.textContent = left > 0 ? `剩餘 ${formatTime(left)}` : '時間到，請交卷';
+    if (location.hash !== hash) return;
+    const draft = read(id + ':draft', null);
+    if (!draft) return;
+    const left = Math.ceil((examDeadline(world, draft) - Date.now()) / 1000);
+    if (left <= 0) {
+      clearInterval(timerHandle);
+      finish(world, level, draft, true);
+      return;
+    }
+    el.textContent = `剩餘 ${formatTime(left)}`;
     el.classList.toggle('urgent', left <= 300);
   };
-  tick();
   timerHandle = setInterval(tick, 1000);
+  tick();
 }
 
-function finish(key, level, draft) {
+function examDeadline(key, draft) {
+  return draft.started + examMinutes[key] * 60_000;
+}
+
+function finish(key, level, draft, timedOut = false) {
   const picks = draft.picks.map(byId);
   const score = picks.filter((q, i) => draft.answers[i] === q.answer).length;
   const prev = record(level.id);
-  picks.forEach((q, i) => { if (draft.answers[i] !== q.answer) markMistake(q.id, true); });
+  const exam = level.kind === 'exam';
+  picks.forEach((q, i) => {
+    if (draft.answers[i] !== q.answer && (exam || !draft.logged?.[i])) markMistake(q.id, true);
+  });
   write(level.id + ':result', {
     score, total: picks.length, best: Math.max(prev?.best ?? 0, score),
     answers: draft.answers, picks: draft.picks, at: Date.now(),
-    seconds: level.kind === 'exam' ? Math.round((Date.now() - draft.started) / 1000) : undefined,
+    seconds: exam ? Math.min(examMinutes[key] * 60, Math.round((Date.now() - draft.started) / 1000)) : undefined,
+    timedOut,
   });
   write(level.id + ':draft', null);
   location.hash = path(key, level.id, 'results');
@@ -522,12 +551,19 @@ main.addEventListener('click', event => {
   if (!draft) return;
   const q = byId(draft.picks[draft.index]);
   const exam = level.kind === 'exam';
+  if (exam && Date.now() >= examDeadline(world, draft)) {
+    finish(world, level, draft, true);
+    return;
+  }
 
   if (target.dataset.choice !== undefined) {
     if (!exam && draft.answers[draft.index] != null) return;
     draft.answers[draft.index] = Number(target.dataset.choice);
+    if (!exam) {
+      markMistake(q.id, draft.answers[draft.index] !== q.answer);
+      (draft.logged ??= [])[draft.index] = true;
+    }
     write(level.id + ':draft', draft);
-    if (!exam && draft.answers[draft.index] === q.answer) markMistake(q.id, false);
     render(exam ? null : '.feedback');
   } else if (target.dataset.jump !== undefined) {
     draft.index = Number(target.dataset.jump);
@@ -551,7 +587,9 @@ main.addEventListener('click', event => {
     }
   } else if (action === 'submit') {
     const blank = draft.picks.filter((_, i) => draft.answers[i] == null).length;
-    if (!blank || confirm(`還有 ${blank} 題沒有作答，確定要交卷嗎？`)) finish(world, level, draft);
+    const submitted = !blank || confirm(`還有 ${blank} 題沒有作答，確定要交卷嗎？`);
+    const timedOut = Date.now() >= examDeadline(world, draft);
+    if (submitted || timedOut) finish(world, level, draft, timedOut);
   }
 });
 
