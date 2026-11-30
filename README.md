@@ -55,7 +55,15 @@ node tools/check_site.js
 
 - `source/`：官方試卷（`source/exams/114-4_L11.pdf` 這類檔名）、學習指引（`source/guides/L11_guide.pdf`）、勘誤表與簡章 PDF，從 [iPAS 學習資源](https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources) 下載。不放進 Git。
 - `repo/`：ipasAI v0.4.0 原始專案，用 `git clone --depth 1 --branch v0.4.0 https://github.com/zero2005x/ipasAI.git repo` 取得。不放進 Git。
-- 只修改網站畫面時不需要上面兩個資料夾；`site/` 本身就是完整網站，推送到 `main` 後由 GitHub Actions 自動部署到 GitHub Pages。
+- 只修改網站畫面時不需要上面兩個資料夾；`site/` 本身就是完整網站。
+
+## 更新公開網站
+
+GitHub Pages 讀取 `gh-pages` 分支，內容就是 `site/` 資料夾。在 `main` 提交修改後執行：
+
+```powershell
+git subtree push --prefix site origin gh-pages
+```
 - `tools/overrides.json`：學習指引的勘誤更正與編註。
 - `build/review/`：盲答審查紀錄；`build/explanations.json` 是公告試題解析。
 
