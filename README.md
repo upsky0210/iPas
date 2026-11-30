@@ -1,0 +1,64 @@
+# 鞋貓劍客 AI 修練場
+
+iPAS「AI 應用規劃師」初級與中級的闖關練習網站，風格仿照 [溪口數位探險隊（XKInfoSec）](https://github.com/upsky0210/XKInfoSec)，主角是輕黏土風格的鞋貓劍客。不需登入，也不使用 Firebase，紀錄只存在使用者的瀏覽器。
+
+## 開啟網站
+
+用瀏覽器開啟 `site/index.html` 即可。也可以在本資料夾執行：
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+再開啟 `http://127.0.0.1:8000`。部署時把 `site/` 的內容放到靜態網站根目錄（例如 GitHub Pages）。
+
+## 內容
+
+| 冊別 | 科目 | 公告試題 | 學習指引 | 模擬題 | 合計 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| L11 | 初級科目一：人工智慧基礎概論 | 250 | 39 | 35 | 324 |
+| L12 | 初級科目二：生成式 AI 應用與規劃 | 250 | 29 | 34 | 313 |
+| L21 | 中級科目一：人工智慧技術應用與規劃 | 100 | 30 | 64 | 194 |
+| L22 | 中級科目二：大數據處理分析與應用 | 100 | 40 | 86 | 226 |
+| L23 | 中級科目三：機器學習技術與應用 | 100 | 40 | 78 | 218 |
+
+- 公告試題：經濟部 iPAS 官網公告的 16 份試卷（初級 114-4～115-4、中級 114-2、115-1）。題目從官方 PDF 轉出，答案與 ipasAI 整理的官方答案逐題比對一致，全文字元也和 PDF 逐份比對。題組題的情境、程式截圖與圖表都附在題目上。
+- 學習指引練習題：官方五冊學習指引章末練習題與官方解析。依初級勘誤表更正兩題；另有 7 題官方解析有誤或不精確，已加上「編註」。與另一題完全相同的 G-L11-3.1-09 不收錄。
+- 模擬題：[ipasAI v0.4.0](https://github.com/zero2005x/ipasAI/releases/tag/v0.4.0) 的 297 題原創情境題，採 CC BY-NC-SA 4.0 授權，網站頁尾已標示來源。
+- 題型：情境題、觀念題、反向題、計算題、選型題、診斷題、程式判讀、題組題全部收錄。
+
+## 玩法
+
+- 初級是「鞋貓森林村」，中級是「AI 劍客城堡」。每一科是一個區域，每一章是一關。
+- 每關隨機抽 7 題，答對 5 題算精熟（L23 第 8 章題庫只有 5 題，答對 4 題算精熟）。卡關時可以請鞋貓刪掉一個錯誤選項。
+- 一科所有章節都精熟可得徽章；所有章節完成後開放該科總複習（隨機 10 題）。
+- 歷屆試卷依正式規格：50 題、初級 75 分鐘、中級 90 分鐘、70 分及格；作答時不顯示對錯，交卷後檢討。
+- 答錯的題目自動收進錯題本，在錯題練習中答對就移出。
+
+## 題目正確性
+
+1. `tools/check_official.py`：800 題公告試題的答案與 ipasAI 官方答案索引逐題一致；每份試卷的題目文字與 PDF 原文逐字元比對。
+2. 全部 1,276 題分成 20 批，由審查代理先在看不到答案的情況下作答，再比對答案，並為每題公告試題撰寫解析。只有 4 題盲答與答案不同，經複核都判定答案可接受，沒有確定錯誤的答案。
+3. 審查發現的問題與信心較低的題目列在 [抽驗清單.md](抽驗清單.md)，請老師抽查。
+4. `node tools/check_site.js`：檢查網站資料（每題 4 個不重複選項、答案範圍、解析、圖片存在、每份試卷 50 題）。
+
+## 重新產生題庫
+
+```powershell
+python -I -X utf8 tools/parse_exams.py     # 公告試題 PDF → build/official_parsed.json、site/assets/q/*.png
+python -I -X utf8 tools/check_official.py  # 答案與全文比對
+python -I -X utf8 tools/parse_guides.py    # 學習指引 → build/guide_parsed.json
+python -I -X utf8 tools/build_bank.py      # 合併三種來源 → build/bank.json（圖片轉 WebP）
+python -I -X utf8 tools/export_site.py     # → site/worlds.js、site/data/*.js
+node tools/check_site.js
+```
+
+- `source/`：官方試卷（`source/exams/114-4_L11.pdf` 這類檔名）、學習指引（`source/guides/L11_guide.pdf`）、勘誤表與簡章 PDF，從 [iPAS 學習資源](https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources) 下載。不放進 Git。
+- `repo/`：ipasAI v0.4.0 原始專案，用 `git clone --depth 1 --branch v0.4.0 https://github.com/zero2005x/ipasAI.git repo` 取得。不放進 Git。
+- 只修改網站畫面時不需要上面兩個資料夾；`site/` 本身就是完整網站，推送到 `main` 後由 GitHub Actions 自動部署到 GitHub Pages。
+- `tools/overrides.json`：學習指引的勘誤更正與編註。
+- `build/review/`：盲答審查紀錄；`build/explanations.json` 是公告試題解析。
+
+## 原創插畫
+
+`site/assets/` 的鞋貓劍客（`puss.svg`、`puss-head.svg`）、森林村地圖（`village.svg`）與城堡地圖（`castle.svg`）都是手繪 SVG，用 SVG 濾鏡做出輕黏土的高光、陰影與霧面顆粒。角色是原創造型（青綠羽毛帽、紅圍巾、木劍與 AI 卷軸），沒有沿用電影版的鞋貓設計。

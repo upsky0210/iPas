@@ -1,0 +1,258 @@
+{
+ "115-1-L12-Q26": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q30": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q31": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q36": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q37": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q40": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q45": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q01": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q03": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q04": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q13": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q15": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q18": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q19": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q20": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q22": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q23": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q25": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q26": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q30": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q33": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q34": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q36": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q37": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q40": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q41": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q48": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q03": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q07": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q08": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q10": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q11": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q12": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q14": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q15": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q16": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q17": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q18": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q21": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q22": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q23": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q24": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q26": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q28": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q29": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q30": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q31": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q32": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q33": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q06": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q07": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q09": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q10": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q11": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q12": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q14": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q16": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q18": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q19": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q20": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q21": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q22": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q23": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q24": {
+  "answer": "D",
+  "existing_explanation": ""
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "114-4-L12-Q50": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q05": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q06": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q18": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q20": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q21": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q22": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q23": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q35": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q44": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q12": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q14": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q17": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q21": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q27": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q29": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q31": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q32": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L12-Q38": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q13": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L12-Q27": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q08": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q13": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q15": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L12-Q17": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "SIM-L12201-001": {
+  "answer": "B",
+  "existing_explanation": "(A) × 單純 OCR 只能將照片上的手寫文字轉成純文字字串，無法理解區塊配置、箭頭流向與元件階層並組織成原型規格。\n\n(B) ✓ 正解。模型須同時解析圖像中的版面配置與手寫文字規則，完成跨模態關聯推理，並產出指定結構的 JSON 原型規格，正是多模態綜合理解與結構化輸出的典型應用。\n\n(C) × 圖像分類僅輸出整張圖所屬的固定類別標籤（如「手繪草圖」），無法產出細部介面規格。\n\n(D) × 文生圖是由文字產生新影像，與本題由「圖文草稿產出結構化規格」的方向及任務完全不同。\n\n干擾項設計理由：(A) 最具誘答性，因題幹提及白板手寫文字，容易讓未細想空間與結構轉換的考生誤選 OCR；(C)(D) 測試對常見電腦視覺與影像生成名詞的區辨。\n\n延伸考點：此類原型規格產出後，仍須由產品經理與前端工程師審核邊界條件與無障礙設計規範，不可未經查核直接投入正式開發。"
+ },
+ "SIM-L12201-002": {
+  "answer": "C",
+  "existing_explanation": "(A) × 國際公開榜單資料分布與電商自有品類、繁體中文規格標示及賣家實拍品質存在落差，無法替代實際業務驗證。\n\n(B) × 分開測試圖片與文字無法檢驗模型在「圖文聯合核對」時是否真正進行跨模態對齊，可能掩蓋模型只看文字忽略圖片的偏倚缺陷。\n\n(C) ✓ 正解。驗證多模態跨模態一致性，必須以實際案例同時輸入圖片與對應文字，且測試集須涵蓋一致與矛盾兩類樣本，才能真實量測模型的抓錯與整合判斷能力。\n\n(D) × 只測一致樣本會導致永遠回答「一致」的無效模型也能獲得滿分，完全無法測出模型偵測圖文不符的能力。\n\n干擾項設計理由：(B) 針對「拆開單測兩邊都有高分＝合起來也高分」的常見盲點；(D) 針對忽略負樣本（矛盾案例）的評測偏誤。\n\n延伸考點：上線後可進一步對模型標記為「高度疑似圖文不符」的案件轉由審核員覆核，並將人工裁決結果持續回流擴充評測集。"
+ },
+ "SIM-L12201-003": {
+  "answer": "A",
+  "existing_explanation": "(A) ✓ 正解。依任務規模與脈絡需求分級選用：一次性獨立小腳本用一般對話式 AI 工具門檻最低、產出最快；大型多檔案且具複雜相依的專案則須使用整合於開發環境（如 VS Code for Copilot、GitHub Copilot、Cursor）的程式碼輔助工具，以掌握跨檔案脈絡並支援差異檢視。\n\n(B) × 針對數十個相依檔案的專案靠手動複製貼上至網頁視窗，不僅效率極低、容易超出脈絡長度，更極易遺漏關聯介面修改。\n\n(C) × 對一次性簡易腳本強行要求建置重型 IDE 與插件環境，增加了不必要的導入與學習成本。\n\n(D) × 圖像生成與無程式碼表單工具皆無法對應本題的資料腳本轉換與核心計費後端重構需求。\n\n干擾項設計理由：(B)(C) 測試考生是否懂得「分級配適」，而非走「全部都用輕量聊天」或「全部都上重型 IDE」的單一極端。\n\n延伸考點：不論使用何種 AI 編碼工具，產出的程式碼在進入正式環境前皆須經過自動化測試、靜態安全掃描與工程師審查（Code Review），並注意不將公司機密程式碼輸入未受保護的免費帳號。"
+ },
+ "SIM-L12201-004": {
+  "answer": "D",
+  "existing_explanation": "(A) × 通用 ASR 在嘈雜現場易誤辨專有代號，若又放任模型自行推測潤飾且直接入庫，將產生語句流暢但編號或數值錯誤的高風險工單。\n\n(B) × 調高溫度會增加生成隨機性，反而使結構化巡檢紀錄更不穩定，且無助於解決噪音聽辨誤差。\n\n(C) × 每季事後抽查無法及時攔截當下發生的設備異常漏記，遠離現場的行政人員也難以還原當日實測數值。\n\n(D) ✓ 正解。事前以設備編號與專有名詞詞庫約束辨識與正規化範圍，事中於提交前針對低可信度關鍵欄位設計人工確認關卡，是嘈雜工業現場語音 AI 應用的標準雙層防錯機制。\n\n干擾項設計理由：(A) 利用「自動潤飾聽起來很聰明」包裝危險設計；(B) 混入無關且方向相反的溫度參數操作；(C) 以延遲的事後抽查替代即時事前／事中防錯。\n\n延伸考點：實務上除詞庫與低信心人工確認外，還可加上「數值合理區間檢核」（例如溫度讀數超出物理上下限立即警示），進一步提升巡檢資料品質。"
+ },
+ "G-L12-3.2-08": {
+  "answer": "B",
+  "existing_explanation": "在使用生成式AI 生成的內容時，適當標注引用來源是確保內容品質的重要措施。這樣做可以避免抄襲，尊重原作者的知識產權，並提供內容的可靠性和可追溯性。直接使用生成的內容進行學術報告（選項A）可能會導致學術不端行為，而減少人工參與的審查過程（選項C）則可能降低內容的準確性和品質。完全排除所有生成的資料（選項D）則過於極端，無法充分利用AI 技術的優勢。因此，適當標注引用來源是最佳選擇。"
+ },
+ "G-L12-3.2-09": {
+  "answer": "D",
+  "existing_explanation": "生成式AI 工具在使用體驗方面的優化方向包括提供更直觀的操作設計、支援自然語言指令以及提供智慧化的參數調整建議，而不是限制使用者自訂生成內容。"
+ },
+ "114-4-L12-Q04": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q05": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q07": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q09": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q10": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q11": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q14": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q15": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q17": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q18": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q19": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q22": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q23": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q26": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q28": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q29": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q39": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q40": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q41": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q42": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q44": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q47": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q48": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L12-Q49": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q02": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q09": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q10": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q12": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q13": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q14": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q15": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q16": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L12-Q19": {
+  "answer": "C",
+  "existing_explanation": ""
+ }
+}

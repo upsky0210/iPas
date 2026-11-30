@@ -1,0 +1,427 @@
+{
+ "G-L21-3-03": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "114-2-L21-Q01": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "情感分析的目的在於判斷文本所表達的情感傾向，例如正面、負面或中立，企業可據此追蹤顧客滿意度變化。A 偏向語氣或文體分析，C 是機器翻譯，D 是自動摘要，都不是情感分析的主要目的。"
+ },
+ "114-2-L21-Q02": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "Transformer 以自注意力機制讓序列中任一詞可直接與其他所有詞計算關聯，不受距離限制，因此能掌握長篇金融文件中的長距離語境依賴，提升翻譯準確度。B 卷積屬局部運算且不是 Transformer 的核心；C、D 是訓練策略，並非架構本身的優勢。"
+ },
+ "114-2-L21-Q03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "BERT 的 MLM 會隨機遮罩約 15% 的 token，讓模型同時利用左右兩側上下文預測被遮罩的原詞，藉此學到雙向語意表示。A 描述的是由左至右的自迴歸生成（如 GPT）；D 提到解碼器重建整句，但 BERT 只使用 Encoder。"
+ },
+ "114-2-L21-Q04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "Word2Vec（CBOW、Skip-gram）透過局部視窗預測上下文或中心詞來學習詞向量，屬於預測式模型；GloVe 則以整個語料的詞共現矩陣統計為基礎進行分解學習，屬於計數（共現統計）式模型。B 恰好把兩者特性對調，是最容易混淆的選項。"
+ },
+ "114-2-L21-Q05": {
+  "blind": "A",
+  "confidence": "medium",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "TF 未經長度正規化時，長文本中各詞出現次數普遍偏高，常見詞的 TF 被放大，使權重較難凸顯真正的關鍵詞。D 錯在 IDF 是依「包含該詞的文件數」計算，與單篇文件長度無關；B、C 亦非 TF-IDF 的限制。"
+ },
+ "114-2-L21-Q06": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "N-gram 依馬可夫假設，只以前 N−1 個詞估計下一個詞的機率，視窗外的資訊完全無法利用，因此句子局部通順，整體卻缺乏長距離語意連貫。D 錯在 N-gram 並非假設詞彼此獨立，它正是建模相鄰詞間的條件機率。"
+ },
+ "114-2-L21-Q16": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "Seq2Seq 以編碼器讀入整段輸入序列、解碼器產生長度可不同的輸出序列，最適合翻譯、摘要等「文字轉文字」任務。B 命名實體辨識屬逐詞序列標註，C 是統計與視覺化，A 數值預測通常以時間序列模型處理，皆非 Seq2Seq 的典型情境。"
+ },
+ "114-2-L21-Q18": {
+  "blind": "D",
+  "confidence": "medium",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "注意力分布過於平均時，可對注意力權重加入稀疏化約束（如 sparsemax、熵正則或 top-k），迫使模型只將權重集中在少數關鍵 token。A 提高點積的縮放除數會讓 softmax 輸入更小、分布更平坦，反而加劇問題；B 加入雜訊也無助於聚焦。"
+ },
+ "114-2-L21-Q19": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "反向翻譯先將目標語單語文本翻回來源語，產生偽平行語料，可在不蒐集新真實語料下擴增訓練資料、降低過擬合。A 擴大隱藏層會增加參數，使過擬合更嚴重；D 凍結所有層則無法適應新語言，泛化效果有限。"
+ },
+ "114-2-L21-Q33": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "Skip-gram 以中心詞預測周圍各詞，每次出現都會產生多組訓練樣本，罕見詞因而得到較充分的更新，向量品質較佳。D 的 CBOW 將上下文平均後預測中心詞，訓練較快但會稀釋低頻詞訊號，對罕見詞表現較差。"
+ },
+ "114-2-L21-Q47": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "多任務學習的總損失通常為各任務損失加總，若權重未平衡，梯度較大或收斂較快的任務會主導共享參數的更新，造成一個任務進步、另一個退步的任務競爭（負遷移）。題目已說明架構正確，因此 A、D 這類「架構不支援」的說法不成立。"
+ },
+ "115-1-L21-Q01": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "詞性標註是為每個詞彙標上語法類別，例如名詞、動詞、形容詞，可協助後續的句法分析與資訊擷取。B 描述的是斷詞（Tokenization），是詞性標註之前的步驟，最容易混淆；A 為翻譯，C 為情感分析。"
+ },
+ "115-1-L21-Q03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "CBOW 將多個上下文詞平均後預測中心詞，訓練速度較快、語意較平滑，但低頻詞訊號會被稀釋；Skip-gram 以中心詞分別預測各周圍詞，長尾詞可累積較多訓練樣本，向量品質較好但訓練較慢。A 與 C 都把兩者的特性說反了。"
+ },
+ "115-1-L21-Q04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "MLM 會隨機遮蔽輸入序列中部分 token，要求模型依據左右雙向上下文還原原始內容，使 BERT 學到雙向語境表示。A 是 GPT 類的自迴歸語言模型目標；D 誤把遮蔽當成縮減詞彙表的手段，與 MLM 無關。"
+ },
+ "115-1-L21-Q05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "One-Hot 向量維度等於詞彙表大小且高度稀疏，任兩詞的向量都互相正交，無法表達語意相近程度。Word2Vec 將詞映射到數百維的稠密向量，語意相近的詞在空間中距離較近，同時解決維度與語意兩項問題。A 屬於序列模型的功能；D 錯在 Word2Vec 是自監督學習，不需標註語料。"
+ },
+ "115-1-L21-Q11": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "自注意力為每個 token 產生 Query、Key、Value，以 Query 與所有 Key 的相似度經 softmax 得到權重，再對 Value 加權求和，使每個 token 都能直接與序列中所有 token 建立關聯。A 描述的是 RNN 的遞迴機制，C 是 CNN 的局部卷積，D 是傳統 Seq2Seq 的固定長度向量瓶頸。"
+ },
+ "SIM-L21101-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21101-002": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "note": "既有解析末尾殘留多餘文字「產業延伸」，疑為編輯殘留。答案 D 無誤。"
+ },
+ "SIM-L21101-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21101-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21101-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21101-006": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L21101-007": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21101-008": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L21-3-04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "既有解析稱 (D)「判斷影像是否含有文字」為目標偵測，不正確（較接近文字偵測／影像分類）；(A) 區分不同實體邊界也較接近實例分割而非語義分割。答案 C 無誤。"
+ },
+ "G-L21-3-05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L21-Q07": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "IoU 為預測框與真實框交集面積除以聯集面積；IoU 閾值設得越高，代表預測框必須與真實框重疊得越多才算正確偵測，因此評估的定位要求越嚴格。B 方向相反，提高閾值通常會使 mAP 下降；C 也並非提高 IoU 閾值的意義。"
+ },
+ "114-2-L21-Q08": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "Softmax 將整個輸入向量轉換為總和為 1 的機率分布，所有元素都會保留並以比例表示；Max-Pooling 則在每個局部區域只取最大值，以縮小特徵圖尺寸。B、D 把兩者用途對調：機率轉換與分類輸出屬 Softmax，降維屬 Pooling；A 錯在 Softmax 不會壓縮成單一值。"
+ },
+ "114-2-L21-Q34": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "全景分割結合語義分割與實例分割：每個像素都標上類別（含道路、建築等背景類），並對可數物件（如行人）區分不同個體，正符合題目兩項需求。C 實例分割主要處理可數物件，通常不涵蓋道路、天空等背景類別的逐像素標記。"
+ },
+ "115-1-L21-Q06": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "題幹附圖 115-1_L21_01.webp 僅為題目文字（題幹後半與選項）的截圖，並非情境圖，與文字重複且截圖右側被裁切；建議移除該圖或改附真正的分割示意圖。",
+  "explain": "語義分割為每個像素指定類別，但同類的不同個體會被標成同一類，無法分開兩名行人；實例分割除了像素級遮罩，還會為同類的每個物件建立獨立遮罩，因此能區分「行人#1」與「行人#2」。D 錯在兩者的關鍵差異正是是否區分個體。"
+ },
+ "115-1-L21-Q07": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "題目同時要求像素級遮罩與區分不同個體，即使是相同類別的商品也要分開標記，這正是實例分割的定義。B 物件偵測只輸出邊界框，沒有像素級遮罩；D 語義分割雖然是逐像素標記，但無法區分同類別的不同個體。"
+ },
+ "115-1-L21-Q10": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "YOLO 為單階段偵測器，一次前向運算即從整張影像直接迴歸物件位置與類別，速度快，適合即時影像流；Faster R-CNN 為兩階段架構，先由區域提議網路（RPN）產生候選區域，再對各區域分類與修正邊界框。C 錯在 YOLO 不依賴候選區域；D 則把 Faster R-CNN 說成單階段。"
+ },
+ "115-1-L21-Q29": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "Grad-CAM 只需一次前向與一次反向傳播，就能以目標類別的梯度加權最後卷積層特徵圖，產生類別關注熱力圖，速度快且以影像區域呈現，符合 200 毫秒內與不得大量取樣的要求。A 的 LIME 與 B 的 KernelSHAP 都需大量擾動取樣，速度慢；D 的 TreeExplainer 只適用於樹模型。"
+ },
+ "115-1-L21-Q32": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "卷積層輸出為（批次, 通道, 高, 寬）的多維張量，而 nn.Linear 需要（批次, 特徵數）的輸入，因此須以 Flatten（如 nn.Flatten() 或 x.view(x.size(0), -1)）展平成一維向量。A 的全域平均池化雖也可行，但池化後通常仍需展平，題目問的是必要的維度轉換；C 錯在 PyTorch 不會自動轉換維度。"
+ },
+ "115-1-L21-Q36": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "每類僅約 50 張影像時，使用在 ImageNet 等大型資料集預訓練的 CNN 進行遷移學習，可沿用已學到的通用視覺特徵，只需微調少量參數就能得到良好效果。B 從頭訓練 ViT 需要大量資料，極易過擬合；D 單純複製資料無法增加資訊量；C 的分群結果無法對應到既定類別。"
+ },
+ "SIM-L21102-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "既有解析排版損毀：「0.8 秒節拍」被拆成列表項「- 8 秒節拍」，數字錯誤需修正。答案 B 無誤。"
+ },
+ "SIM-L21102-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21102-003": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L21102-004": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L21102-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21102-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "既有解析含未渲染的 LaTeX「$\\ge$」，應改為「≥」。答案 B 無誤。"
+ },
+ "G-L21-3-06": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L21-3-07": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L21-Q17": {
+  "blind": "D",
+  "confidence": "medium",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "檢索階段的核心挑戰是相關性：向量相似度高的片段未必真正回答查詢意圖，若檢索到語意相近卻不相關的內容，後續生成必然偏離。A 屬於生成階段的上下文長度問題；B 只是工具選擇；C 是效能議題，都不是檢索品質的關鍵。"
+ },
+ "114-2-L21-Q20": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree",
+  "note": "A 的梯度懲罰（WGAN-GP）亦常用於穩定訓練、間接緩解模式崩潰，略有爭議；但 B 為最根本且最常見的作法，官方答案可接受。",
+  "explain": "WGAN 以 Wasserstein 距離取代原始 GAN 的 JS 散度損失，即使真假分布不重疊仍能提供有意義的梯度，使訓練更穩定，是緩解模式崩潰最常見的方法。A 的梯度懲罰是 WGAN-GP 用來滿足 Lipschitz 條件的輔助技巧，建立在 Wasserstein 損失之上；C 對潛在向量加入擾動無法根本解決問題。"
+ },
+ "114-2-L21-Q38": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "擴散模型的取樣步數決定去噪的精細程度，步數太少容易留下雜訊顆粒或細節模糊；增加步數並搭配高品質取樣器（如 DPM++），可更完整還原紋理與邊緣。A、D 都會使品質下降；C 錯在提高 CFG 會讓結果更貼近提示詞、多樣性降低，過高還可能造成失真。"
+ },
+ "114-2-L21-Q40": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "VAE 以顯式潛在變數與 KL 正則建模，潛在空間結構良好，但生成影像偏模糊；GAN 以對抗損失學習分布映射，品質高但訓練不穩定；擴散模型以條件式逐步去噪生成，兼具穩定性、高保真與多樣性。B 錯在 VAE 與擴散模型都不依賴對抗訓練；C 錯在馬可夫鏈是擴散模型的特徵。"
+ },
+ "114-2-L21-Q44": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "VAE 與 GAN 屬於生成模型，能學習顧客資料的分布並產生多樣化的虛擬樣本，供模擬不同策略與 A/B 測試，亦可結合條件或潛在表示輔助預測。A 隨機森林與 B 邏輯迴歸都是判別式模型，只能預測、無法生成新資料；D 強化學習著重於決策最佳化，並非生成樣本。"
+ },
+ "115-1-L21-Q02": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "LoRA 凍結原始預訓練權重，在各層旁加入兩個低秩矩陣 A、B（ΔW = BA），只訓練這些少量參數，可大幅降低可訓練參數量、梯度與最佳化器狀態所需的 GPU 記憶體。A 知識蒸餾、B 剪枝、D 稀疏注意力都會改變模型本身，不是在凍結權重前提下的參數高效微調。"
+ },
+ "115-1-L21-Q13": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "傳統微調以標註資料更新模型權重；提示微調則凍結模型參數，只訓練加在輸入端的軟提示向量，透過改變輸入表示來引導模型行為，可訓練參數極少。B 錯在兩者更新的對象根本不同，並非只是學習率差異；D 錯在兩者都建立在預訓練模型之上。"
+ },
+ "115-1-L21-Q14": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "凍結大部分預訓練權重，只微調如 LoRA 等少量新增模組，可限制對原有知識的改動，減輕災難性遺忘，同時降低計算資源需求。B 提高學習率會造成更劇烈的權重偏移，加重遺忘；C 只用醫療語料多輪訓練會使模型更偏離原有能力。"
+ },
+ "115-1-L21-Q15": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "可靠的多代理系統應由 Orchestrator 驗證 Worker 的輸出品質，不合格時重試或改派其他 Worker，並記錄失敗原因以便持續改善，如此單一節點失誤不會影響整體任務。A 直接採用不合格結果會讓錯誤向下傳遞；D 一失敗就整個中止，缺乏容錯能力。"
+ },
+ "115-1-L21-Q16": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "題目詢問的是「目前」最大營運商與充電樁數量，屬於即時性資訊，但 Agent 在第一輪就跳過工具，直接依內部知識作答，容易產生幻覺。System Prompt 應要求即時性問題先以 web_search 查證後再回答。B 多餘工具並非主因；C 移除 Thought 會失去 ReAct 的推理步驟。"
+ },
+ "SIM-L21103-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21103-002": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L21103-003": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L21103-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21103-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21103-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21103-007": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L21103-008": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21103-009": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L21-3-08": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ }
+}

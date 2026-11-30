@@ -1,0 +1,428 @@
+{
+ "SIM-L22301-008": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-5-04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-5-05": {
+  "blind": "C",
+  "confidence": "medium",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-5-06": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-5-08": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L22-5-10": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "異常偵測的目的是找出與多數正常模式明顯不同的少數樣本，即時偵測與平常行為差異很大的可疑金融交易正是典型應用，故選 C。A、D 屬時間序列預測，B 是違約與否的監督式分類，都不是在找離群樣本。"
+ },
+ "114-2-L22-Q12": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "隨機過採樣是把少數類的既有樣本直接複製多份，模型會反覆看到完全相同的資料點，容易把這些特定樣本「背起來」，造成過擬合，故選 A。過採樣會增加而非減少資料筆數，因此 C 錯；它也不會造成欄位缺失。"
+ },
+ "114-2-L22-Q14": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "A、B 各 5 筆，p=0.5，吉尼不純度 = 1 −(0.5²+0.5²) = 0.5。兩類別時吉尼不純度最大值為 1 − 1/2 = 0.5，正規化後 0.5 ÷ 0.5 = 1，代表最混雜，故選 D。0 代表完全純淨，只有全部同一類時才會出現。"
+ },
+ "114-2-L22-Q26": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "信賴度 = P(超級英雄|科幻) = 50%，表示看科幻影集者有一半也看超級英雄電影；搭配提升度 1.8 > 1，代表此傾向高於隨機水準，故 C 正確。B 錯在提升度大於 1 表示正向關聯而非無關；D 同時觀看 12% 不代表互斥。"
+ },
+ "114-2-L22-Q33": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "分位數迴歸不需假設殘差為常態分布，可直接針對 5%、1% 等尾部分位數建模，最能捕捉極端損失風險，故選 D。A、B 都建立在常態或對稱假設上；C 把 ±3σ 以外的資料裁掉，正好丟失了最需要評估的極端事件。"
+ },
+ "114-2-L22-Q37": {
+  "blind": "C",
+  "confidence": "medium",
+  "key": "C",
+  "verdict": "agree",
+  "note": "選項 D（僅調整決策閾值）也能提升召回率且不增加過擬合風險，具一定爭議；但依官方答案與常見教材取向，SMOTE 為較標準答案。",
+  "explain": "SMOTE 以少數類樣本與其近鄰之間內插產生新的合成樣本，能增加少數類的多樣性，比單純複製樣本較不易過擬合，故選 C。A 隨機過採樣只是重複原樣本，易過擬合；B 欠採樣會丟棄大量多數類資訊，在資料本已有限時並不理想。"
+ },
+ "114-2-L22-Q39": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "類別不平衡時，一般 K-fold 隨機切分可能使某些折的惡性樣本過多或過少，造成評估結果偏差。分層 K 折交叉驗證會讓每一折都維持與整體相同的類別比例（約 8:2），故選 D。降低 K 值或改用拔靴法都沒有處理類別比例不一致的問題。"
+ },
+ "114-2-L22-Q40": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "虛擬碼步驟 2 對 i = 1 到 N 迴圈，每次只取第 i 筆資料作為測試集、其餘 N−1 筆作為訓練集，最後平均 N 次的評估指標，這正是留一交叉驗證（LOOCV），故選 B。K-fold 每次保留的是一整折而非單筆；當 K = N 時才等同 LOOCV。"
+ },
+ "114-2-L22-Q41": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "虛擬碼先隨機選 X 個點作為初始中心，接著反覆執行「把每點指派給最近中心」與「以群內平均值更新中心」，直到中心不再變動，這就是 K-means 分群，故選 A。高斯混合模型使用機率式的軟分配與 EM 演算法，而非最近距離的硬分配。"
+ },
+ "115-1-L22-Q02": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "公式 G = 1 − Σpᵢ² 中的 pᵢ 是第 i 類在節點中所占的「比例」（該類樣本數 ÷ 節點總樣本數），而不是直接帶入樣本數，故 A 敘述不正確、為本題答案。若直接代入樣本數，結果會遠超出 0 到 1 的範圍。B、C、D 皆為吉尼不純度的正確描述。"
+ },
+ "115-1-L22-Q16": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "SVD 可將任意 m×n 矩陣分解為 UΣVᵀ，不論是否為方陣都適用，因此 A「只能分解方陣」不正確。需要方陣的是特徵值分解；使用者-商品評分矩陣通常為長方形矩陣，正是 SVD 的常見應用。B、C、D 對截斷 SVD、PCA 與 LSA 的描述均正確。"
+ },
+ "115-1-L22-Q18": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "提升度 = P(A∩B) /[P(A)×P(B)]，等於 1 表示 A、B 獨立，小於 1 為負向關聯，大於 1 為正向關聯，故 D 正確。A 把支援度的定義寫成信賴度，B 把信賴度的定義寫成支援度，兩者對調；C 錯在提升度範圍可大於 1，並非限制在 [0,1]。"
+ },
+ "115-1-L22-Q19": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "單項計數：A=5、B=4、C=2、D=4、E=4，C 未達門檻 3 被刪除。二項集：{B,E}=4（單號 1、3、4、5），其餘如 {A,B}、{A,D}、{A,E} 皆只有 2，未達門檻。{A,B,E} 僅出現 2 次，故最大頻繁項目集為 {B,E}，選 D。"
+ },
+ "115-1-L22-Q20": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "在詐欺僅占 0.5% 的資料上，模型只要全部預測「正常」就能得到 99.5% 準確率，卻一筆詐欺也抓不到（召回率 0%），因此準確率無法區分模型好壞，故選 B。類別不平衡本身不會直接造成訓練時間大增或梯度爆炸，A、C 不正確。"
+ },
+ "115-1-L22-Q22": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "此資料具週期、季節、趨勢及節日與颱風等事件，應依時間順序切分並以前進式驗證避免未來資訊外洩，再結合時間序列分解、滯後與滾動特徵及事件資訊，以 RMSE 與 MAPE 共同評估，故選 C。A 隨機切分會造成資料洩漏；B 忽略不定期事件，資訊不完整。"
+ },
+ "115-1-L22-Q24": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "肯德爾係數以一致對與不一致對的數量計算，受個別極端排名差異的影響較小，一般認為比斯皮爾曼更穩健；斯皮爾曼是將排名差平方後計算，對離群值較敏感，故 C 敘述不正確。B 正確：斯皮爾曼即是對排名值計算的皮爾森相關係數。"
+ },
+ "115-1-L22-Q25": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "資料極度不平衡時，以 Accuracy 為優化目標會讓模型偏向多數類。引入類別權重或成本敏感學習，可在損失函數中加重少數類（詐欺）被誤判的代價，直接改善對詐欺的偵測，故選 C。B 只看精確率會偏向保守預測而犧牲召回率；D 移除少數類則完全背離目標。"
+ },
+ "115-1-L22-Q32": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "流程在切分前就對全體資料執行 SMOTE，合成樣本是由原始少數類樣本內插而來，使得測試集中出現與訓練樣本高度相似的資料，形成資料洩漏，AUC 0.91 因而虛高，故選 B。正確作法是先切分，再只對訓練集做過採樣。C 提到的 PR-AUC 雖有參考價值，但不是失真的主因。"
+ },
+ "115-1-L22-Q33": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "資料已標註且為 8 類多類別分類，多類別羅吉斯迴歸可直接輸出各類別機率，訓練快、可擴充，也容易線上部署，故選 A。SVM 搭配 One-vs-One 需訓練 28 個二元分類器，在數十萬筆資料上訓練成本高；K-means 與 PCA 都不是監督式分類方法。"
+ },
+ "115-1-L22-Q34": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "羅吉斯迴歸透過 Sigmoid 函數把線性組合轉為 0 到 1 之間的機率，適合二元分類並能輸出「73% 為高銷量」這類可解釋的機率，故選 C。線性迴歸的輸出沒有上下限，可能小於 0 或大於 1，不適合直接當作機率；K-means 為非監督分群。"
+ },
+ "115-1-L22-Q40": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "虛擬碼計算測試點與每個訓練樣本的距離，依距離升序排序後取前 X 個最近鄰，再以多數決的標籤作為預測結果，這就是 K-近鄰（KNN）分類，故選 A。K-means 雖也用距離，但它是非監督分群，會反覆更新群中心，且不使用訓練標籤。"
+ },
+ "115-1-L22-Q43": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "附圖為各項指標皆 1.00 的分類報告，與題幹「準確率 99.95%」「報告未呈現召回率」不一致，疑似附錯圖或圖片與題幹版本不符；不影響答案 C。",
+  "explain": "以分類模型處理外掛偵測完全可行，監督式分類本來就是常見的異常偵測方法之一，因此 C「不可使用分類模型」不是合理的質疑理由，為本題答案。A、B、D 都正確指出：在少數類僅占 0.05% 時，只看 Accuracy 會掩蓋模型漏抓作弊者的問題，應檢視召回率等指標。"
+ },
+ "115-1-L22-Q44": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "note": "選項 D 末尾混入第 45~47 題的題組情境說明（df、customers 資料表），應移除。",
+  "explain": "營運目標是「不能放過任何一個作弊者」，即追求召回率最大化。降低判定門檻能讓更多樣本被判為作弊，雖會增加誤判，但可交由人工覆核，故選 A。B 提高門檻追求精確率，會漏掉更多作弊者；D 追求特異度 100% 則是在保護正常司機，與目標相反。"
+ },
+ "SIM-L22302-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22302-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22302-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22302-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "題幹文字破損：「模型達到\n- 6%」應為「模型達到 99.6%」，轉檔時被誤判為清單項目。"
+ },
+ "SIM-L22302-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22302-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22302-007": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L22302-008": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L22302-009": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22302-010": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22302-011": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L22-5-01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-5-02": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q21": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "Tufte 的資料密度原則強調在有限版面中呈現最多的有效資料。以顏色區分產品線，把多區域趨勢整合在同一張比例一致、標註清楚的圖中，最能讓主管一眼掌握整體走向，故選 B。A 分散成多張圖會降低資料密度；C 移除所有標籤會損害可讀性。"
+ },
+ "114-2-L22-Q22": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "相關係數矩陣能一次算出四檔股票兩兩之間的相關強度與正負方向，搭配熱力圖以顏色深淺呈現，可在單一圖表中快速比較，故選 D。B 兩兩繪製散佈圖需要 6 張圖，不符合「單一圖表」；A 直方圖只看單一股票的分布，無法呈現股票之間的關聯。"
+ },
+ "114-2-L22-Q25": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "消費金額高度右偏、IQR 很窄但高金額離群值多時，改用對數刻度可把擠在一起的低金額區拉開，同時容納高金額族群，更能凸顯不同消費層級的差異，故選 A。B 刪除離群值會丟掉高價值客群；C 等距分箱在偏態資料下會讓多數資料落入同一箱。"
+ },
+ "114-2-L22-Q45": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "note": "缺少題組共用情境（遊戲銷售資料集 data 的欄位說明，如 Platform、Global_Sales、NA_Sales 等），建議補上 shared_context；本題仍可作答。",
+  "explain": "要統計每個平台的全球銷售總額，須先以 groupby(\"Platform\") 分組，再對 Global_Sales 做 sum() 加總，最後以 plot(kind=\"bar\") 畫長條圖，故選 A。B 的 count() 與 C 的 value_counts() 計算的是遊戲筆數而非銷售額；D 的 mean() 為平均銷售額。"
+ },
+ "114-2-L22-Q46": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "缺少題組共用情境（遊戲銷售資料集欄位說明），建議補上 shared_context。",
+  "explain": "四個地區銷售額分屬四個欄位，須先以 pd.melt 轉為長格式（variable 為地區名、value 為銷售額），再用 sns.barplot 搭配 estimator=sum 計算各地區總額，故選 C。A 的 countplot 只計算筆數；D 的 histplot 呈現的是數值分布，而非各地區總額比較。"
+ },
+ "114-2-L22-Q47": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項 D 末尾混入第 48~50 題的題組說明與兩張圖片（marketing.csv），應移除並改放在後續題目的 shared_context。",
+  "explain": "要找北美銷售前五名，應先用 data.nlargest(5, \"NA_Sales\") 依 NA_Sales 取出最大的 5 筆，再以 sns.barplot 繪製條狀圖，故選 B。A 的 data.head(5) 只是取前 5 列，除非資料已依 NA_Sales 排序，否則不是前五名；C 用折線圖不適合比較類別。"
+ },
+ "115-1-L22-Q27": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "Tufte 的資料密度原則是在有限的版面空間中呈現盡可能多的有效資料，同時維持可讀性與清楚的層次，故選 D。B 把軸標籤與圖例全部移除，過度解讀了「減少非資料墨水」，反而損害理解；A 分散成多張圖會降低密度；C 的裝飾元素屬於應避免的圖表垃圾。"
+ },
+ "115-1-L22-Q28": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "A、B、C 實際只差 0.8 個百分點，若 y 軸從 3% 附近起算，長條長度差距會被放大數倍，讀者容易誤以為差異很大，造成視覺誤導，故選 C。B 看似合理，但截斷座標軸並非誠實呈現小差異的方式，應改用點圖或明確標示截斷。"
+ },
+ "115-1-L22-Q29": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "折線圖以線段連接依時間排列的資料點，最能呈現連續數值（如推論延遲）隨時間的變化趨勢，也方便疊加 200 ms 的 SLA 門檻線，故選 D。面積圖強調累積量或占比，散佈圖用於兩變數關係，長條圖適合類別比較，皆不如折線圖適合呈現時間趨勢。"
+ },
+ "SIM-L22303-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22303-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22303-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22303-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22303-005": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L22303-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-6-02": {
+  "blind": "C",
+  "confidence": "medium",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-6-10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q28": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "在數百維以上的高維空間中，任兩點之間的距離會趨於相近（維度詛咒），使得 ε 鄰域內幾乎找不到足夠的鄰居，所有點都無法成為核心點而被標為雜訊，故選 A。若是 MinPts 設得太小，反而會讓更多點成為核心點，與題述現象相反，C 錯。"
+ },
+ "115-1-L22-Q30": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項 B 以「局部極小值」描述，較精確的說法是大批次易收斂到「尖銳極小值（sharp minima）」；不影響作答。",
+  "explain": "大批次的梯度平均了大量樣本，雜訊小、更新穩定，但缺乏隨機擾動，容易收斂到較尖銳的極小值，使泛化能力較差；小批次的梯度雜訊則有助於跳出並找到較平坦的解，故選 B。C 錯在梯度爆炸與批次大小造成的隨機性並無直接關係。"
+ },
+ "SIM-L22401-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22401-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22401-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ }
+}

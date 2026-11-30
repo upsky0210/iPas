@@ -1,0 +1,430 @@
+{
+ "115-4-L11-Q48": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "AI 代理的核心在於接收目標後能自主分解任務、呼叫訂單與物流等外部工具，並依每一步的執行結果調整後續行動，故選C。A只是檢索增強生成（RAG）的問答，B是固定流程的靜態自動化，D則是分類後交由人工決定，都缺少自主規劃與動態調整。"
+ },
+ "SIM-L11402-001": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L11402-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L11402-003": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L11402-004": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-01": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-06": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-07": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-08": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-09": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "note": "既有解析寫「法律文件」，與選項D「法律判決」用詞不一致，宜統一。"
+ },
+ "G-L12-3.1-10": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-4-L12-Q01": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "shared_context 欄位只有「題目」二字，疑為擷取殘留，應刪除。",
+  "explain": "在Low Code 平台中，模型是以抽象方式描述資料結構、業務流程與介面邏輯的核心，平台據此產生應用並影響後續設計與維護，故選B。A低估了模型對應用邏輯的影響；D誤以為程式碼自動生成可取代模型，事實上自動生成正是以模型為基礎。"
+ },
+ "114-4-L12-Q06": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "需求同時包含快速產生介面、個人化體驗與行銷內容自動產出，B以生成式AI在No Code平台自動建立介面模板，並結合使用者資料即時產生個人化功能與推播，三項目標皆涵蓋。A仍需手動整合、速度受限；C只著重開發速度與通用模組，缺少個人化；D完全不經人工驗證，風險過高。"
+ },
+ "115-1-L12-Q03": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "儀表板顯示結果是否穩定可信，取決於背後資料來源是否穩定串接且能即時正確更新，因此應優先確認A。B的預測建議、C的介面與權限、D的流程通知雖有價值，但都建立在資料正確之上，無法直接確保顯示結果的可信度。"
+ },
+ "115-1-L12-Q07": {
+  "blind": "A",
+  "confidence": "medium",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "主流No-Code/Low-Code平台通常內建角色權限、資料存取控管與操作紀錄等功能，可協助企業把治理規範落實到各部門自建的應用中，故選A。B過度悲觀；C忽略平台內建的控管能力；D錯誤，自動化並不會降低治理與合規要求，反而因使用者擴大更需加強管理。"
+ },
+ "115-1-L12-Q11": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "No-Code平台的典型用途是讓業務人員以視覺化方式自行調整分析畫面與指標，AutoML則專門自動完成特徵處理、演算法選擇與調參以建立預測模型，故B分工最合理。A把兩者的定位顛倒；C、D只導入單一工具，無法兼顧兩種不同性質的需求。"
+ },
+ "115-1-L12-Q27": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "n8n是可視化的工作流自動化工具，能以節點串接AI檢測API、檔案系統與通訊軟體，建置快速且必要時可加入自訂程式碼，適合具一定開發人力、又要保留調整彈性的公司，故選A。B委外開發耗時且後續調整依賴廠商；C現成軟體彈性不足；D以Excel巨集加人工作業難以自動化。"
+ },
+ "115-1-L12-Q29": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "合作社只有一位具基礎程式概念的人員，需要串接通知、建立案件與排程等流程，Low-Code平台以視覺化拖拉為主、必要時寫少量程式即可完成，故選C。A從零開發超出人力；B純No-Code在客製整合時可能受限；D現成軟體不客製化，難以符合特定流程。"
+ },
+ "115-1-L12-Q32": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "No-Code/Low-Code平台在模型訓練上的典型特性，是以視覺化介面與標準化流程（如資料匯入、自動調參、評估）引導使用者完成訓練與調校，故選A。B錯在多數平台支援以自有資料重新訓練；C、D把平台功能過度窄化，與一般平台的定位不符。"
+ },
+ "115-1-L12-Q34": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "功能重複、欄位定義不一致、應用未審核即上線及權限維運混亂，共同指向缺乏統一的開發規範與上線審核機制，故選A。B把自主性本身當成問題，但自主性是平台價值所在，關鍵在於缺乏治理；C、D只能解釋局部現象，並非根本原因。"
+ },
+ "115-2-L12-Q02": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "需求是依「退費意圖」與「金額大於10,000元」兩個條件決定是否發送緊急通知，屬於依條件決定流程走向，應使用條件分支（Router）元件，故選A。B的Formatter只轉換資料格式；C的Iterator用於逐筆處理多筆資料；D的Aggregator用於合併多筆資料，皆不負責條件判斷。"
+ },
+ "115-2-L12-Q06": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "要與ERP、倉儲及通知平台串接，關鍵在平台是否提供豐富API介接、Webhooks事件觸發與開放式架構，故選B。A的部署位置屬資安考量而非整合能力；C的還原原始碼工具與整合無直接關係；D封閉式架構反而會限制與外部系統整合。"
+ },
+ "115-2-L12-Q07": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "要在維持AI民主化的前提下改善重複開發與模型使用不一致，應建立應用開發與模型使用的治理規範與共用標準，讓各部門仍可自行開發但有一致規則，故選B。A與C直接收回開發權或放棄工具，違背民主化精神；D限制使用範圍並未處理治理問題。"
+ },
+ "115-2-L12-Q08": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "Webhook是事件發生時由來源系統主動推送資訊給接收端，C中有符合條件的空位釋出（事件）時，餐廳依約定方式直接通知你，最符合此邏輯。A是每隔10分鐘定期查詢的輪詢（Polling），最容易混淆；B需自行查看；D是定期寄送，並非由事件觸發。"
+ },
+ "115-2-L12-Q09": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "公司資訊人員只有兩人且不具開發能力，又不想導入大型系統，以No-Code工具串接AI檢測、通知與報表即可快速建立自動化流程，故選A。B委外客製耗時且成本高；C需進行系統整合與客製設定，對現有人力負擔較重；D仍依賴人工，無法達成自動化。"
+ },
+ "115-2-L12-Q11": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "AutoML能自動完成特徵處理、模型選擇、訓練與調參，讓非技術背景的行銷人員不必依賴IT也能快速建立並上線情緒分類模型，故選B。A錯在AutoML的目的正是降低對Python與框架的要求；C、D對AutoML的適用範圍與實用性描述皆不正確。"
+ },
+ "115-3-L12-Q05": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "note": "題幹「向倉儲系統及物流商查詢服務查詢訂單」語句重複不通順，疑為原題排版問題，不影響作答。",
+  "explain": "流程需等倉儲系統與物流商兩個來源都回傳後，把「配送狀態」與「預計送達時間」合併為一則回覆，這正是聚合器（Aggregator）的功能，故選A。B的Router負責分流，本身不會合併結果；C的Filter只篩選資料；D的Iterator是逐筆處理，會產生多次輸出而非單一整合訊息。"
+ },
+ "115-3-L12-Q49": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "銀行要以自有交易資料建立專屬模型，且需要自動特徵轉換、自動比較多種演算法與自動超參數調校，正是AutoML的核心功能，故選A。B的PyTorch、TensorFlow需要專業人員撰寫程式；C預訓練服務難以針對自有資料建立專屬偵測模型；D規則引擎依賴人工訂定規則，不是機器學習。"
+ },
+ "115-4-L12-Q01": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "問題出在付款前未檢查帳戶是否被標記暫停，應把帳戶狀態納入付款前的判斷條件，符合暫停條件時轉入例外處理，其餘照常自動付款，故選B。A屬事後檢查，款項可能已付出；C降低金額仍屬不當付款；D直接排除資料會造成請款紀錄遺失，無法後續追蹤。"
+ },
+ "115-4-L12-Q02": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "請購表單、分級簽核與進度查詢適合以No-Code快速建置，而無API的舊系統可由RPA模擬人工操作完成查詢與輸入，不必改造舊系統，故選B。A以RPA建立表單與簽核並非其強項；C保留人工操作，效率未改善；D重建舊系統功能耗時，違反縮短導入時間的目標。"
+ },
+ "115-4-L12-Q03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "系統涉及病患個資，須依職務限制存取範圍並保留操作紀錄，B同時具備角色化存取控管、完整操作紀錄、資料保護與標準API，完全符合需求。C雖有加密與紀錄，但所有使用者存取範圍相同，違反依職務限制；A只有基本權限，D未提及操作紀錄。"
+ },
+ "SIM-L12101-001": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L12101-002": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L12101-003": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-02": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L12-3.1-05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-4-L12-Q03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "跨部門流程與外部服務整合要具備可測試性，需要可重複執行的自動化測試，並以API或服務虛擬化模擬外部服務進行模組化驗證，故選B。A的即時預覽與基本單元測試只能驗證常見流程，難以涵蓋整合情境；C只測介面表面；D等上線後才修正，並非可測試性設計。"
+ },
+ "114-4-L12-Q33": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "No Code平台的核心價值是以可視化建模介面降低技術門檻，讓業務與技術人員能共同參與，促進跨部門協作，故選C。A的資料標註、B的基礎設施擴展與D的進階特徵工程，分別屬資料工具、雲端架構與專業建模範疇，並非No Code平台主要解決的問題。"
+ },
+ "115-1-L12-Q08": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "邊緣裝置的CPU、記憶體與儲存等資源通常遠少於雲端伺服器，相同應用移到邊緣後容易出現延遲與效能下降，故選D。A錯在邊緣架構並不會降低效能需求；B錯在許多平台也可部署至邊緣；C與題目觀察到的現象相反。"
+ },
+ "115-1-L12-Q33": {
+  "blind": "A",
+  "confidence": "medium",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "各科室要自行建立表單並保有調整彈性，Low-Code平台能降低開發與維運負擔；要自動判讀並分類自由填寫的內容，呼叫預訓練語言模型API即可，不需自建模型，故選A。B的規則式自動化難以理解多樣的自然語言內容；C開發維運負擔重；D仰賴人工標記，效率低。"
+ },
+ "115-1-L12-Q49": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "要確保跨部門與外部服務整合的可靠性與可測試性，應建立自動化測試流程，以模擬外部服務搭配可重複執行的整合測試，故選B。A只靠流程模擬與預覽，僅檢查常用路徑，覆蓋不足；C只測介面操作；D延到上線後才修正，無法事前確保可靠性。"
+ },
+ "115-2-L12-Q05": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "資料以專有格式儲存、匯出受限又沒有標準API，代表未來更換系統時資料與功能難以遷移，企業將被原平台綁住，形成供應商鎖定（Vendor Lock-in），故選D。A與No-Code的特性相反；B的效能逐漸下降與C的資安漏洞，都無法從題目資訊直接推得。"
+ },
+ "115-2-L12-Q10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "Low-Code平台底層封裝通用框架與抽象層，使用者難以針對毫秒級延遲與每秒上萬筆的高吞吐量進行深度底層優化，這是其先天限制，故選C。A、B宣稱完全無法串接外部API並不正確，多數平台支援API串接；D亦錯，平台多可建立動態更新介面。"
+ },
+ "115-3-L12-Q01": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "多雲架構會影響應用的部署位置、資料落地與合規，導入前須確認No-Code/Low-Code平台支援企業規劃的多雲部署，並符合資安與法規要求，故選D。A忽略多雲對平台的影響；B一遇限制就全面改採傳統開發，過於極端；C只看跨雲連線，忽略部署限制。"
+ },
+ "115-3-L12-Q02": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "Low-Code的主要優勢是以視覺化設計介面與可重複使用元件降低開發門檻，讓業務人員參與建置，同時提升資訊部門的開發與維護效率，故選D。A、B、C都含有「完全省去維護」「不需任何轉換」「不需安全稽核」等過度保證的說法，與實務不符。"
+ },
+ "115-3-L12-Q04": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "平台不支援串接外部自訂AI模型，也無法擴充資料模型與介面元件，反映企業只能使用供應商提供的功能，難以高度客製或整合新技術，故選D。A談的是效能瓶頸，題目並未描述；B與資安無關；C與No-Code降低開發人力的特性相反。"
+ },
+ "115-3-L12-Q06": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "Low-Code平台主要提供通用元件與流程設計能力，若核心是企業專屬且需大量客製的排程演算法，通常仍需自行撰寫程式或搭配傳統開發，故選B。A、C、D分別宣稱平台不能整合ERP/MES、不支援圖表、只能單人使用，均不符合一般Low-Code平台的能力。"
+ },
+ "115-4-L12-Q04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "會員登入、表單、通知與API串接適合使用Low-Code現成元件，而候補順位需依多項規則即時計算且有尖峰併發，宜以自訂程式處理，並事先測試尖峰量能與使用成本，故選C。A擅自改變候補規則，違反題目前提；B全部自行開發，犧牲開發時效；D每日彙整無法即時計算。"
+ },
+ "115-4-L12-Q05": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "一般流程用平台既有元件即可快速完成，特殊合約的客製判斷則透過自訂程式或外部服務擴充，可兼顧開發效率與特殊需求，故選D。A全面重寫犧牲效率；B硬拆成大量元件仍無法完整支援且難以維護；C把特殊客戶轉成一般格式會違反合約條件。"
+ },
+ "SIM-L12102-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L12102-002": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L12102-003": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "G-L12-3.2-01": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "G-L12-3.2-02": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L12-3.2-03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L12-3.2-05": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L12-3.2-06": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-4-L12-Q13": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "note": "選項A結尾多出「；題目」擷取殘留，應刪除。另Copilot現已不只使用Codex，選項D敘述屬早期事實，答案仍可接受。",
+  "explain": "GitHub Copilot以OpenAI的Codex模型起家（目前已改用更新的GPT等大型語言模型），能在開發者撰寫程式時即時建議整行或整個函式，故選D。A誤把它當成搜尋程式碼資料庫的工具；B錯在它也可用於私有專案與本地IDE；C錯在它是生成式模型推論，而非靜態分析推導。"
+ },
+ "114-4-L12-Q20": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "note": "選項D結尾多出「題目」二字擷取殘留，應刪除。",
+  "explain": "肺炎判讀本質上是影像分類任務，若誤用生成式模型，可能產生看似合理但與實際影像不符的診斷結論（幻覺），造成誤診並衍生醫療與法律責任，故選D。A、B、C都把生成式模型的差異淡化為文字表達、完整性或效率問題，忽略其可能直接影響診斷正確性。"
+ },
+ "114-4-L12-Q21": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "目標是優先提升準確性，應先處理上游錯誤：先微調ASR改善專業術語辨識（1），再微調LLM並加入RAG提升回答精確度（2），接著調整生成溫度平衡準確與多樣性（4），延遲可接受故最後才優化架構（3），即1→2→4→3，故選A。B先處理LLM會讓錯誤的語音輸入持續影響結果。"
+ },
+ "114-4-L12-Q25": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "圖像描述要與圖片內容精準對應，關鍵在生成過程中同時結合影像特徵與語言建模（例如以視覺編碼器加上注意力機制），讓每個生成的詞都參照影像資訊，故選B。A、C、D都只改善文字本身的流暢性或連貫性，沒有讓輸出與影像內容對齊。"
+ },
+ "114-4-L12-Q27": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "會議摘要要具有語意品質與使用價值，需知道誰說了什麼、討論在哪裡換主題，因此在轉成文字後標註發言角色與主題邊界，再結合語意分群動態摘要最為有效，故選C。A直接把逐字稿交給模型，缺乏結構；B只靠關鍵字索引，難以掌握語意；D仰賴人工，不是即時摘要。"
+ }
+}

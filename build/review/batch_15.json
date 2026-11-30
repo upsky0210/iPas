@@ -1,0 +1,837 @@
+[
+ {
+  "id": "SIM-L22201-006",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 4章 數據收集與清理",
+  "stem": "資料工程師執行資料整合管線，使用 pandas 合併「客戶基本資訊表 `df_user`（記錄客戶註冊資料，原本預期每位客戶一筆，共 1,000 筆）」與「交易紀錄表 `df_trans`（共 5,000 筆訂單）」。工程師執行 `merged = pd.merge(df_user, df_trans, on = 'user_id', how = 'left')`，結果發現 `merged` 的資料列數竟暴增至 12,000 筆，遠超出預期的 5,000 筆。造成此資料筆數非預期大幅膨脹的最核心原因為何？",
+  "options": {
+   "A": "`how='left'` 在遇到多筆交易時，必然會自動將所有客戶列數複製放大倍數",
+   "B": "`df_user` 中的 `user_id` 存在重複鍵值（非唯一定位鍵），導致與 `df_trans` 發生多對多（Many-to-Many）的笛卡兒乘積膨脹",
+   "C": "pandas 的 `merge` 函式不支援一對多關聯，合併前必須先將交易紀錄表聚合為單一列",
+   "D": "合併時未指定 `sort=True`，導致排序混亂產生重複虛擬列"
+  }
+ },
+ {
+  "id": "G-L22-4-03",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "哪一種資料儲存系統較適合處理半結構化資料，如JSON 或XML？",
+  "options": {
+   "A": "關聯式資料庫（RDBMS）",
+   "B": "鍵值資料庫",
+   "C": "文件型NoSQL 資料庫",
+   "D": "圖形資料庫"
+  }
+ },
+ {
+  "id": "G-L22-4-04",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "下列何者為分散式資料儲存架構中的一項核心特徵？",
+  "options": {
+   "A": "集中式備份",
+   "B": "單點故障容忍度高",
+   "C": "跨節點資料切分與冗餘備援",
+   "D": "僅支援結構化資料格式"
+  }
+ },
+ {
+  "id": "G-L22-4-09",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "在大數據架構中，資料湖（Data Lake）與傳統資料倉儲最大的差異為何？",
+  "options": {
+   "A": "資料湖僅支援結構化資料",
+   "B": "資料湖支援多樣資料型態且不需預先定義結構",
+   "C": "資料倉儲無法查詢資料",
+   "D": "資料湖適用於即時交易分析"
+  }
+ },
+ {
+  "id": "114-2-L22-Q07",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "在資料庫的ACID 特性中，下列何者為「原子性(Atomicity)」的正確定\n義？",
+  "options": {
+   "A": "所有資料欄位必須為相同型別",
+   "B": "每次交易需以批次方式執行",
+   "C": "交易不可分割，需完全成功或完全失敗",
+   "D": "系統會自動同步交易資料至所有節點"
+  }
+ },
+ {
+  "id": "114-2-L22-Q18",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某人工智慧團隊使用分散式資料庫(Distributed Database)儲存模型訓練資料，並在更新訓練樣本時啟用多節點交易。若其中一個節點在交易過程中發生錯誤，但系統仍確保整體資料不會出現部分更新、最終狀態維持一致，下列何者最能說明此現象？",
+  "options": {
+   "A": "系統透過原子性(Atomicity)確保交易必須全部成功或全部回復 (Rollback)",
+   "B": "系統透過一致性(Consistency)確保交易完成後資料符合完整性規則",
+   "C": "系統透過隔離性(Isolation)避免多筆交易同時存取或修改相同資料",
+   "D": "系統透過持久性(Durability)確保交易一旦提交，其結果將永久保留於資料庫中"
+  }
+ },
+ {
+  "id": "114-2-L22-Q34",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "在圖形資料庫(Graph Database)中建模社群平台資料時，若每筆「按\n讚」行為都包含時間戳記(Timestamp)與裝置類型(Device Type)等資訊。若希望同時保留使用者與貼文之間的互動關係，並能有效查詢「按\n讚」的行為屬性，下列哪一種設計方式最為合適？",
+  "options": {
+   "A": "將「按讚」視為節點(Node)，與使用者建立邊(Edge)",
+   "B": "將「按讚」資訊作為邊的屬性(Property)儲存，連結使用者與被按讚的貼文節點",
+   "C": "把「按讚」資訊直接寫入使用者節點中作為屬性",
+   "D": "建立「按讚紀錄表」並將資料存入關聯式資料庫"
+  }
+ },
+ {
+  "id": "114-2-L22-Q35",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某企業欲建構知識圖譜(Knowledge Graph)，以整合內部的研究報告、專利資料與專家知識，並支援語意查詢與關聯推理。若希望模型能具備良好的語意擴展性與高效推理能力，下列哪一種圖模型設計最為合適？",
+  "options": {
+   "A": "僅以節點(Node)與邊(Edge)表示，所有資訊存放於節點屬性中",
+   "B": "將資料結構建為 RDF(Resource Description Framework)三元組 (Subject–Predicate–Object)",
+   "C": "使用文件型資料庫儲存內容，並以標籤(Tag)連接節點",
+   "D": "採用關聯式資料庫儲存對應關係，並搭配預建索引加速查詢"
+  }
+ },
+ {
+  "id": "115-1-L22-Q13",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某電商平台正在重構商品資料架構，需同時支援三個系統：商品管理後台需處理結構化與半結構化資料(如巢狀庫存與不同類別商品欄位差異)，並支援複雜條件查詢；AI推薦系統需儲存高維向量(1,536 維)並進行高效相似度搜尋(高QPS)；即時庫存服務則要求ACID 且延遲低於10ms，以避免超賣。在此情境下，哪種資料庫架構最適合？",
+  "options": {
+   "A": "全部使用關聯式資料庫，透過JSON 欄位儲存巢狀資料，並以延伸套件支援向量搜尋，同時以資料列鎖(Row-level Lock)處理庫存扣減",
+   "B": "商品資料使用文件型資料庫，向量搜尋使用專用向量資料庫，庫存服務使用關聯式資料庫，各系統依需求選擇最適合的資料庫",
+   "C": "全部使用文件型資料庫，同時處理商品資料、向量搜尋與庫存服務，以統一技術棧降低維運複雜度",
+   "D": "商品與向量資料使用搜尋引擎型資料庫，並以文件更新機制處理庫存扣減"
+  }
+ },
+ {
+  "id": "115-1-L22-Q14",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某AI 平台的資料量已達PB 級，單一資料庫節點已無法負荷，決定採用分片(Sharding)策略。下列何者為Sharding 設計的主要目的？",
+  "options": {
+   "A": "增加資料備份數量以提升安全性",
+   "B": "將查詢結果預先計算以降低延遲",
+   "C": "將資料水平分割以提升擴展性與負載均衡",
+   "D": "將資料壓縮以減少儲存成本"
+  }
+ },
+ {
+  "id": "115-1-L22-Q31",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某公司中，A 團隊負責信用評分模型，B 團隊負責詐欺偵測模型，兩團隊皆需要「使用者過去30 天交易行為」資料，但各自會進行特徵工程與後續工作。以公司整體管理角度，下列何者為導入統一管理與共用特徵的主要目的？",
+  "options": {
+   "A": "模型推論延遲過高，導致線上服務回應時間不符合系統即時性需求與使用體驗要求",
+   "B": "降低跨團隊重複開發的維護成本",
+   "C": "訓練資料儲存空間不足，造成歷史資料保存與批次訓練流程效率下降問題",
+   "D": "模型版本管理混亂，導致不同模型部署與回溯分析困難並增加維運複雜度"
+  }
+ },
+ {
+  "id": "115-1-L22-Q36",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某AI 系統架構師正在為一個電子商務資料湖(Data Lake)設計系統。該資料湖儲存數百億筆使用者點擊紀錄，並作為企業主要的分析資料來源。系統需讓非技術背景的行銷人員能以自然語言查詢數據洞察(如：上個月台北市購買3C 產品的女性轉換率為何？)，同時滿足高精確性、可擴展性，支援資料庫層級的權限控管與查詢審計，並確保查詢結果可由資料庫引擎精確執行。在此情境下，下列何者為最適合的系統架構？",
+  "options": {
+   "A": "協同過濾(Collaborative Filtering)：根據歷史查詢推薦相似問題的答案，無法執行新問題的即時計算",
+   "B": "檢索增強生成(RAG)：讓LLM 檢索相關資料後生成回答，但無法可靠執行大規模數值聚合與精確統計查詢",
+   "C": "生成對抗網路(GAN)：用於生成合成資料或模擬數據分佈，可用於資料擴增，但不適合即時查詢與資料庫聚合運算",
+   "D": "Text-to-SQL Agent：由LLM 將自然語言轉換為SQL 查詢，交由分散式資料庫執行，兼顧自然語言彈性與資料查詢精確性"
+  }
+ },
+ {
+  "id": "SIM-L22202-001",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某電信商需分析三年份、每日數十億筆的通話明細，典型查詢為「依區域與月份彙總通話時長」，僅使用 50 個欄位中的 4 個。下列儲存設計何者最為適當？",
+  "options": {
+   "A": "使用列式儲存的 OLTP 關聯式資料庫，並建立大量索引",
+   "B": "採用欄式儲存的分析型資料庫，並以星狀綱要組織事實表與維度表",
+   "C": "全部存入鍵值資料庫，以通話 ID 為 key",
+   "D": "存成大量小型 CSV 檔案，查詢時再逐一讀取"
+  }
+ },
+ {
+  "id": "SIM-L22202-002",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "關於 CAP 定理之敘述，下列何者最為正確？",
+  "options": {
+   "A": "分散式系統可以同時完全滿足一致性、可用性與分區容忍性",
+   "B": "由於網路分區無法避免，實務上是在保有分區容忍性的前提下，於一致性與可用性之間取捨",
+   "C": "CAP 定理只適用於關聯式資料庫",
+   "D": "選擇可用性即代表系統永遠不會回傳錯誤資料"
+  }
+ },
+ {
+  "id": "SIM-L22202-003",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某銀行欲建置系統，分析帳戶之間的轉帳網絡以找出可能的人頭帳戶集團，典型查詢為「找出與某帳戶在三層關係內相連的所有帳戶」。下列資料庫類型何者最為適當？",
+  "options": {
+   "A": "鍵值資料庫",
+   "B": "欄族資料庫",
+   "C": "圖資料庫",
+   "D": "文件資料庫"
+  }
+ },
+ {
+  "id": "SIM-L22202-004",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "關於下列讀檔程式之敘述，何者錯誤？\n\n\n```\ndf= pd.read_csv('log.csv', usecols=['ts','region','duration'], dtype={'region':'category'})\nprint(df.dtypes)\nprint(df.memory_usage(deep=True).sum())\n\n```",
+  "options": {
+   "A": "usecols 只讀取指定欄位，可顯著降低記憶體用量",
+   "B": "將 region 指定為 category 型別，在重複值多時可大幅節省記憶體",
+   "C": "`df.dtypes`回傳 Series，列出各欄型別",
+   "D": "ts 欄會被自動解析為日期時間型別，無須額外指定"
+  }
+ },
+ {
+  "id": "SIM-L22202-005",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某平台每天新增數億筆點擊紀錄，保存在物件儲存。模型訓練只用到 300 個欄位中的 12 個，而且稽核要求能重現三個月前某次訓練所用的資料。下列方案何者最適當？",
+  "options": {
+   "A": "每天存成一個 CSV 檔，訓練時全部載入記憶體再挑選欄位",
+   "B": "以 Parquet 存放並用開放表格式（如 Delta Lake 或 Iceberg）管理，依日期分區，每次訓練記錄所讀取的表格版本",
+   "C": "全部寫入線上交易用的關聯式資料庫，以主鍵逐筆查詢讀取",
+   "D": "以 JSON 存放，每週覆寫成最新版本以節省空間"
+  }
+ },
+ {
+  "id": "SIM-L22202-006",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 5章 數據儲存與管理",
+  "stem": "某團隊以四張 GPU 訓練影像分類模型，訓練資料是存在物件儲存中的 3,000 萬張 JPEG 小檔（平均 50 KB）。監控顯示 GPU 使用率長期低於 30%，而資料讀取的 I/O 等待時間很高。下列改善何者最直接有效？",
+  "options": {
+   "A": "把影像轉存到關聯式資料庫的二進位欄位",
+   "B": "把影像打包成數百 MB 的分片檔循序讀取，並以多個工作行程預先載入下一批資料",
+   "C": "把影像轉成 CSV 文字格式",
+   "D": "再增加四張 GPU"
+  }
+ },
+ {
+  "id": "G-L22-4-01",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "在大數據收集階段，若資料來源來自感測器與機台設備，最常見的資料特性為？",
+  "options": {
+   "A": "批次性、靜態資料",
+   "B": "高頻率、串流型資料",
+   "C": "人工產生、低變動性資料",
+   "D": "固定欄位、標準化格式資料"
+  }
+ },
+ {
+  "id": "G-L22-4-05",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "若企業希望即時監控交易異常，應選擇下列哪一類數據處理架構？",
+  "options": {
+   "A": "批次式資料倉儲",
+   "B": "離線式資料湖",
+   "C": "串流處理系統",
+   "D": "冷資料備援架構"
+  }
+ },
+ {
+  "id": "G-L22-4-08",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "在處理由IoT 裝置產生的大規模即時資料時，系統架構應優先考量下列哪一項需求？",
+  "options": {
+   "A": "高解析圖像處理能力",
+   "B": "即時串流處理與低延遲反應能力",
+   "C": "複雜圖形關係查詢能力",
+   "D": "靜態資料的批次整合能力"
+  }
+ },
+ {
+  "id": "114-2-L22-Q11",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "若一家公司需即時監控大量物聯網裝置的異常行為，下列哪一種組合最適合此應用？",
+  "options": {
+   "A": "傳統關聯式資料庫+圖形視覺化",
+   "B": "批次資料處理+雲端備份",
+   "C": "大數據平台+即時資料分析技術",
+   "D": "Word 文件+手動標註"
+  }
+ },
+ {
+  "id": "114-2-L22-Q19",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "某製造企業導入上萬台物聯網(IoT)感測器以進行設備健康監測。系統\n需在毫秒級回應異常事件，並同時將完整資料保留於雲端供後續 AI 模型訓練與分析。若企業希望兼顧即時性、資料完整性與可擴展性，下列哪一種資料流程設計最符合此目標？",
+  "options": {
+   "A": "感測器 → 雲端 API Gateway → 分散式資料庫→ 批次特徵工程(→模型推論",
+   "B": "感測器 → MQTT Broker → 雲端資料倉儲→ 即時儀表板→ 模型再訓練",
+   "C": "感測器 → 邊緣運算節點→ 流式資料處理框架(Stream Processing Framework)→ 雲端資料湖→ 模型推論",
+   "D": "感測器 → 本地快取層→ RESTful API → 雲端報表系統)→ 模型批次更新"
+  }
+ },
+ {
+  "id": "114-2-L22-Q27",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "某金融科技公司分析每日上億筆交易資料，以監控客戶轉帳金額分佈與異常波動。由於資料量極大，為兼顧效率與準確度，團隊決定採用「近似分位數(Approximate Quantile)」方法進行資料摘要統計。下列何者最能\n正確反映該技術的核心目的？",
+  "options": {
+   "A": "確保每個分位值的結果完全精確，即使計算時間較長",
+   "B": "利用機器學習模型預測分位數位置，以減少統計計算量",
+   "C": "僅能對結構化資料進行批次處理，無法應用於即時資料流",
+   "D": "在可容忍誤差範圍內，快速估算分位值以支援即時分析"
+  }
+ },
+ {
+  "id": "114-2-L22-Q43",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "shared_context": "一間遊戲市場研究公司正在分析全球電子遊戲銷售情況，並準備建立一份「熱銷遊戲銷售報告」。分析師取得了一份名為 vgsales.csv 的資料集，內容包含了全球銷量超過 10 萬份的電子遊戲清單。研究團隊希望透過這份資料，了解不同年份、平台與地區的銷售趨勢。資料集的欄位說明如\n下，請根據下述資料情境回答以43~47 題。\nName：遊戲名稱\nPlatform：遊戲平台(如 PS4、X360、Wii 等)\nYear：發售年份\nGenre：遊戲類型(如 Action、Sports、Role-Playing 等)\nPublisher：發行商名稱\nNA_Sales / EU_Sales / JP_Sales / Other_Sales：各地區銷售量(單\n位：百萬份)\nGlobal_Sales：全球總銷售量(單位：百萬份)\n資料的欄位概觀如下：\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L22_05.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L22_06.webp]",
+  "stem": "分析師在載入資料後，檢視 Year 欄位的資料型態，發現它是float64，\n而非一般年份常用的整數。他想了解這樣的情形為什麼會發生。請問下列哪些原因可能導致這種狀況？\n原因A：CSV 檔中Year 欄位有缺失值(NaN)，導致Pandas 自動將整欄轉為浮點數。\n原因B：CSV 檔中的年份資料原本是字串(如 \"2006\")，Pandas 轉換時出\n錯而變成浮點數。\n原因C：Pandas 預設會將所有數值型態讀取為float64，不論資料是否為\n整數。\n原因D：CSV 檔中的年份資料可能包含小數點(例如2006.0)，因此被視為\n浮點數。",
+  "options": {
+   "A": "原因B、原因C",
+   "B": "原因A、原因D",
+   "C": "原因A、原因B、原因D",
+   "D": "原因C、原因D"
+  }
+ },
+ {
+  "id": "114-2-L22-Q44",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "研究團隊接下來想要將 Year 欄位轉換為整數型態，以便後續進行年份趨勢分析。考慮到資料中可能包含缺失值(NaN)，請選出最合適的轉換方\n式。",
+  "options": {
+   "A": "data['Year'] = data['Year'].astype(int)",
+   "B": "data['Year'] = data['Year'].fillna(0).astype(int)",
+   "C": "data['Year'] = data['Year'].fillna(1).astype(int)",
+   "D": "data['Year'] = data['Year'].astype('Int64')"
+  }
+ },
+ {
+  "id": "114-2-L22-Q49",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "參考下圖計算各變數的遺漏值(NaN)個數結果，下列何者正確？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L22_09.webp]選項A: df.isnull().sum()\n選項B: df.isNaN().sum()\n選項C: df.isna().sum()\n選項D: df.isnan().sum()",
+  "options": {
+   "A": "選項D",
+   "B": "選項B、選項C、選項D",
+   "C": "選項A、選項C",
+   "D": "選項A、選項B、選項C"
+  }
+ },
+ {
+  "id": "114-2-L22-Q50",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "考慮資料集已經填補遺漏值，參考下圖執行結果，下列何者正確？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L22_10.webp]A：空格1 完整語法 reg = LinearRegression().fit(y, X)\nB：空格1 完整語法 reg = LinearRegression().fit(X, y)\nC：print(reg.coef_) 結果為包括截距項等4 個係數值\nD：空格2 完整語法 sm.OLS(X2, y).fit()\nE：model_sm 迴歸模型的所有迴歸係數在α=0.05 之下具有顯著的解釋力F：截距項係數值為3.5561",
+  "options": {
+   "A": "B、C、F",
+   "B": "B、F",
+   "C": "A、C、D、F",
+   "D": "B、E 《以下空白》"
+  }
+ },
+ {
+  "id": "115-1-L22-Q12",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "某資料工程師在建構AI 訓練資料處理流程時，需要處理一個50GB 的CSV 檔案，其大小遠超過系統可用記憶體。他使用Python 的Pandas 進行資料前處理，但直接呼叫pd.read_csv()時出現記憶體溢位(Out of Memory, OOM)錯誤。在不改用其他分散式框架的前提下，下列哪個參數最能有效解決此問題？",
+  "options": {
+   "A": "nrows=10000：限制僅讀取前N 筆資料以避免記憶體溢位",
+   "B": "usecols=0.5：隨機載入50%的資料欄位，以減半記憶體使用量",
+   "C": "chunksize=10000：分批讀取資料並逐批處理，避免一次載入整個檔案",
+   "D": "dtype：指定欄位資料型別以降低記憶體使用量"
+  }
+ },
+ {
+  "id": "115-1-L22-Q21",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "某AI 平台的資料工程師需要在Apache Spark 叢集上，對包含10 億筆使用者行為紀錄的RDD/DataFrame 計算整體標準差(Standard Deviation)。請問下列哪種策略在分散式環境中最正確且有效率？",
+  "options": {
+   "A": "呼叫collect()將所有資料傳回Driver 節點的本機記憶體後，再使用Python 的statistics.stdev()計算",
+   "B": "先對資料進行全域排序(sortBy)，再取中間值計算變異數",
+   "C": "將資料輸出為CSV，再以Excel 的STDEV 函數計算",
+   "D": "使用DataFrame.agg({'col': 'stddev'})或RDD.aggregate()等分散式統計方法，由各Executor 計算局部統計量後再進行彙總"
+  }
+ },
+ {
+  "id": "115-1-L22-Q41",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "shared_context": "某全球共享乘車平台的資料科學團隊，正針對2025 年第四季度進行營收優化與防弊分析專案。團隊希望透過資料分析達成兩項目標：一是預測司機未來收入表現，以支援營運策略與獎勵機制調整；二是希望透過分析裝置與定位回傳資料，辨識潛在異常行為，以降低補貼濫用風險。\n為此，團隊整理出一份司機每日營運資料檔(driver_daily_stats.csv)，其中每筆資料代表某位司機於某一天的營運表現與系統回傳摘要資訊。資料欄位如下：\n● driver_id：司機編號\n● daily_earnings：日總收入(單位：美元)\n● region：註冊營運區域(以字串A、B、C 表示)\n● app_version：使用的司機端App 版本(如v1.0、v2.0)\n● gps_ping_rate：每分鐘回傳GPS 訊號的次數\n請根據此資料情境回答第41~44 題。",
+  "stem": "資料分析師使用Python 檢視daily_earnings 欄位的基本統計量，執行以下程式碼(Pandas 2 以上版本)：\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_07.webp]輸出結果如下：\n● mean：223.411306\n● 50%：128.552462\n● max：4500.000000\n若團隊進一步發現daily_earnings 欄位約有5%的遺失值，且目前規劃先建立線性迴歸(Linear Regression)模型來預測未來收入。為盡可能保留該欄位原有分布特性，並降低因補值造成的偏差，請問下列哪一種處理方式最為合理？",
+  "options": {
+   "A": "df['daily_earnings'].fillna(df['daily_earnings'].mean(), inplace=True)",
+   "B": "df['daily_earnings'].fillna(df['daily_earnings'].median(), inplace=True)",
+   "C": "df['daily_earnings'].fillna(df['daily_earnings'].max(), inplace=True)",
+   "D": "直接刪除所有遺失資料，因數值型欄位不適合進行補值處理"
+  }
+ },
+ {
+  "id": "115-1-L22-Q45",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "若分析師想找出「總貢獻營收最高的前3 名客戶」，下列Pandas 程式碼何者最為精確且高效？",
+  "options": {
+   "A": "df.sort_values('Revenue', ascending=False).head(3)['CustomerID']",
+   "B": "df.groupby('CustomerID')['Revenue'].max().head(3)",
+   "C": "df.groupby('CustomerID')['Revenue'].sum().nlargest(3)",
+   "D": "df.value_counts('CustomerID').head(3)"
+  }
+ },
+ {
+  "id": "115-1-L22-Q46",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "若分析師只想計算「Electronics(電子產品)」這個特定分類的平均營收，下列何者為最佳的語法？",
+  "options": {
+   "A": "df[df['Category'] == 'Electronics']['Revenue'].mean()",
+   "B": "df['Category' == 'Electronics']['Revenue'].mean()",
+   "C": "df.loc['Electronics', 'Revenue'].mean()",
+   "D": "df.filter(items=['Electronics'])['Revenue'].mean()"
+  }
+ },
+ {
+  "id": "115-1-L22-Q47",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "分析師想將customers 表中的Region 欄位加入到df 交易紀錄中，且「只保留那些在customers 表中有對應資料的交易紀錄」。下列哪一種合併方式最正確？",
+  "options": {
+   "A": "pd.concat([df, customers], axis=1)",
+   "B": "pd.merge(df, customers, on='CustomerID', how='outer')",
+   "C": "pd.merge(df, customers, on='CustomerID', how='inner')",
+   "D": "df.join(customers, on='CustomerID')"
+  }
+ },
+ {
+  "id": "115-1-L22-Q49",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "在進行機器學習建模前，資料分析師已完成資料前處理(包含遺漏值處理與特徵標準化)，並準備建立分類模型。\n已知資料流程如下：\n1. 將資料區分為訓練集與測試集\n2. 建立羅吉斯迴歸(Logistic Regression)模型\n3. 使用訓練資料進行模型擬合(fit)\n請問下列哪一組Pandas / Scikit-learn 程式碼流程最為正確？",
+  "options": {
+   "A": "[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_10.webp]",
+   "B": "[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_11.webp]",
+   "C": "[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_12.webp]",
+   "D": "[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_13.webp]"
+  }
+ },
+ {
+  "id": "SIM-L22203-001",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "執行下列 PySpark 程式後，關於其行為之敘述何者正確？\n\n\n```\ndf2= df.filter(df.status==\"OK\")\ndf3= df2.groupBy(\"region\").count()\ndf3.write.parquet(\"/out/result\")\n\n```",
+  "options": {
+   "A": "第一行執行時即完成全表掃描並產生中間結果集",
+   "B": "前兩行僅建構執行計畫，不觸發運算；第三行寫出時才執行。未預先依 region 相容分割的資料在 groupBy 聚合時通常需要 Shuffle",
+   "C": "groupBy 屬於 Action，故第二行即觸發完整運算",
+   "D": "三行皆為 Transformation，須另行呼叫`collect()`才會執行"
+  }
+ },
+ {
+  "id": "SIM-L22203-002",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "某 Spark 作業共 200 個 task，其中 199 個在 3 分鐘內完成，剩下 1 個執行超過 40 分鐘。經查該作業以`customer_id`進行 groupBy，而某一個匿名帳戶 ID 佔全部資料的 35%。下列處置何者最為適當？",
+  "options": {
+   "A": "增加叢集節點數量，讓運算資源更充裕",
+   "B": "此為資料傾斜；應對傾斜 key 加鹽分散後分兩段聚合再合併，或把該 key 單獨抽出處理後再與其餘結果聯集",
+   "C": "將 groupBy 改為 orderBy 即可避免",
+   "D": "對該 DataFrame 呼叫`collect()`後在 driver 端單機處理"
+  }
+ },
+ {
+  "id": "SIM-L22203-003",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "某支付平台需在交易發生的 500 毫秒內完成風險判定並決定是否放行，交易事件由前端系統持續產生。下列架構何者最為適當？",
+  "options": {
+   "A": "每日凌晨以批次作業重算所有交易的風險分數",
+   "B": "以事件串流平台承接交易事件，搭配串流運算引擎即時計算特徵並呼叫模型判定",
+   "C": "將交易寫入資料倉儲後，由 BI 工具每小時產生風險報表",
+   "D": "以 MapReduce 逐筆處理每一筆交易"
+  }
+ },
+ {
+  "id": "SIM-L22203-004",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "關於 Hadoop 與 Spark 之敘述，下列何者錯誤？",
+  "options": {
+   "A": "MapReduce 每階段中間結果寫回磁碟，故迭代式運算效率低",
+   "B": "Spark 可將中間結果保留於記憶體，迭代任務效能顯著較佳",
+   "C": "Spark 完全取代了 Hadoop，包含其分散式檔案系統與資源排程功能",
+   "D": "Spark 可讀取 HDFS 上的資料，兩者常搭配使用"
+  }
+ },
+ {
+  "id": "SIM-L22203-005",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "下列程式意圖檢視資料，但在 5 億列的 DataFrame 上執行後導致程式崩潰。原因與修正為何？\n\n\n```\nrows= df.collect()\nprint(rows[:10])\n\n```",
+  "options": {
+   "A": "`collect()`語法錯誤，應改為 collect(10)",
+   "B": "`collect()`會把全部資料拉回 driver 節點，5 億列造成記憶體溢出；應改用 `df.show`(10)或`df.limit`(10).`collect()`",
+   "C": "應增加 executor 記憶體即可解決，程式寫法無誤",
+   "D": "因為`collect()`是 Transformation，須再加一個 Action 才會執行"
+  }
+ },
+ {
+  "id": "SIM-L22203-006",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "某物聯網系統的感測器因網路不穩，讀值常延遲 30 至 90 秒才送達平台。若要正確計算「每 5 分鐘的平均溫度」，下列設計何者最為適當？",
+  "options": {
+   "A": "以處理時間分視窗，因為系統收到的時間最準確",
+   "B": "以事件時間分視窗，並設定適當的水位線容許遲到資料，再輸出該視窗結果",
+   "C": "直接丟棄所有延遲超過 10 秒的讀值",
+   "D": "改用會話視窗，因其長度不固定可自動吸收延遲"
+  }
+ },
+ {
+  "id": "SIM-L22203-007",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "某公司以 Kafka 承接各系統事件。工程師發現同一帳戶的兩筆交易被下游以錯誤順序處理。最可能的原因與修正為何？",
+  "options": {
+   "A": "Kafka 不保證任何順序，此問題無法解決",
+   "B": "Kafka 僅保證同一分區內的順序；該帳戶的訊息被分散到不同分區，應以帳戶 ID 作為分區鍵使其進入同一分區",
+   "C": "應減少消費者數量至 1，才能保證順序",
+   "D": "應改用批次處理，因串流本質上無法保證順序"
+  }
+ },
+ {
+  "id": "SIM-L22203-008",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "下列 PySpark 程式讀取 API 日誌，計算每日成功請求數與平均延遲。註解中的行號僅供作答參照；`logs` 資料量約 10 億列，`date` 欄為日期字串。\n\n\n```\nfrom pyspark.sql import functions as F\nlogs = spark.read.parquet(\"/data/api_logs\")                      # 1\nok = logs.filter(F.col(\"status\") == 200)                         # 2\ndaily = ok.groupBy(\"date\").agg(F.count(\"*\").alias(\"n\"),\n                               F.avg(\"latency_ms\").alias(\"avg_ms\"))  # 3\ndaily = daily.orderBy(\"date\")                                    # 4\ndaily.write.mode(\"overwrite\").parquet(\"/out/daily\")              # 5\ntotal = ok.count()                                               # 6\n\n```\n\n執行到哪一行時，過濾與彙總才會真正執行？",
+  "options": {
+   "A": "行 1",
+   "B": "行 3",
+   "C": "行 5",
+   "D": "行 6"
+  }
+ },
+ {
+  "id": "SIM-L22203-009",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "下列 PySpark 程式讀取 API 日誌，計算每日成功請求數與平均延遲。註解中的行號僅供作答參照；`logs` 資料量約 10 億列，`date` 欄為日期字串。\n\n\n```\nfrom pyspark.sql import functions as F\nlogs = spark.read.parquet(\"/data/api_logs\")                      # 1\nok = logs.filter(F.col(\"status\") == 200)                         # 2\ndaily = ok.groupBy(\"date\").agg(F.count(\"*\").alias(\"n\"),\n                               F.avg(\"latency_ms\").alias(\"avg_ms\"))  # 3\ndaily = daily.orderBy(\"date\")                                    # 4\ndaily.write.mode(\"overwrite\").parquet(\"/out/daily\")              # 5\ntotal = ok.count()                                               # 6\n\n```\n\n一般情況下，哪些步驟最可能觸發 Shuffle（跨節點重新分配資料）？",
+  "options": {
+   "A": "只有行 2 的 `filter`",
+   "B": "行 3 的 `groupBy` 彙總與行 4 的 `orderBy` 排序",
+   "C": "行 1 的讀檔與行 2 的過濾",
+   "D": "只有行 6 的 `count`"
+  }
+ },
+ {
+  "id": "SIM-L22203-010",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "下列 PySpark 程式讀取 API 日誌，計算每日成功請求數與平均延遲。註解中的行號僅供作答參照；`logs` 資料量約 10 億列，`date` 欄為日期字串。\n\n\n```\nfrom pyspark.sql import functions as F\nlogs = spark.read.parquet(\"/data/api_logs\")                      # 1\nok = logs.filter(F.col(\"status\") == 200)                         # 2\ndaily = ok.groupBy(\"date\").agg(F.count(\"*\").alias(\"n\"),\n                               F.avg(\"latency_ms\").alias(\"avg_ms\"))  # 3\ndaily = daily.orderBy(\"date\")                                    # 4\ndaily.write.mode(\"overwrite\").parquet(\"/out/daily\")              # 5\ntotal = ok.count()                                               # 6\n\n```\n\n關於行 6 `ok.count()`，下列敘述何者正確？",
+  "options": {
+   "A": "會直接沿用行 5 的計算結果，不再讀取資料",
+   "B": "若 `ok` 沒有被快取（`cache`／`persist`），會觸發另一次作業，從資料來源重新讀取並過濾",
+   "C": "回傳一個 DataFrame",
+   "D": "因為 `daily` 已經寫出，`ok` 無法再使用而報錯"
+  }
+ },
+ {
+  "id": "SIM-L22203-011",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "下列 PySpark 程式讀取 API 日誌，計算每日成功請求數與平均延遲。註解中的行號僅供作答參照；`logs` 資料量約 10 億列，`date` 欄為日期字串。\n\n\n```\nfrom pyspark.sql import functions as F\nlogs = spark.read.parquet(\"/data/api_logs\")                      # 1\nok = logs.filter(F.col(\"status\") == 200)                         # 2\ndaily = ok.groupBy(\"date\").agg(F.count(\"*\").alias(\"n\"),\n                               F.avg(\"latency_ms\").alias(\"avg_ms\"))  # 3\ndaily = daily.orderBy(\"date\")                                    # 4\ndaily.write.mode(\"overwrite\").parquet(\"/out/daily\")              # 5\ntotal = ok.count()                                               # 6\n\n```\n\n監控發現行 3 的彙總階段裡，99% 的 task 都已完成，只剩少數 task 執行極久。進一步查到大促銷當天的資料量是平日的 100 倍。下列診斷與處置何者最適當？",
+  "options": {
+   "A": "叢集資源不足，應增加節點",
+   "B": "資料傾斜；可對熱門 key 加鹽分散，先局部彙總再合併",
+   "C": "Parquet 壓縮率太低，應改用 CSV",
+   "D": "惰性求值造成延遲，應在每一行後呼叫 `collect()`"
+  }
+ },
+ {
+  "id": "SIM-L22203-012",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 6章 數據處理技術與工具",
+  "stem": "下列 PySpark 程式讀取 API 日誌，計算每日成功請求數與平均延遲。註解中的行號僅供作答參照；`logs` 資料量約 10 億列，`date` 欄為日期字串。\n\n\n```\nfrom pyspark.sql import functions as F\nlogs = spark.read.parquet(\"/data/api_logs\")                      # 1\nok = logs.filter(F.col(\"status\") == 200)                         # 2\ndaily = ok.groupBy(\"date\").agg(F.count(\"*\").alias(\"n\"),\n                               F.avg(\"latency_ms\").alias(\"avg_ms\"))  # 3\ndaily = daily.orderBy(\"date\")                                    # 4\ndaily.write.mode(\"overwrite\").parquet(\"/out/daily\")              # 5\ntotal = ok.count()                                               # 6\n\n```\n\n開發者想在行 2 之後檢查 `ok` 的內容，寫了 `print(ok.collect())`。最可能發生什麼事？",
+  "options": {
+   "A": "安全，`collect()` 預設只取前 20 列",
+   "B": "把約十億列資料全部拉回 driver，可能造成記憶體溢出；應改用 `ok.show(20)` 或 `ok.limit(100)`",
+   "C": "`collect()` 是 Transformation，什麼也不會執行",
+   "D": "資料會自動寫入磁碟暫存"
+  }
+ },
+ {
+  "id": "G-L22-4-06",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "在進行特徵工程時，特徵衍生（Feature Derivation）的主要目的是什麼？",
+  "options": {
+   "A": "增加模型的自由度以擬合更多資料",
+   "B": "精簡資料以減少儲存成本",
+   "C": "建立對預測任務更具意義或可解釋性的變數",
+   "D": "移除不連續的類別型欄位"
+  }
+ },
+ {
+  "id": "G-L22-5-07",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "若要從大量原始變數中萃取低維的代表性特徵，最常使用哪一種降維技術？",
+  "options": {
+   "A": "K-means",
+   "B": "PCA（主成分分析）",
+   "C": "t 檢定",
+   "D": "SMOTE"
+  }
+ },
+ {
+  "id": "114-2-L22-Q06",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "在進行資料分析時，會遇到類別型(Categorical)與數值型\n(Numerical) 資料格式。關於這兩種資料格式的處理，下列敘述何者不正確？",
+  "options": {
+   "A": "One-Hot 編碼(One-Hot Encoding)會將類別變數轉換為多維二元向量，適用於無序(Nominal)類別資料，但在高基數(High Cardinality)特徵下可能造成維度爆炸問題",
+   "B": "標籤編碼(Label Encoding)會以整數表示不同類別，若應用於無序 (Nominal)資料，可能導致模型誤將編碼值解讀為具數值大小關係的特徵",
+   "C": "標準化(Standardization)透過將資料平移與縮放，使其平均值為 0、標準差為 1，可在多數距離型演算法中改善收斂速度，並同時將數值範圍壓縮至 0 至 1 之間",
+   "D": "對連續變數進行分箱(Binning)可提升模型可解釋性，但若分段方式未依據資料分佈特性設計，可能導致資訊損失或邊界偏誤"
+  }
+ },
+ {
+  "id": "114-2-L22-Q08",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "資料科學家為分析顧客行為，利用現有欄位「銷售金額」與「瀏覽次\n數」，計算出新變數「銷售金額/瀏覽次數」。此動作屬於下列哪一類特徵\n工程方法？",
+  "options": {
+   "A": "特徵選擇(Feature Selection)",
+   "B": "特徵衍生(Feature Derivation)",
+   "C": "特徵轉換(Feature Transformation)",
+   "D": "分箱處理(Binning)"
+  }
+ },
+ {
+  "id": "114-2-L22-Q09",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "在進行數值特徵的標準化(Normalization)時，若資料中存在極端值\n(Outliers)，下列哪一種方法最適合使用？",
+  "options": {
+   "A": "Min-Max 正規化(Min-Max Scaling)",
+   "B": "Z-score 標準化(Z-score Normalization)",
+   "C": "穩健縮放(Robust Scaling)",
+   "D": "標準分箱(Standard Binning)"
+  }
+ },
+ {
+  "id": "114-2-L22-Q29",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "某團隊在開發風險評估模型時，使用主成分分析(Principal Component Analysis, PCA)進行降維。輸入資料包含三個數值欄位：「交易金額(單位：新台幣)」、「交易次數(次／月)」與「年齡(歲)」，其數值量級分別約為10⁵、10¹與10²。分析人員直接將原始數據帶入 PCA，結果第一主成分(PC1)幾乎完全由「交易金額」主導。下列哪一項作法或判斷最合\n理？",
+  "options": {
+   "A": "這是正常現象，金額本身變異較大，應主導主要成分",
+   "B": "若改用特徵選擇法，可自動解決變數量級問題",
+   "C": "可刪除「交易金額」欄位以平衡各主成分的影響",
+   "D": "在進行PCA 前應先進行標準化(Standardization)，以避免因數值尺度差異造成特徵偏誤"
+  }
+ },
+ {
+  "id": "114-2-L22-Q36",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "某研究人員欲使用線性迴歸模型(Linear Regression Model)分析變數\nY 與X 之間的關係，但發現Y 的分佈明顯右偏，且其變異數隨X 的增大而增加。為滿足模型假設並提升配適效果，下列哪一種前處理方法最為合\n適？",
+  "options": {
+   "A": "對X 進行標準化(Standardization)",
+   "B": "對Y 進行Box–Cox 轉換(Box–Cox Transformation)",
+   "C": "對資料進行一次差分(First Differencing)",
+   "D": "將Y 中變異較大的樣本移除"
+  }
+ },
+ {
+  "id": "115-1-L22-Q10",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "某團隊為職業籃球隊建立球員受傷風險預測模型，原始特徵280 個。初始模型訓練集AUC 為0.94、測試集僅0.68，顯示嚴重過擬合。為改善模型，團隊進行以下處理步驟：第一步於全體資料(含測試集)上計算特徵間線性相關係數並移除高度相關特徵；第二步依模型重要性篩選特徵後重新訓練模型。最終測試集AUC 提升至0.81。關於上述調整流程，下列敘述何者最為正確？",
+  "options": {
+   "A": "使用相關係數進行特徵篩選方向正確，主要問題在於相關係數門檻設定過高",
+   "B": "在全體資料(含測試集)上進行特徵篩選會造成資料洩漏，且線性相關無法捕捉非線性關係",
+   "C": "特徵篩選後需重新對測試集進行標準化，否則會影響模型表現",
+   "D": "測試集表現提升代表過擬合已解決，流程可直接部署"
+  }
+ },
+ {
+  "id": "115-1-L22-Q26",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "某電商推薦系統的資料工程師在建構模型特徵時，將使用者的訂單UNIX 時間戳記(連續數值)轉換為「早晨(6–12 時)、下午(12–18 時)、夜晚(18–6 時)」三個區間類別，以讓推薦模型更容易學習消費時段規律。在資料前處理中，這種將連續數值轉換為有序類別的操作最精確的名稱為何？",
+  "options": {
+   "A": "特徵離散化(Feature Discretization)",
+   "B": "特徵縮放(Feature Scaling)",
+   "C": "數據降維(Dimensionality Reduction)",
+   "D": "One-Hot 編碼(One-Hot Encoding)"
+  }
+ },
+ {
+  "id": "115-1-L22-Q48",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "shared_context": "請根據下方資訊回答第48~50 題。\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_09.webp]",
+  "stem": "在進行機器學習建模前，資料分析師需對特徵變數X 進行標準化處理，以消除不同量尺所造成的影響。已知使用StandardScaler 進行資料轉換，程式碼如下：scaler =StandardScaler()。請問下列哪一種寫法可以正確完成資料標準化？",
+  "options": {
+   "A": "X_norm = scaler.transform(X)",
+   "B": "X_norm = scaler.fit(X)",
+   "C": "X_norm = scaler.fit_transform(X)",
+   "D": "X_norm = fit_transform(scaler)"
+  }
+ },
+ {
+  "id": "SIM-L22301-001",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "某電商的「單筆訂單金額」欄位呈嚴重右偏，且含少數金額極高的企業採購訂單（不可刪除）。若欲將此欄位作為距離型模型的輸入特徵，下列前處理何者最為適當？",
+  "options": {
+   "A": "Min-Max 正規化至 [0,1]，因為模型需要固定範圍的輸入",
+   "B": "先做對數轉換壓縮長尾，再視需要標準化；或直接採用穩健縮放",
+   "C": "不做任何處理，因為金額本身就是有意義的數值",
+   "D": "將所有超過 99 百分位的金額直接截斷為 99 百分位值"
+  }
+ },
+ {
+  "id": "SIM-L22301-002",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "下列程式的問題為何？\n\n\n```\nscaler= StandardScaler()\nX_train_s= scaler.fit_transform(X_train)\nX_test_s= scaler.fit_transform(X_test)\n\n```",
+  "options": {
+   "A": "沒有問題，兩個資料集各自標準化較為公平",
+   "B": "第三行對測試集重新 fit，使用了測試集自身的統計量，屬資料洩漏且造成訓練與測試的尺度不一致；應改為`scaler.transform`(`X_test`)",
+   "C": "應改用`MinMaxScaler`才不會有此問題",
+   "D": "應在兩行之前先對合併後的完整資料 fit，即可保持一致"
+  }
+ },
+ {
+  "id": "SIM-L22301-003",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "假設原始特徵尺度差異明顯，關於下列程式之敘述，何者錯誤？\n\n\n```\npca= PCA(n_components=0.95)\nXp= pca.fit_transform(X_scaled)\nprint(pca.n_components_)\n\n```",
+  "options": {
+   "A": "`n_components=0.95`代表保留累積解釋變異達 95%所需的成分數",
+   "B": "`pca.n_components_`會印出實際保留的成分數（整數）",
+   "C": "`X_scaled`應為已標準化的資料，否則主成分會被尺度大的變數主宰",
+   "D": "`n_components=0.95`代表保留 95 個主成分"
+  }
+ },
+ {
+  "id": "SIM-L22301-004",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "某分析師以 t-SNE 將 50 維客戶特徵降至 2 維並繪圖，觀察到左側有一個大叢集、右側有兩個小叢集，兩側相距甚遠。下列推論何者最為適當？",
+  "options": {
+   "A": "左側叢集的客戶數量明顯多於右側，因為圖上面積較大",
+   "B": "t-SNE 僅保留局部結構，叢集間的距離與叢集大小不具實質意義；圖僅能提示「可能存在分群結構」，須另以統計方法驗證",
+   "C": "兩側相距甚遠代表這兩群客戶的特徵差異達到統計顯著",
+   "D": "可不經額外驗證，就把這張 t-SNE 圖的 2 維座標當作能穩定轉換新客戶的分類特徵"
+  }
+ },
+ {
+  "id": "SIM-L22301-005",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "若各特徵的單位或尺度差異明顯，關於 PCA 之敘述，下列何者錯誤？",
+  "options": {
+   "A": "PCA 為非監督式方法，不使用標籤資訊",
+   "B": "執行 PCA 前應先標準化，否則單位大的變數會主宰主成分",
+   "C": "保留較多主成分可提高累積解釋變異比例",
+   "D": "PCA 保證保留對預測目標最有鑑別力的資訊，因此降維後模型效能必然提升"
+  }
+ },
+ {
+  "id": "SIM-L22301-006",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "資料 `X` 共 1,000 列、10 個數值特徵，已依時間排序；前 800 列作為訓練集。程式與輸出如下：\n\n\n```\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX_tr, X_te = X[:800], X[800:]\nsc = StandardScaler().fit(X_tr)\nZ_tr, Z_te = sc.transform(X_tr), sc.transform(X_te)\npca = PCA(n_components=0.95).fit(Z_tr)\nprint(pca.n_components_, pca.explained_variance_ratio_[:3].round(2))\n\n```\n\n\n```\n4 [0.52 0.25 0.12]\n\n```\n\n關於 `sc` 的使用方式，下列敘述何者正確？",
+  "options": {
+   "A": "只用訓練集估計平均數與標準差，再套用到訓練集與測試集，可避免資料洩漏",
+   "B": "應該對全部 `X` 呼叫 `fit`，測試集的尺度才會一致",
+   "C": "轉換後的資料都落在 0～1 之間",
+   "D": "應該對 `X_te` 另外呼叫 `fit_transform`"
+  }
+ },
+ {
+  "id": "SIM-L22301-007",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "資料 `X` 共 1,000 列、10 個數值特徵，已依時間排序；前 800 列作為訓練集。程式與輸出如下：\n\n\n```\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX_tr, X_te = X[:800], X[800:]\nsc = StandardScaler().fit(X_tr)\nZ_tr, Z_te = sc.transform(X_tr), sc.transform(X_te)\npca = PCA(n_components=0.95).fit(Z_tr)\nprint(pca.n_components_, pca.explained_variance_ratio_[:3].round(2))\n\n```\n\n\n```\n4 [0.52 0.25 0.12]\n\n```\n\n輸出的第一個數字 `4` 代表什麼？",
+  "options": {
+   "A": "累積解釋變異達到至少 95% 所需的最少主成分數",
+   "B": "保留了 95 個主成分",
+   "C": "第 4 個主成分單獨解釋了 95% 的變異",
+   "D": "原始資料只有 4 個特徵"
+  }
+ }
+]

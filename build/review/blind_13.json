@@ -1,0 +1,258 @@
+{
+ "114-2-L21-Q11": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "114-2-L21-Q12": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "114-2-L21-Q14": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "114-2-L21-Q26": {
+  "blind": "D",
+  "confidence": "medium"
+ },
+ "114-2-L21-Q27": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "114-2-L21-Q28": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "114-2-L21-Q36": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "114-2-L21-Q39": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "114-2-L21-Q41": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "114-2-L21-Q45": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "114-2-L21-Q48": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L21-Q08": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L21-Q12": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L21-Q30": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-1-L21-Q31": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-1-L21-Q33": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-1-L21-Q34": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L21-Q35": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L21-Q37": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-1-L21-Q38": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-1-L21-Q39": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "SIM-L21301-001": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21301-002": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "SIM-L21301-003": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21301-004": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21301-005": {
+  "blind": "B",
+  "confidence": "medium"
+ },
+ "SIM-L21301-006": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21301-007": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21301-008": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "G-L21-4-06": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "G-L21-4-10": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "G-L21-5-06": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "G-L21-5-07": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "G-L21-5-08": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "G-L21-5-09": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "114-2-L21-Q13": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "114-2-L21-Q15": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "114-2-L21-Q22": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "114-2-L21-Q29": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "114-2-L21-Q31": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "114-2-L21-Q32": {
+  "blind": "D",
+  "confidence": "medium"
+ },
+ "114-2-L21-Q37": {
+  "blind": "B",
+  "confidence": "medium"
+ },
+ "114-2-L21-Q42": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "114-2-L21-Q46": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-1-L21-Q22": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-1-L21-Q24": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-1-L21-Q40": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-1-L21-Q41": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-1-L21-Q42": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-1-L21-Q43": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-1-L21-Q44": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L21-Q45": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L21-Q47": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-1-L21-Q48": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-1-L21-Q49": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "SIM-L21302-001": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21302-002": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21302-003": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "SIM-L21302-004": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21302-005": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21302-006": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21302-007": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "SIM-L21302-008": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "SIM-L21302-009": {
+  "blind": "B",
+  "confidence": "high"
+ }
+}

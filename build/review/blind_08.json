@@ -1,0 +1,258 @@
+{
+ "115-1-L12-Q26": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-1-L12-Q30": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L12-Q31": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-1-L12-Q36": {
+  "blind": "C",
+  "confidence": "medium"
+ },
+ "115-1-L12-Q37": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-1-L12-Q40": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-1-L12-Q45": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-2-L12-Q01": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-2-L12-Q03": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-2-L12-Q04": {
+  "blind": "C",
+  "confidence": "low"
+ },
+ "115-2-L12-Q13": {
+  "blind": "D",
+  "confidence": "medium"
+ },
+ "115-2-L12-Q15": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-2-L12-Q18": {
+  "blind": "D",
+  "confidence": "medium"
+ },
+ "115-2-L12-Q19": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-2-L12-Q20": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-2-L12-Q22": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-2-L12-Q23": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-2-L12-Q25": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-2-L12-Q26": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-2-L12-Q30": {
+  "blind": "A",
+  "confidence": "medium"
+ },
+ "115-2-L12-Q33": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-2-L12-Q34": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-2-L12-Q36": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-2-L12-Q37": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-2-L12-Q40": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-2-L12-Q41": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-2-L12-Q48": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-3-L12-Q03": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-3-L12-Q07": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-3-L12-Q08": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-3-L12-Q10": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-3-L12-Q11": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-3-L12-Q12": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-3-L12-Q14": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-3-L12-Q15": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-3-L12-Q16": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-3-L12-Q17": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-3-L12-Q18": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-3-L12-Q21": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-3-L12-Q22": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-3-L12-Q23": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-3-L12-Q24": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-3-L12-Q26": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-3-L12-Q28": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-3-L12-Q29": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-3-L12-Q30": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-3-L12-Q31": {
+  "blind": "B",
+  "confidence": "medium"
+ },
+ "115-3-L12-Q32": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-3-L12-Q33": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-4-L12-Q06": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-4-L12-Q07": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-4-L12-Q09": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-4-L12-Q10": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-4-L12-Q11": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-4-L12-Q12": {
+  "blind": "B",
+  "confidence": "high"
+ },
+ "115-4-L12-Q14": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-4-L12-Q16": {
+  "blind": "A",
+  "confidence": "medium"
+ },
+ "115-4-L12-Q18": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-4-L12-Q19": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-4-L12-Q20": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-4-L12-Q21": {
+  "blind": "D",
+  "confidence": "high"
+ },
+ "115-4-L12-Q22": {
+  "blind": "A",
+  "confidence": "high"
+ },
+ "115-4-L12-Q23": {
+  "blind": "C",
+  "confidence": "high"
+ },
+ "115-4-L12-Q24": {
+  "blind": "D",
+  "confidence": "high"
+ }
+}

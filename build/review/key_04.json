@@ -1,0 +1,258 @@
+{
+ "114-4-L11-Q47": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q08": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q09": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q19": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q26": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q27": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q28": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q29": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q31": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q33": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q45": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q48": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q16": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q21": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q24": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q25": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q26": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q27": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q28": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q30": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q31": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q32": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q34": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q37": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q38": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q41": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q42": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q43": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q45": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q08": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q21": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q22": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q23": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q30": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q35": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q36": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q45": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q46": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q25": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q26": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q27": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q28": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q29": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q30": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q31": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q32": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "SIM-L11302-001": {
+  "answer": "C",
+  "existing_explanation": "(A) ×非監督式分群用於探索靜態資料中的相似群體，無法透過互動獎懲學習序列控制策略。\n\n(B) ×線性迴歸需具備成對的歷史連續數值標籤，且非針對動態互動與長期累積評分的控制機制。\n\n(C) ✓正解。系統依環境狀態採取控制行動，並以跨時段的長期累積評分回饋持續優化策略，是強化學習（RL）的典型定義與應用場域。\n\n(D) ×決策樹剪枝是用來降低監督式決策樹複雜度、緩解過擬合的技巧，並非學習範式。\n\n干擾項設計理由：(A)(B) 對應監督與非監督兩大常見範式；(D) 測試是否能區分「學習範式」與「防過擬合技巧」。\n\n延伸考點：強化學習的四大核心要素為代理人、環境狀態、行動與累積獎勵，凡題幹出現「動態決策＋環境互動回饋＋最大化長期分數」即指向強化學習。"
+ },
+ "SIM-L11302-002": {
+  "answer": "B",
+  "existing_explanation": "(A) ×線性迴歸輸出為無界連續實數，對離群值敏感，不適合直接用於二元分類；二元分類應選羅吉斯迴歸、決策樹、隨機森林或 SVM。\n\n(B) ✓正解。SVM 致力於最大化決策超平面與最近兩類支援向量之間的緩衝間隔，使分類邊界對輕微雜訊或微幅變動具有較高穩健度。\n\n(C) ×持續加深樹深只會讓模型背誦更多訓練雜訊而加劇過擬合；應採剪枝（移除改善有限之末端分支）降低複雜度。\n\n(D) ×K-Means 為靜態非監督分群演算法，不具備時序記憶與序列建模機制；連續語音與時序相依資料適合採用 LSTM 等序列深度學習架構。\n\n干擾項設計理由：(A)(C)(D) 分別針對「線性迴歸誤用分類」「決策樹過擬合反向操作」「模型與序列任務錯配」三大高頻考點。\n\n延伸考點：熟記「線性迴歸→連續數值、羅吉斯迴歸→二元分類機率、SVM→最大間隔穩健邊界、剪枝→緩解決策樹過擬合、LSTM→連續序列記憶」。"
+ },
+ "SIM-L11302-003": {
+  "answer": "D",
+  "existing_explanation": "(A) ×LIME 屬事後（Post-hoc）且模型無關的局部解釋工具，不會重訓原模型，亦非產出全域規則表。\n\n(B) ×這是部分依賴圖（PDP）的機制，屬於全域邊際平均趨勢，非 LIME。\n\n(C) ×像素梯度熱力圖是顯著性圖（Saliency Map）的原理；LIME 可用於表格、文字與影像等多種資料。\n\n(D) ✓正解。LIME（Local Interpretable Model-agnostic Explanations）正是透過在單一樣本鄰域擾動取樣並擬合簡易代理模型，局部近似原黑箱模型的決策依據。\n\n干擾項設計理由：故意將 LIME、PDP 與顯著性圖三種 XAI 工具的原理互相置換，檢驗考生是否精準分辨三者差異。\n\n延伸考點：LIME 的關鍵字為「單一樣本」「局部鄰域」「簡單代理模型」「模型無關」。"
+ },
+ "SIM-L11302-004": {
+  "answer": "A",
+  "existing_explanation": "(A) ✓正解。顯著性圖在實務影像檢驗中常對微小亮度、平移或壓縮變化過度敏感而不夠穩定；PDP 透過對其餘特徵取邊際平均呈現全域平均趨勢，若不同客群存在相反方向反應，平均後可能相互抵銷而看不出個別異質性。\n\n(B) ×兩項敘述皆與事實相反。顯著性圖具擾動不穩定性，且僅反映局部梯度敏感度而非嚴格因果；PDP 呈現的是平均趨勢而非個別差異。\n\n(C) ×兩者適用資料型態與任務皆說反。\n\n(D) ×XAI 工具能協助檢視與診斷模型依據，但本身無法自動保證公平性或消除資料偏見，仍需額外進行公平性指標檢核與治理控管。\n\n干擾項設計理由：(B) 直接反轉兩項工具的已知限制；(D) 測試是否誤將「可解釋性」等同於「已解決公平性風險」。\n\n延伸考點：要補足 PDP 無法呈現個別異質性的缺口，可搭配個體條件期望圖（ICE）或分群／局部歸因工具（LIME、SHAP）。"
+ },
+ "G-L11-3.1-07": {
+  "answer": "C",
+  "existing_explanation": "生成式AI 的最大特徵就是能夠生成全新的文本、圖像、音樂等內容。這與傳統的AI 主要用於分析或預測已有數據不同。生成式AI 透過學習大量數據的模式，能產生出具有創造性的輸出。"
+ },
+ "G-L11-3.1-08": {
+  "answer": "B",
+  "existing_explanation": "神經網路，尤其是深度學習模型，是生成式AI 的基石。這些模型能夠學習數據中的複雜模式，並生成與訓練數據相似但又不完全相同的新的數據。其他選項如決策樹、線性迴歸和貝氏分類雖然也是機器學習的重要方法，但並不擅長生成新的內容。"
+ },
+ "G-L11-3.3-09": {
+  "answer": "B",
+  "existing_explanation": "生成對抗網路（GAN）由生成器和鑑別器組成，透過對抗學習生成高品質的數據，應用於圖像生成、文本生成等任務。"
+ },
+ "G-L11-3.4-01": {
+  "answer": "C",
+  "existing_explanation": "鑑別式AI 專注於學習數據的條件概率P（y|x），主要用於分類或迴歸任務，而非生成數據。"
+ },
+ "G-L11-3.4-02": {
+  "answer": "C",
+  "existing_explanation": "生成對抗網路（GAN）是典型的生成式AI 模型，專注於生成新數據，而其他選項均為鑑別式模型。"
+ },
+ "G-L11-3.4-03": {
+  "answer": "C",
+  "existing_explanation": "生成式AI 的核心應用包括生成合成數據、模擬分佈和生成文本，而分類醫學影像屬於鑑別式AI 的應用範疇。"
+ },
+ "G-L11-3.4-04": {
+  "answer": "C",
+  "existing_explanation": "GAN 的兩個核心組件為生成器（Generator）和鑑別器（Discriminator），生成器負責生成數據，鑑別器負責判斷數據真假。"
+ },
+ "G-L11-3.4-05": {
+  "answer": "B",
+  "existing_explanation": "鑑別式AI 學習的是條件概率P（y∣x），用於分類或迴歸，並不適合生成數據或非監督式學習場景。"
+ },
+ "G-L11-3.4-08": {
+  "answer": "B",
+  "existing_explanation": "Wasserstein GAN 透過改進損失函數提高了GAN 模型的訓練穩定性，避免模式崩潰。"
+ },
+ "114-4-L11-Q07": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q08": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q22": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q24": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q25": {
+  "answer": "C",
+  "existing_explanation": ""
+ }
+}

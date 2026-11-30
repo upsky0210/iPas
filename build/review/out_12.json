@@ -1,0 +1,415 @@
+{
+ "G-L21-3-09": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L21-3-10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L21-Q21": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "訓練具備模態缺失感知能力的模型（例如訓練時隨機遮蔽模態、學習缺失指示），能讓模型在推論時面對真實缺失仍穩定運作，是最根本有效的作法。以生成模型補全缺失模態雖可行，但補出的內容可能失真並引入額外誤差與成本；零向量填充會被誤解為真實輸入，捨棄樣本則浪費資料且推論時無法處理。"
+ },
+ "114-2-L21-Q35": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "note": "題幹「標訓資料」疑為「標註資料」之誤（可能沿用官方原文）。",
+  "explain": "CLIP 以大量圖文配對進行對比式學習，把影像與文字映射到共同嵌入空間，推論時只要把類別寫成文字提示，計算影像與各提示的相似度即可完成零樣本分類與搜尋，不需新增標註資料。選項C的監督式MLP分類仍需標註資料；選項D描述的是影像描述生成模型，並非CLIP的機制。"
+ },
+ "114-2-L21-Q50": {
+  "blind": "C",
+  "confidence": "medium",
+  "key": "C",
+  "verdict": "agree",
+  "note": "選項D文字末尾夾帶試卷殘留字樣「《以下空白》」，應刪除。",
+  "explain": "文字生成影像模型多以CLIP類文字編碼器把提示語轉成條件向量引導生成；若文字與影像的語意嵌入對齊不夠細緻，主題與場景能對上，但品牌顏色、手部姿勢等細節語意就容易偏差。選項D不成立，因為此類模型通常已採對比學習；選項A的「隨機梯度漂移」並非推論去雜訊過程的機制，選項B的提示語長度也遠未超出上下文限制。"
+ },
+ "115-1-L21-Q17": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "CNN擅長擷取影像的空間局部特徵，適合X光影像；Transformer（如BERT）以自注意力捕捉文字上下文，適合臨床筆記；LSTM或Temporal CNN能建模時間相依性，適合心率與血氧序列。選項A、B把模型與模態錯配（TF-IDF、Word2Vec為文字表示法）；選項C雖然Transformer具通用性，但BERT是為文字設計，不能直接處理任意形式的輸入。"
+ },
+ "115-1-L21-Q18": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "跨模態對齊是把影像、文字、基因序列等不同模態的表示映射到共同語意空間，使模型能比較並建立彼此的語意關聯，例如把影像病灶特徵對應到病歷描述。它不是只聚焦單一模態（A），也不是自動產生配對標註的技術（B），主要目的更不是降低儲存與計算成本（C）。"
+ },
+ "115-1-L21-Q50": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "晚期融合是各模態先獨立建模與預測，到決策層才整合結果，並非在輸入階段整合特徵；在輸入或特徵層整合的是早期融合。因此D的敘述與晚期融合的定義相反，最不可能是原因。A、B、C都是晚期融合能降低低品質模態影響的合理解釋：獨立預測、融合時可調整權重、錯誤不會在特徵層擴散。"
+ },
+ "SIM-L21104-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21104-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21104-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21104-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21104-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21104-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L21-4-01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-4-02": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L21-4-03": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L21-Q10": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "F1分數是精確率與召回率的調和平均數，F1 = 2PR/(P+R)，任一項偏低都會拉低分數，因此能同時兼顧兩者。準確率在類別不平衡時容易失真，且並未直接反映精確率與召回率；RMSE與MSE則是迴歸任務的誤差指標，不適用於此。"
+ },
+ "114-2-L21-Q23": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "漸進式部署的重點是先在範圍小且可控的單位試行，如單一專科或特定病房，收集回饋並修正後再逐步擴展至全院，能降低對臨床流程的衝擊並讓回饋收斂。選項B從病例量大、情況複雜的急診開始，風險最高；選項D雖不影響診斷，但全院同步啟用並不是漸進式擴展。"
+ },
+ "114-2-L21-Q43": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "生成式路徑（VAE）能從資料中學習潛在結構，常被認為在標註稀少時較具資料效率；鑑別式路徑（BERT分類器）則在資料充足時表現較好。逐步降低標註比例（100%、50%、10%）並比較F1，最能看出兩者資料利用效率與泛化能力的本質差異。選項A只在完整資料上比較，看不出資料量變化下的差異；C、D則引入了與比較目的無關的變因。"
+ },
+ "115-1-L21-Q09": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "混淆矩陣是在某一個固定分類閾值下統計TP、FP、FN、TN，可直接算出準確率、精確率與召回率。AUC必須在多個閾值下計算真陽性率與偽陽性率、繪出ROC曲線後再求面積，需要模型輸出的機率或分數，單一混淆矩陣無法得出。"
+ },
+ "115-1-L21-Q19": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "AUC是離線的排序能力指標，不等於業務成效；圖中CTR由3.2%降至3.1%、平均訂單金額由$850升至$1,020，且每月推論費用$12,000，應綜合線上業務指標與成本判斷，例如以A/B測試評估總營收是否提升。選項B忽略CTR下降，C與D則各自只看單一指標就下結論，同樣有偏誤。"
+ },
+ "115-1-L21-Q21": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "題幹條列「◆System Prompt」與上一行黏在同一行，排版需換行。",
+  "explain": "輸入token約為：檢索10×600＝6,000、系統提示500、對話歷史約8,000，合計約14,500，其中對話歷史與固定系統提示占比很高。以Prompt Caching重用固定前綴、將對話歷史摘要壓縮，可大幅降低輸入成本且保留語意。選項A、D只壓縮約300 tokens的輸出，且可能損及品質；選項C的Batch API為非同步處理，不適合即時問答。"
+ },
+ "SIM-L21201-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21201-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21201-003": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L21201-004": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L21201-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "既有解析結尾殘留「產業延伸」字樣，疑似段落被截斷。"
+ },
+ "SIM-L21201-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21201-007": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-4-04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-4-05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-5-10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "115-1-L21-Q20": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "題目要求100毫秒內回應且需反映最新行為，因此應保留批次訓練模型(1)、REST API即時推論(2)與Kafka串流特徵(3)，並以Redis或Feature Store快取即時特徵(5)。步驟(4)先寫入資料倉儲再計算特徵屬批次路徑，延遲過高，應移除。選項C保留(4)且改為線上學習，與團隊僅3人的規模及延遲需求都不相符。"
+ },
+ "115-1-L21-Q23": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "瑕疵樣本僅約800張，適合以預訓練模型做遷移學習並微調；地端無GPU且需100毫秒內完成推論，可用量化或知識蒸餾壓縮模型，在CPU上達到延遲需求，也符合中等預算。選項A從零訓練需要大量資料並須採購GPU；D上傳雲端違反地端即時推論的要求；C要求10萬筆瑕疵樣本則不切實際。"
+ },
+ "SIM-L21202-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21202-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21202-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21202-004": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-4-07": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-4-08": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-4-09": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L21-Q24": {
+  "blind": "D",
+  "confidence": "medium",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "題目問的是哪一項並非針對對抗性擾動攻擊的技術手段。網路防火牆只能阻擋未授權的連線，但對抗樣本是經由正常授權管道送入、只對特徵做微小擾動的輸入，防火牆無法辨識。對抗訓練能直接提升模型的穩健性；輸入前處理與推論後的規則檢查，則分別在模型前後過濾異常輸入或不合理輸出，屬於針對此攻擊的防護層。"
+ },
+ "114-2-L21-Q25": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "侵權風險的根源在於訓練資料是否取得授權，從源頭建立資料篩選與授權驗證機制，排除未授權來源，最能預防侵權發生。選項A的輸出相似度比對屬事後偵測；選項D的浮水印只能追溯來源，不能避免侵權；選項C的差分隱私主要用於保護個人隱私，並非處理著作權授權問題。"
+ },
+ "114-2-L21-Q30": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "不可否認性要求事後能證明某筆紀錄確實由特定系統產生且未被竄改。對每次推論的輸入與輸出計算雜湊值並加上數位簽章，既能驗證完整性，也能證明紀錄來源，可作為稽核與法務追蹤的證據。選項B、C、D分別處理效能與可用性問題，與不可否認性無關。"
+ },
+ "114-2-L21-Q49": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "題目要找不正確的敘述。情緒判斷因語言或族群書寫風格而不一致，主因是訓練資料偏差與內隱偏誤，B、C、D都是正確描述。A把問題歸因於未啟用「詞嵌入正規化」，這並非造成群體間判斷不一致的關鍵；即使做了正規化，資料偏差仍會存在，因此A的敘述不正確。"
+ },
+ "115-1-L21-Q25": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "可驗證性的核心是讓第三方能獨立重現結果，因此需要可追溯的測試資料、評估流程，並記錄訓練與評估的關鍵設定，例如資料版本、超參數與隨機種子。選項A的高準確率不代表他人可以重現；選項C、D分別是加快迭代與擴充資料量，都無法讓稽核人員驗證既有的評估結果。"
+ },
+ "115-1-L21-Q26": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "要對被拒絕的申請人提供每筆決策的具體理由，系統必須具備可解釋性，例如以SHAP或LIME說明各特徵對該筆決策的貢獻方向與程度。選項C的100%準確率不可能達成，也不等於能說明理由；選項A、B與說明決策理由無關，隨機調整決策反而違反公平與一致性。"
+ },
+ "115-1-L21-Q27": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "在人命攸關、且最終責任必須由人類承擔的醫療情境，應採用人機協作（HITL）架構：AI只提供輔助判讀結果，由醫師審核後做出最終決策。選項B在信心低時直接關機會中斷服務，較好的做法是轉交人工處理；隨機切換模型（C）或對影像加入擾動（D）都無法確保人類掌握最終決策權。"
+ },
+ "115-1-L21-Q28": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項D開頭缺少左引號「，應為「負債比率」。",
+  "explain": "SHAP值表示特徵相對於基準值(base value)對模型輸出的推移量，單位與模型輸出相同；XGBoost分類器的輸出通常是log-odds，因此-2.3不能直接解讀為機率降低2.3%（A錯）。負值代表月收入讓此申請人的違約輸出降低。SHAP值的正負表示方向而非重要性（C錯），單一樣本的值也不能代表全體資料中的整體重要性（D錯）。"
+ },
+ "115-1-L21-Q46": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "聯邦學習讓模型在醫院院內以原始資料訓練，只把模型參數或梯度更新傳到雲端聚合，原始影像不會離開醫院。選項A即使加密上傳，到雲端仍須解密訓練，原始資料已經外流；選項D的VPN只保護傳輸過程，資料仍會傳出；選項B處理的是推論請求，並未解決利用雲端算力訓練的需求。"
+ },
+ "SIM-L21203-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21203-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21203-003": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L21203-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21203-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21203-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L21203-007": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L21-5-01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-5-02": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L21-5-03": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L21-5-04": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L21-5-05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L21-Q09": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "資料增強若改變了資料的語意或特徵分佈，例如翻轉、替換後意義改變，模型學到的分佈就會偏離真實資料，泛化能力因而下降；應檢查並調整增強策略，維持語意一致性。選項C說增強比例過高卻建議「再提高比例」，前後矛盾；選項A中「增強樣本隨機初始化」並非合理的概念。"
+ }
+}

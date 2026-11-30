@@ -1,0 +1,5 @@
+# 官方 PDF 與 ipasAI 原始專案：重新產生題庫時才需要，請依 README 下載
+source/
+repo/
+__pycache__/
+*.png

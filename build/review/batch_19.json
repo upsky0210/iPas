@@ -1,0 +1,837 @@
+[
+ {
+  "id": "114-2-L23-Q49",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "參考下圖執行結果，下列何者正確？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_24.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_25.webp]",
+  "options": {
+   "A": "activation=\"relu\"其數學式為",
+   "B": "空格1 值為110，空格2 值為100",
+   "C": "空格1 值為100，空格2 值為110",
+   "D": "activation=\"sigmoid\"一般用於多類別分類預測模型"
+  }
+ },
+ {
+  "id": "115-1-L23-Q17",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某醫療新創團隊將原有3 層CNN 升級為16 層架構以提升CT 影像腫瘤偵測率，但發現訓練損失反而高於3 層版本且收斂困難。工程師懷疑是網路深度造成的訓練問題，下列診斷與對策何者最正確？",
+  "options": {
+   "A": "網路層數增加導致參數量過多，應減少每層卷積濾波器(Filters)數量以降低模型複雜度",
+   "B": "深層網路可能出現梯度消失問題，導致淺層權重難以更新；應採用ResNet 的殘差連接(Skip Connection)以改善梯度傳遞",
+   "C": "16 層模型對CT 影像而言仍過淺，應進一步增加網路深度以學習更高階特徵",
+   "D": "問題可能來自激活函數(Activation Function)，將ReLU 改為Sigmoid 可改善梯度傳遞問題"
+  }
+ },
+ {
+  "id": "115-1-L23-Q18",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某工程師設計用於醫療X 光影像分類的CNN，發現卷積層後直接接全連結層導致參數量高達5,000 萬，訓練速度極慢。為降低模型參數量與計算成本，他在卷積層後加入池化層(Pooling Layer)。下列何者為池化層在此設計中最主要解決的問題？",
+  "options": {
+   "A": "降低特徵圖空間維度，減少參數與計算量",
+   "B": "提供非線性表達能力，以提升模型學習複雜度",
+   "C": "改善梯度消失問題，以強化反向傳播穩定性",
+   "D": "提升模型泛化能力而不影響特徵維度"
+  }
+ },
+ {
+  "id": "115-1-L23-Q19",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某團隊開發合約文件審查系統，需比對合約首頁的定義條款與第20 頁的責任條款是否一致。工程師初版採用雙向長短期記憶(Bidirectional LSTM)，但發現長文件的跨段落語義關聯捕捉效果不佳，且訓練時間隨文件長度明顯增加。改用Transformer 架構後問題獲得改善，下列何者為最主要的原因？",
+  "options": {
+   "A": "Transformer 參數量比LSTM 少，因此訓練速度更快、不易過擬合",
+   "B": "Transformer 內建位置編碼，使模型天生理解文件的章節結構與段落順序",
+   "C": "LSTM 無法處理超過512 個token 的輸入，Transformer 無此硬性限制",
+   "D": "Transformer 的Self-Attention 可讓任意token 直接建立關聯，不受距離限制，且運算可平行化"
+  }
+ },
+ {
+  "id": "115-1-L23-Q20",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "工程師在PyTorch 中建構貓、狗、鳥三分類CNN，並使用交叉熵損失函數(CrossEntropyLoss)作為訓練目標。由於此損失函數在內部已包含Softmax 計算，輸出層的設計需特別注意。請問輸出層的激活函數(Activation Function)與輸出維度應如何設定？",
+  "options": {
+   "A": "使用ReLU 作為激活函數，輸出維度設為1，直接輸出單一數值作為預測結果",
+   "B": "使用Sigmoid 作為激活函數，輸出維度設為3，使每個類別獨立輸出0 到1 的機率",
+   "C": "不使用任何激活函數，直接輸出未經正規化的logits，輸出維度設為3 對應三個類別",
+   "D": "使用Softmax 作為激活函數，輸出維度設為3，輸出為已正規化的機率分布"
+  }
+ },
+ {
+  "id": "115-1-L23-Q22",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某工程師建置企業內部知識問答的RAG 系統，上線後發現部分問題檢索結果與查詢語意不符。分析後確認問題出在向量搜尋的語意匹配不準確。於檢索階段，採取下列哪種方法最能直接改善此問題？",
+  "options": {
+   "A": "將切片大小(Chunk Size)由512tokens 縮小至128tokens，以提升檢索精細度",
+   "B": "調整向量相似度閾值(Similarity Threshold)，以過濾低相關檢索結果",
+   "C": "採用混合搜尋(Hybrid Search)：結合語意向量搜尋與關鍵字搜尋(BM25)，並以RRF(Reciprocal Rank Fusion)融合排序",
+   "D": "將檢索結果隨機洗牌(Shuffle)後回傳給LLM，避免位置偏誤(Position Bias)"
+  }
+ },
+ {
+  "id": "115-1-L23-Q23",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某團隊開發法律文件生成系統，需根據合約前半段內容自動生成後半段條款。工程師分別使用BERT 與GPT-2 進行微調，但發現BERT 的生成效果明顯較差，且即使增加訓練資料也無法改善。下列何者為最主要原因？",
+  "options": {
+   "A": "BERT 缺乏法律領域知識，因此生成能力較差",
+   "B": "BERT 的分詞方式影響語意理解，導致生成效果不佳",
+   "C": "BERT 模型規模較小，因此生成能力不足",
+   "D": "BERT 無法根據前文逐步生成後續文字，較不適合此類任務"
+  }
+ },
+ {
+  "id": "115-1-L23-Q31",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某倉儲自動化公司以強化學習(Reinforcement Learning, RL)訓練機器手臂進行揀貨，獎勵函數設計為「每成功抓取一個貨品得+1 分」。部署後發現機器手臂學會反覆放開再抓取同一物品，以累積分數，但實際完成任務的效率極低。請問此現象的核心問題為何？應如何修正獎勵設計？",
+  "options": {
+   "A": "獎勵塑形(Reward Shaping)：將獎勵改為「成功完成一次揀貨任務」而非單次抓取行為",
+   "B": "策略退化(Policy Degradation)：降低學習率以穩定訓練",
+   "C": "信用分配問題(Credit Assignment Problem)：引入優勢函數(Advantage Function)",
+   "D": "災難性遺忘(Catastrophic Forgetting)：加入經驗回放(Replay Buffer)"
+  }
+ },
+ {
+  "id": "115-1-L23-Q35",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某團隊使用LoRA 微調大型語言模型進行法律摘要任務，發現模型在複雜條款的摘要上常出現內容遺漏，但GPU 顯存已接近上限。下列哪種調整方式最能在不明顯增加記憶體使用的前提下改善模型表現？",
+  "options": {
+   "A": "提高LoRA rank 以增強模型表達能力",
+   "B": "改用完整微調(Full Fine-tuning)以學習更多細節",
+   "C": "降低LoRA rank 以釋放記憶體並增加Batch Size",
+   "D": "降低LoRA rank 但套用到更多層，保持trainable 總參數不變"
+  }
+ },
+ {
+  "id": "115-1-L23-Q40",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "分析師準備建立一個能將手寫數字圖片(28x28 像素展平為784 維度)分為0~9 共10 個類別的多層感知機(MLP)，且標籤已轉為One-Hot 編碼(One-Hot Encoding)。為符合10 個類別的單標籤分類需求，下圖中的程式碼中(A)與(B)的函數應填入何者？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_03.webp]",
+  "options": {
+   "A": "sigmoid，mean_squared_error",
+   "B": "softmax，categorical_crossentropy",
+   "C": "relu，binary_crossentropy",
+   "D": "tanh，sparse_categorical_crossentropy"
+  }
+ },
+ {
+  "id": "115-1-L23-Q42",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "觀察程式中行(A)將所有既有權重的梯度計算關閉，這在遷移學習中屬於哪一種標準策略？",
+  "options": {
+   "A": "全面微調(Full Fine-Tuning)",
+   "B": "零樣本學習(Zero-shot Learning)",
+   "C": "特徵萃取(Feature Extraction)",
+   "D": "知識蒸餾(Knowledge Distillation)"
+  }
+ },
+ {
+  "id": "115-1-L23-Q43",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "在進行遷移學習微調(Fine-Tuning)時，通常會將優化器的學習率(Learning Rate)設得非常小(如1e-4)，下列何者為主要的原因？",
+  "options": {
+   "A": "為了避免記憶體耗盡(OOM)",
+   "B": "為了加速模型整體的收斂時間",
+   "C": "為了讓損失函數強制歸零",
+   "D": "為了避免更新步伐過大，破壞預訓練模型原本已學好的良好特徵表示請依據下方資訊回答第44~45 題。 Iris 是UCI Dataset 上的一組經典資料集，常被用來教學與測試分類模型。這份資料包含三種類型的鳶尾花(Iris setosa、Iris versicolor、Iris virginica)，每個類別各有50 筆資料。每筆資料包含四個特徵：花萼長度、花萼寬度、花瓣長度、花瓣寬度。研究人員希望透過機器學習模型，根據花朵的形態特徵，自動判斷該花屬於哪一種類型。在本次任務中，研究人員希望比較不同分類模型的表現。他們首先嘗試用線性判別分析(LDA)進行降維，接著使用K 最近鄰(KNN)分類器來做分類預測，並使用交叉驗證(Cross Validation)評估模型的準確率。[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_06.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_07.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_08.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_09.webp]"
+  }
+ },
+ {
+  "id": "115-1-L23-Q47",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "參考下圖建立模型結果，下列哪一項描述組合正確？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_18.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_19.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_20.webp]",
+  "options": {
+   "A": "描述A、描述C",
+   "B": "描述C、描述E、描述F",
+   "C": "描述A、描述D、描述E",
+   "D": "描述D、描述E、描述F"
+  }
+ },
+ {
+  "id": "115-1-L23-Q49",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "shared_context": "某人工智慧團隊正在開發一套自動光學檢測(Automated Optical Inspection, AOI)系統，目標是透過機械手臂上的相機，自動辨識晶圓表面是否存在「劃傷(Scratch)」或「污點(Spot)」等瑕疵。目前系統開發面臨以下挑戰：\n● 資料極度不平衡，正常晶圓影像約佔99%，有瑕疵影像僅佔1%。\n● 輸入影像品質不一致，包含不同解析度，且部分影像因機械手臂震動而出現模糊。\n● 在使用深層卷積神經網路(CNN)訓練時，Loss 曲線震盪劇烈，甚至偶爾出現數值溢出(NaN)情形。\n請根據上述情境，回答第49~50 題。",
+  "stem": "若團隊需要建立一個超過50 層的深層神經網路，以捕捉晶圓表面細微的劃傷特徵，但又擔心傳統深層網路常見的梯度消失(Vanishing Gradient)問題，則下列哪一種經典架構最適合優先考慮？",
+  "options": {
+   "A": "VGG(Visual Geometry Group)：透過重複堆疊3×3 卷積層與池化層來維持梯度穩定",
+   "B": "GoogLeNet：透過Inception 模塊並行使用不同大小的卷積核，以避免深層網路的梯度問題",
+   "C": "ResNet (Residual Network )：透過殘差連接(Residual Connection / Skip Connection)，使梯度能跨層傳遞並降低深層訓練困難",
+   "D": "Vision Transformer(ViT)：完全捨棄卷積，因此不會出現任何深層模型的訓練問題"
+  }
+ },
+ {
+  "id": "SIM-L23203-001",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "輸入特徵圖尺寸為 64×64，卷積核大小 5×5，填充 P = 2，步幅 S = 2。輸出特徵圖的邊長為何？",
+  "options": {
+   "A": "64",
+   "B": "33",
+   "C": "32",
+   "D": "30"
+  }
+ },
+ {
+  "id": "SIM-L23203-002",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某新聞分類系統中，一篇文章可同時屬於「政治」「經濟」「國際」等多個標籤。下列輸出層與損失函數的配置何者正確？",
+  "options": {
+   "A": "Dense(5,`activation='softmax'`)＋類別交叉熵",
+   "B": "Dense(5,`activation='sigmoid'`)＋二元交叉熵",
+   "C": "Dense(1, `activation='sigmoid'`)＋二元交叉熵",
+   "D": "Dense(5, `activation='linear'`)＋均方誤差"
+  }
+ },
+ {
+  "id": "SIM-L23203-003",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某醫院僅有 400 張標註的病灶影像，欲建置分類模型。下列遷移學習策略何者最為適當？",
+  "options": {
+   "A": "以 400 張影像從頭訓練一個深層 CNN",
+   "B": "載入預訓練模型並凍結骨幹，只訓練新的分類頭；並確認輸入正規化與預訓練模型一致",
+   "C": "載入預訓練模型後立即解凍全部層，以較大的學習率全網微調",
+   "D": "改用 MLP，因其結構簡單較不易過擬合"
+  }
+ },
+ {
+  "id": "SIM-L23203-004",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "輸入形狀為 (28,28,1)，第一層為 Conv2D(`filters = 32`, `kernel_size` = 3, `padding = 'same'`)，第二層為 MaxPooling2D(`pool_size = 2`)。關於這兩層之敘述，下列何者錯誤？",
+  "options": {
+   "A": "卷積層輸出形狀為 (28,28,32)",
+   "B": "卷積層的權重數為 3×3×1×32 = 288，加上 32 個偏置",
+   "C": "池化層輸出形狀為 (14,14,32)",
+   "D": "池化層具有可訓練參數，其數量隨`pool_size`增加"
+  }
+ },
+ {
+  "id": "SIM-L23203-005",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "關於 RNN 家族之敘述，下列何者正確？",
+  "options": {
+   "A": "GRU 具有遺忘門、輸入門與輸出門三道門，並維持獨立的細胞狀態",
+   "B": "LSTM 具有三道門與獨立的細胞狀態；GRU 簡化為更新門與重置門兩道，且無獨立細胞狀態",
+   "C": "RNN 的梯度消失問題源自於激活函數過於陡峭",
+   "D": "LSTM 的參數量少於 GRU，因此訓練較快"
+  }
+ },
+ {
+  "id": "SIM-L23203-006",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "某團隊使用動量 SGD，維持原學習率與 epoch 數，將批次大小由 32 提高至 256 以加速訓練，但發現損失下降變得極慢。下列處置何者最為適當？",
+  "options": {
+   "A": "試驗線性縮放學習率（例如約提高 8 倍）並搭配 warmup，再以驗證曲線確認",
+   "B": "將批次大小改回 32，因為大批次一定不好",
+   "C": "加強 L2 正則化",
+   "D": "改用 sigmoid 作為隱藏層激活函數"
+  }
+ },
+ {
+  "id": "SIM-L23203-007",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "以下 Keras 程式建立手寫數字分類模型，輸入為 28×28 灰階影像，標籤 `y` 為 0～9 的整數：\n\n\n```\nfrom tensorflow.keras import layers, models\n\nmodel = models.Sequential([\n    layers.Input(shape=(28, 28, 1)),\n    layers.Conv2D(16, (3, 3), padding=\"valid\", activation=\"relu\"),\n    layers.MaxPooling2D((2, 2)),\n    layers.Flatten(),\n    layers.Dense(10, activation=\"softmax\"),\n])\nmodel.compile(optimizer=\"adam\",\n              loss=\"sparse_categorical_crossentropy\", metrics=[\"accuracy\"])\n\n```\n\n`Conv2D` 層的輸出形狀與參數量分別為何？",
+  "options": {
+   "A": "(26, 26, 16)，160 個參數",
+   "B": "(28, 28, 16)，144 個參數",
+   "C": "(26, 26, 16)，144 個參數",
+   "D": "(13, 13, 16)，160 個參數"
+  }
+ },
+ {
+  "id": "SIM-L23203-008",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 6章 深度學習原理與框架",
+  "stem": "以下 Keras 程式建立手寫數字分類模型，輸入為 28×28 灰階影像，標籤 `y` 為 0～9 的整數：\n\n\n```\nfrom tensorflow.keras import layers, models\n\nmodel = models.Sequential([\n    layers.Input(shape=(28, 28, 1)),\n    layers.Conv2D(16, (3, 3), padding=\"valid\", activation=\"relu\"),\n    layers.MaxPooling2D((2, 2)),\n    layers.Flatten(),\n    layers.Dense(10, activation=\"softmax\"),\n])\nmodel.compile(optimizer=\"adam\",\n              loss=\"sparse_categorical_crossentropy\", metrics=[\"accuracy\"])\n\n```\n\n關於輸出層與損失函數的配置，下列敘述何者正確？",
+  "options": {
+   "A": "標籤是 0～9 的整數，搭配 `sparse_categorical_crossentropy` 不需要先做獨熱編碼",
+   "B": "輸出層應改用 sigmoid，因為共有 10 個類別",
+   "C": "標籤必須先用 `to_categorical` 轉換，否則無法訓練",
+   "D": "輸出層 `Dense(10)` 沒有可訓練參數"
+  }
+ },
+ {
+  "id": "G-L23-3-07",
+  "source": "guide",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "若資料集中存在極端值，以下哪一種集中趨勢指標較不受影響？",
+  "options": {
+   "A": "平均數",
+   "B": "變異數",
+   "C": "標準差",
+   "D": "中位數"
+  }
+ },
+ {
+  "id": "G-L23-5-01",
+  "source": "guide",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "針對缺失值（Missing Value）的處理，下列哪種方法屬於利用模型進行補值的方式？",
+  "options": {
+   "A": "刪除法（Deletion）",
+   "B": "均值填補（Mean Imputation）",
+   "C": "預測模型填補（Predictive Imputation）",
+   "D": "缺失指標編碼（Missing Indicator）"
+  }
+ },
+ {
+  "id": "G-L23-5-02",
+  "source": "guide",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "在進行異常值（Outlier）偵測時，哪種方法是利用統計特徵分佈來判斷離群點？",
+  "options": {
+   "A": "KNN 補值",
+   "B": "四分位距法（IQR）",
+   "C": "Isolation Forest",
+   "D": "One-hot Encoding"
+  }
+ },
+ {
+  "id": "G-L23-5-04",
+  "source": "guide",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "在進行特徵轉換時，若資料存在極端偏高的右偏分佈，常用哪種轉換以降低偏態？",
+  "options": {
+   "A": "平方根轉換（Square Root Transform）",
+   "B": "對數轉換（Log Transform）",
+   "C": "Label Encoding",
+   "D": "缺失指標編碼"
+  }
+ },
+ {
+  "id": "G-L23-5-10",
+  "source": "guide",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "One-hot Encoding 在什麼情況下可能造成模型的運算負擔加重？",
+  "options": {
+   "A": "缺失值多的資料",
+   "B": "資料集中某類別種類10 種",
+   "C": "類別變數具有高基數（High Cardinality）",
+   "D": "資料集中無重複樣本"
+  }
+ },
+ {
+  "id": "114-2-L23-Q09",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "在建構以距離為基礎的機器學習模型(如KNN、SVM)時，下列哪一項資料前處理方式最為關鍵？",
+  "options": {
+   "A": "進行特徵縮放(Feature Scaling)，使各特徵變數具有相似的數值範圍",
+   "B": "將連續型特徵變數轉換為類別型變數",
+   "C": "以平均值或中位數進行缺失值補齊",
+   "D": "進行隨機抽樣以平衡資料筆數"
+  }
+ },
+ {
+  "id": "114-2-L23-Q20",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "某電子商務公司為開發商品評論情感分析模型，希望模型能捕捉評論中不同特徵之間的關聯影響，例如「商品價格」與「顧客滿意度」的互動效\n果。下列哪一種特徵工程設計方式最適合用於建立互動特徵(Interaction Features)？",
+  "options": {
+   "A": "將單一特徵取平方",
+   "B": "對所有特徵進行對數轉換",
+   "C": "將兩個或多個特徵進行乘積或交互組合",
+   "D": "對特徵進行標準化"
+  }
+ },
+ {
+  "id": "114-2-L23-Q48",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "shared_context": "使用鐵達尼號(Titanic)資料集進行多層感知機(Multilayer Perceptron, MLP)分類預測分析，其中survived 為反應變數(1 表示存活，0 表示死\n亡)。附圖程式碼展示資料載入與處理，請根據此資料回答第48~50 題。\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_19.webp]下圖顯示資料集的前5 筆資料。\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_20.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_21.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_22.webp]",
+  "stem": "參考下圖程式碼，下列何者正確？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_23.webp]A：X_train -= X_train.mean(axis=0) 將每個訓練集特徵的平均值調整為0\nB：X_train /= X_train.std(axis=0) 將每個訓練集特徵的標準差調整為0\nC：X_train 處理結果會將資料壓縮到 0 和 1 之間\nD：標準化結果防止梯度爆炸或消失\nE：標準化是屬於特徵選擇(Feature Selection)方法\nF：X_train 程式碼應修正為 X_train = X_train.std(axis=0), X_test程式碼應修正為 X_test = X_test.std(axis=0)",
+  "options": {
+   "A": "A、B、C、D",
+   "B": "A、E",
+   "C": "A、D",
+   "D": "A、C、F"
+  }
+ },
+ {
+  "id": "115-1-L23-Q04",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "某AI 團隊同時開發多個影像辨識系統，並在訓練流程中統一加入資料擴增策略(包含隨機水平翻轉)以提升模型泛化能力。實驗後發現，部分任務的測試表現明顯下降。下列哪一項任務最可能因該資料擴增策略引入語意錯誤(Semantic Inconsistency)，使同一樣本在翻轉後對應不同類別標籤，進而影響模型學習？",
+  "options": {
+   "A": "寵物監控中的貓狗分類",
+   "B": "車輛辨識中的車型分類",
+   "C": "手寫數字辨識",
+   "D": "道路場景中的行人偵測"
+  }
+ },
+ {
+  "id": "115-1-L23-Q24",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "某推薦系統工程師處理商品類別特徵，該特徵包含約3,000 個不同商品項目，每一種商品或其規格皆視為一個獨立類別。請問在高基數(High Cardinality)的情境下，下列哪一種編碼方式最容易造成維度爆炸問題？",
+  "options": {
+   "A": "目標編碼(Target Encoding)",
+   "B": "標籤編碼(Label Encoding)",
+   "C": "Embedding 層(Categorical Embedding)",
+   "D": "One-Hot 編碼(One-Hot Encoding)"
+  }
+ },
+ {
+  "id": "115-1-L23-Q25",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "某工程師建立房價預測模型，輸入特徵包含屋齡與距捷運站距離(公尺)。他發現距捷運站距離分布嚴重右偏，經對數(Log)轉換後模型表現明顯改善；但將同樣轉換套用於屋齡後，模型表現反而下降。下列何者為最可能的原因？",
+  "options": {
+   "A": "屋齡與房價若呈線性關係，Log 轉換反而破壞此結構",
+   "B": "Log 轉換會壓縮所有特徵的變異數，導致模型失去鑑別能力",
+   "C": "Log 轉換不適用於有單位的連續變數，應改用Box-Cox",
+   "D": "兩特徵須套用相同轉換，否則尺度不一致導致梯度不穩定"
+  }
+ },
+ {
+  "id": "115-1-L23-Q26",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "在時間序列資料的特徵工程中，工程師常使用滑動窗口(Sliding Window)方法，將過去多個時間點的觀測值組合為模型輸入。下列何者為此方法的主要目的？",
+  "options": {
+   "A": "資料增強",
+   "B": "去除資料雜訊",
+   "C": "降低特徵維度",
+   "D": "建立滯後特徵"
+  }
+ },
+ {
+  "id": "115-1-L23-Q41",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "工程師使用PyTorch 建立OCR 訓練pipeline，並對手寫字母資料集套用下圖程式進行資料增強(Transform)。模型在訓練過程中顯示驗證損失(Validation Loss)持續下降，但實際部署後，系統在辨識「b/d/p/q」類字母錯誤率異常偏高。下列何者為最可能的根本原因？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_04.webp]",
+  "options": {
+   "A": "RandomRotation(15)角度過大導致特徵變形，應降至5 度以內",
+   "B": "RandomHorizontalFlip 破壞字母方向語義，使模型以50%機率學到鏡像錯誤標籤",
+   "C": "ColorJitter 改變筆畫灰階，導致邊緣偵測特徵失真",
+   "D": "ToTensor( )應放在所有幾何變換之前才能保持座標對應正確下圖為使用ResNet 進行遷移學習(Transfer Learning)的Python 程式片段。請回答第42~43 題。[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_05.webp]"
+  }
+ },
+ {
+  "id": "115-1-L23-Q46",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "shared_context": "請依據下方資訊回答第46~48 題。\n使用CIFAR-10 資料集以建立卷積神經網路(CNN)，進行彩色影像之分類與辨識分析。CIFAR-10 為一常用之影像分類基準資料集，內容包含10 個類別，共計60000張彩色影像，其中訓練集含50000 張影像，測試集則含10000 張影像。每張影像解析度為32 × 32 像素，並具有三個通道(channel)，分別對應紅、綠、藍三原色。以下程式碼片段示範資料載入與處理流程。\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_13.webp]下圖顯示資料集的第1 筆部分資料。\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_14.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_15.webp]",
+  "stem": "參考下圖資料處理，下列哪一項描述組合正確？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_16.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L23_17.webp]",
+  "options": {
+   "A": "描述A、描述C、描述F",
+   "B": "描述B、描述D、描述E、描述F",
+   "C": "描述B、描述C、描述E、描述F",
+   "D": "描述A、描述B、描述D、描述E、描述F"
+  }
+ },
+ {
+  "id": "SIM-L23301-001",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "下列程式的問題為何？\n\n\n```\nscaler= StandardScaler()\nX_train_s= scaler.fit_transform(X_train)\nX_test_s= scaler.fit_transform(X_test)\nmodel.fit(X_train_s,y_train)\n\n```",
+  "options": {
+   "A": "沒有問題，兩個資料集各自標準化較為公平",
+   "B": "第三行對測試集重新 fit，使用了測試集自身的統計量，屬資料洩漏且造成訓練與測試的尺度不一致；應改為`scaler.transform`(`X_test`)",
+   "C": "應改用`MinMaxScaler`即可避免",
+   "D": "應先對合併後的完整資料 fit，以保持一致"
+  }
+ },
+ {
+  "id": "SIM-L23301-002",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "某資料集含「郵遞區號」欄位，共 3,000 個相異值。若使用線性模型，下列編碼方式何者最為適當？",
+  "options": {
+   "A": "One-Hot 編碼，產生 3,000 個二元欄位",
+   "B": "順序編碼，依郵遞區號數值大小排序",
+   "C": "折外目標編碼（僅於訓練折內計算分組統計並加平滑），或合併為較粗的區域層級",
+   "D": "直接刪除該欄位"
+  }
+ },
+ {
+  "id": "SIM-L23301-003",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "下列哪一種模型不需要對特徵進行縮放？",
+  "options": {
+   "A": "K 近鄰演算法",
+   "B": "支援向量機",
+   "C": "梯度提升樹",
+   "D": "具 L2 正則化之邏輯斯迴歸"
+  }
+ },
+ {
+  "id": "SIM-L23301-004",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "模型上線後，遇到訓練時未出現過的類別值即拋出錯誤。下列處置何者最為適當？",
+  "options": {
+   "A": "每次遇到新類別就重新訓練整個模型",
+   "B": "設定編碼器忽略未知類別（產生全零向量），或在訓練前先將低頻類別合併為「其他」桶",
+   "C": "上線前手動列舉所有可能的類別值",
+   "D": "改用順序編碼即可避免此問題"
+  }
+ },
+ {
+  "id": "SIM-L23301-005",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "某團隊欲以資料增強擴充胸部 X 光片訓練集。下列增強方式何者最不適當？",
+  "options": {
+   "A": "小幅度旋轉（±10 度）",
+   "B": "亮度與對比度微調",
+   "C": "水平翻轉",
+   "D": "隨機裁切後縮放回原尺寸"
+  }
+ },
+ {
+  "id": "SIM-L23301-006",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 7章 數據準備與特徵工程",
+  "stem": "某資料集的「年收入」欄位缺失率為 22%，且分析顯示高收入者較不願填答。下列處置何者最為適當？",
+  "options": {
+   "A": "以觀測到的平均收入填補所有缺失值",
+   "B": "屬非隨機缺失，簡單插補會系統性低估；應保留缺失指示欄、採適當插補方法，並於報告中揭露偏誤風險",
+   "C": "刪除所有含缺失的列",
+   "D": "以 0 填補"
+  }
+ },
+ {
+  "id": "114-2-L23-Q10",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 8章 模型選擇與架構設計",
+  "stem": "下列哪一種應用情境最適合導入AutoML，以提升模型開發效率？",
+  "options": {
+   "A": "公司已有完整的MLOps 平台與資深資料科學團隊，模型更新採固定流程",
+   "B": "製造部門的生產良率模型已長期穩定運作，只需定期調整參數",
+   "C": "行銷部門希望在短時間內比較多種顧客流失預測模型，缺乏專職工程師與時間進行手動建模",
+   "D": "財務部門正在開發高度客製化的信用風險評估模型，需要精細控制特徵工程與演算法細節"
+  }
+ },
+ {
+  "id": "SIM-L23302-001",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 8章 模型選擇與架構設計",
+  "stem": "某醫院欲建置「住院天數預測」模型。資料為結構化表格（約 40 欄、8 萬筆），且院方要求模型須能對主治醫師說明每一項預測的依據。下列方案何者最為適當？",
+  "options": {
+   "A": "直接使用深度神經網路，因其效能在所有任務上均最佳",
+   "B": "以梯度提升樹為主模型，搭配全域與個案層級的貢獻度解釋；並建立線性迴歸作為可解釋的基準線比較",
+   "C": "使用 K 近鄰演算法，因其不需要訓練",
+   "D": "以 PCA 將 40 欄降至 3 維後再建模，以提升可解釋性"
+  }
+ },
+ {
+  "id": "SIM-L23302-002",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 8章 模型選擇與架構設計",
+  "stem": "某影像分類任務有 10 個互斥類別。下列輸出層配置何者正確？",
+  "options": {
+   "A": "Dense(1,`activation='softmax'`)＋類別交叉熵",
+   "B": "Dense(10,`activation='softmax'`)＋類別交叉熵",
+   "C": "Dense(10, `activation='sigmoid'`)＋二元交叉熵",
+   "D": "Dense(10, `activation='linear'`)＋均方誤差"
+  }
+ },
+ {
+  "id": "SIM-L23302-003",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 8章 模型選擇與架構設計",
+  "stem": "某團隊直接以深度神經網路建模，準確率達 84%，主管詢問「這樣算好嗎」。下列回應何者最為適當？",
+  "options": {
+   "A": "84%屬高準確率，可直接上線",
+   "B": "須先建立基準線比較——若「全部預測為多數類」即可得 82%，則模型的實質增益僅 2 個百分點，未必值得其複雜度與維運成本",
+   "C": "應直接加深網路至 50 層以提升準確率",
+   "D": "應改用準確率以外的指標，但不需要基準線"
+  }
+ },
+ {
+  "id": "SIM-L23302-004",
+  "source": "sim",
+  "volume": "L23",
+  "chapter": "第 8章 模型選擇與架構設計",
+  "stem": "某量化金融團隊欲建立股價波動率預測模型，訓練前進行資料切分與驗證架構配置。若資料為連續時間序列，下列驗證架構設計何者最為正確？",
+  "options": {
+   "A": "採用隨機 `KFold`(`n_splits`=5, `shuffle=True`) 切分，以確保各折資料分佈均勻一致",
+   "B": "採用 `TimeSeriesSplit` 前向滾動驗證（Forward Chaining），確保每個折次中訓練集的時間戳記嚴格早於驗證集，以防止「前瞻偏誤（Look-ahead Bias）」與未來資訊洩漏",
+   "C": "使用未來的股價波動率直接填補歷史缺失值，因為這能提高模型的特徵完整度",
+   "D": "在時間序列任務中，驗證集指標表現顯著優於測試集通常代表模型泛化能力極佳，無需懷疑資料洩漏"
+  }
+ },
+ {
+  "id": "G-L23-5-06",
+  "source": "guide",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "交叉驗證中，哪一種方法在每次驗證中只留下一筆樣本作為驗證集，其餘皆用於訓練？",
+  "options": {
+   "A": "K-fold",
+   "B": "Stratified K-fold",
+   "C": "LOOCV",
+   "D": "Repeated K-fold"
+  }
+ },
+ {
+  "id": "114-2-L23-Q01",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "某零售企業建立一個銷售預測模型，希望評估該模型在不同月份的新資料上，是否仍能維持穩定的預測表現。資料科學團隊計畫利用統計方法檢驗模型對未觀察資料的適應能力與泛化效果。下列哪一種方法最適合用於此目的？",
+  "options": {
+   "A": "F 檢定(F-test)",
+   "B": "交叉驗證(Cross-Validation)",
+   "C": "配對樣本t 檢定(Paired-sample t-test)",
+   "D": "卡方檢定(Chi-square Test)"
+  }
+ },
+ {
+  "id": "114-2-L23-Q13",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "標籤偏差(Label Bias)通常是因為什麼原因造成？",
+  "options": {
+   "A": "訓練資料量過大",
+   "B": "標記資料本身帶有主觀偏見",
+   "C": "模型結構設計不當",
+   "D": "特徵數量設定過多"
+  }
+ },
+ {
+  "id": "114-2-L23-Q15",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "在線性迴歸模型中，若R²值為0.85，其意義為何？",
+  "options": {
+   "A": "模型準確率為85%",
+   "B": "85%的變異可被模型解釋",
+   "C": "預測誤差為15%",
+   "D": "模型有85%的信心水準"
+  }
+ },
+ {
+  "id": "114-2-L23-Q16",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "在二元分類問題中，若精確率(Precision)為0.8，召回率(Recall)為0.6，則F1 分數(F1 Score)為何？",
+  "options": {
+   "A": "0.686",
+   "B": "0.700",
+   "C": "0.720",
+   "D": "0.750"
+  }
+ },
+ {
+  "id": "114-2-L23-Q19",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "某醫療機構開發疾病早期偵測模型，正樣本(確診病例)僅佔 3%。在模型訓練與評估過程中，下列哪一種作法最不適合用於提升對少數類病例的預測能力？",
+  "options": {
+   "A": "使用SMOTE 過採樣",
+   "B": "調整類別權重",
+   "C": "使用準確率(Accuracy)作為評估指標",
+   "D": "欠採樣多數類(Undersampling the majority class)"
+  }
+ },
+ {
+  "id": "114-2-L23-Q24",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "某房地產公司利用多元迴歸模型(Multiple Regression Model)預測房\n價，並繪製殘差圖(Residual Plot)檢查模型品質。結果顯示部分資料點的殘差極大，且在高價區樣本中出現系統性彎曲分佈現象。根據此觀察，下列何者為最可能的正確解釋？",
+  "options": {
+   "A": "模型過度擬合(Overfitting)，導致在訓練資料上表現過好、泛化能力不足",
+   "B": "模型特徵數量不足，導致欠擬合(Underfitting)",
+   "C": "模型存在異常值(Outlier)或非線性關係，違反迴歸假設",
+   "D": "殘差圖呈現隨機分佈，表示模型已完全符合所有假設"
+  }
+ },
+ {
+  "id": "114-2-L23-Q28",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "一家零售電商公司希望建立顧客流失預測模型，用以判斷哪些會員可能在三個月內不再消費。團隊以去年會員資料進行訓練，並僅採用「曾經購買三次以上」的活躍顧客紀錄作為樣本。模型上線後，對整體會員進行預測時，發現模型對於新註冊會員與低消費會員的預測準確率明顯偏低。下列何者為造成此現象最可能的原因？",
+  "options": {
+   "A": "特徵設計未排除與會員忠誠度高度相關的變數，導致特徵偏差 (Feature Bias)",
+   "B": "標記(Label)由人工標註，導致標籤偏差(Label Bias)",
+   "C": "訓練樣本僅涵蓋高活躍顧客，造成取樣偏差(Sampling Bias)",
+   "D": "模型未進行超參數調整，導致過擬合(Overfitting)"
+  }
+ },
+ {
+  "id": "114-2-L23-Q29",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "在工業設備故障預測專案中，模型訓練與超參數調整均依賴於一段歷史數據作為驗證集。然而，隨著設備運行環境與工況條件的變化，原有驗證集已無法充分反映現況，導致模型在實際部署後的預測準確率逐漸下降。下列哪一種策略最能有效提升模型在長期運行環境中的穩健性與泛化能力？",
+  "options": {
+   "A": "固定驗證集內容，並透過模型正則化技巧(如 L2 正則化)強化模型泛化",
+   "B": "將全部歷史資料納入訓練，不使用驗證集，依靠早期停止(Early Stopping)控制訓練",
+   "C": "簡化模型架構，減少模型參數數量以降低過擬合風險",
+   "D": "採用時間序列交叉驗證(Time Series Cross Validation)或滑動視窗驗證(Rolling Window Validation)方法，動態更新驗證資料以適應時間演進"
+  }
+ },
+ {
+  "id": "114-2-L23-Q30",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "某情感分析模型在英文資料集上取得macro F1-score = 0.91。當該模型部署於西班牙文資料集時，F1-score 驟降至0.58。下列哪一項解釋最合理，且與F1-score 變化相關？",
+  "options": {
+   "A": "macro F1-score 本身波動性高，建議改用 micro-average F1-score評估",
+   "B": "模型在西班牙文語料上過度擬合，導致評估結果偏高",
+   "C": "語言轉移造成召回率(Recall)下降，模型無法正確辨識關鍵情緒詞彙",
+   "D": "以均方誤差(MSE)取代 F1-score 評估可獲得更準確的結果"
+  }
+ },
+ {
+  "id": "114-2-L23-Q34",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "某醫療人工智慧團隊正在開發心臟病風險預測模型，資料量僅有150 筆，其中陽性個案不到8%。由於樣本數稀少且類別分布極不平衡，團隊希望在有限資料下，仍能準確評估模型在不同資料上的表現穩定性，同時避免訓練資料被過度切分而影響模型效能。若團隊希望在有限樣本下，同時兼顧資料的利用率與各類別在驗證折中的比例一致性，最適合採用下列哪一種交叉驗證方法？",
+  "options": {
+   "A": "5-Fold 交叉驗證(5-Fold Cross Validation)",
+   "B": "留一法交叉驗證(Leave-One-Out Cross Validation)",
+   "C": "隨機交叉驗證(Random Cross Validation)",
+   "D": "分層留一法交叉驗證(Stratified Leave-One-Out Cross Validation)"
+  }
+ },
+ {
+  "id": "114-2-L23-Q38",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "附圖程式碼所計算的是哪一類型的評估指標？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_01.webp]",
+  "options": {
+   "A": "MAE",
+   "B": "MSE",
+   "C": "RMSE",
+   "D": "R²"
+  }
+ },
+ {
+  "id": "114-2-L23-Q47",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "研究人員在對digits 資料集進行分類時，決定使用KNN 並搭配交叉驗證來評估模型準確率。他們撰寫了四組不同的程式碼來進行KNN 訓練與交叉驗證，但不確定哪幾組程式碼能正確執行並輸出準確率。每組程式碼在資料切割、模型訓練、交叉驗證函數的使用上略有差異，研究人員希望找出可以正確完成任務的程式碼組合，以確保模型評估的可靠性。\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_15.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_16.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_17.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_18.webp]請問哪幾組程式碼能正確使用KNN 搭配交叉驗證，對digits 資料集進行訓練並輸出準確率？",
+  "options": {
+   "A": "程式碼A、程式碼B、程式碼C、程式碼D",
+   "B": "程式碼A、程式碼C",
+   "C": "程式碼A、程式碼B",
+   "D": "程式碼C、程式碼D"
+  }
+ },
+ {
+  "id": "114-2-L23-Q50",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "參考下圖執行結果，下列何者正確？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_26.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_27.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L23_28.webp]A：空格1 須填入 \"b-\"\nB：空格2 須填入 \"b--\"\nC：空格1 須填入 \"r-\"\nD：空格2 須填入 \"r--\"\nE：驗證損失明顯較訓練損失減少更明顯",
+  "options": {
+   "A": "B、C",
+   "B": "A、C、D",
+   "C": "A、D",
+   "D": "C、D、E 《以下空白》"
+  }
+ },
+ {
+  "id": "115-1-L23-Q05",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "某工程師完成多元線性迴歸模型後，繪製殘差圖(Residual Plot)，發現殘差隨預測值增大而呈現擴散現象(右側明顯比左側分散)。此現象最可能代表什麼問題？",
+  "options": {
+   "A": "殘差之間存在關聯",
+   "B": "特徵之間高度相關",
+   "C": "殘差變異數不一致",
+   "D": "殘差不符合常態分布"
+  }
+ },
+ {
+  "id": "115-1-L23-Q12",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "某醫院導入肺癌篩檢模型，資料集中正常病例佔99%、肺癌陽性僅佔1%。模型上線後，系統報告整體準確率(Accuracy)為99.1%。醫師對此數字感到疑慮，認為不足以評估臨床價值，在漏診風險上可能存在重大問題。請問在此情境下，僅以Accuracy 作為評估指標最嚴重的缺陷為何？",
+  "options": {
+   "A": "Accuracy 對類別不平衡不敏感，可能無法反映模型對肺癌陽性的偵測能力",
+   "B": "Accuracy 的計算不包含模型對邊界樣本的分類結果，容易遺漏困難樣本",
+   "C": "Accuracy 無法處理多分類問題，在二元分類下需改用AUC",
+   "D": "Accuracy 無法揭示模型的收斂速度，因此不適合用來選擇最終模型"
+  }
+ },
+ {
+  "id": "115-1-L23-Q27",
+  "source": "official",
+  "volume": "L23",
+  "chapter": "第 9章 模型訓練、評估與驗證",
+  "stem": "某工程師建立零售商品銷量預測模型，初期以第1 至52 週資料作為訓練集、第53 週作為測試集(固定時間切分)。半年後重新評估，發現模型對最新資料(如第80 週)的預測明顯衰退，推測為時間演進導致行為模式改變。若重新設計驗證策略，應採用下列哪種方法，使每次訓練皆基於最新時間區間資料？",
+  "options": {
+   "A": "K-fold 交叉驗證(K-fold Cross-Validation)",
+   "B": "分層K-fold(Stratified K-fold)",
+   "C": "滾動窗口驗證(Rolling Window Validation / Time Series Split)",
+   "D": "留一驗證法(Leave-One-Out Cross-Validation)"
+  }
+ }
+]

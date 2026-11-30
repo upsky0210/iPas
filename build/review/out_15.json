@@ -1,0 +1,426 @@
+{
+ "SIM-L22201-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-4-03": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-4-04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-4-09": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q07": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "原子性是指一筆交易內的所有操作視為不可分割的單位，只能全部成功提交，或在任何一步失敗時全部回復，不會留下部分完成的結果。A 屬資料型別限制、B 是執行方式、D 是分散式複寫機制，都不是 ACID 中原子性的定義。"
+ },
+ "114-2-L22-Q18": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "題目重點是「某節點出錯時不會出現部分更新」，這正是原子性：多節點交易要嘛全部提交、要嘛全部回復（分散式環境常以兩階段提交實現）。B 的一致性強調交易前後皆符合完整性規則，是結果而非防止部分更新的機制；C、D 分別處理並行存取與提交後的永久保存。"
+ },
+ "114-2-L22-Q34": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "按讚本質上是「使用者→貼文」的關係，在屬性圖模型中應以邊表示，時間戳記與裝置類型則作為邊的屬性，既保留互動關係也能直接依屬性篩選查詢。C 寫入使用者節點會失去與貼文的連結；A 把按讚升格為節點會增加跳數與結構複雜度；D 已離開圖形資料庫的設計。"
+ },
+ "114-2-L22-Q35": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "RDF 以「主詞–謂詞–受詞」三元組表示知識，可搭配 RDFS/OWL 本體定義類別與關係語意，並以 SPARQL 查詢及推理引擎推導隱含關係，最符合語意擴展與推理需求。A 把資訊都塞進節點屬性，缺乏標準化語意，難以推理；C、D 則不是圖模型。"
+ },
+ "115-1-L22-Q13": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "三個子系統需求差異很大，採「多語言持久化」最合適：文件型資料庫處理彈性結構的商品資料、專用向量資料庫支援 1,536 維高 QPS 相似度搜尋、關聯式資料庫以 ACID 交易保障庫存不超賣。A 全用關聯式雖可行，但向量搜尋在高 QPS 下效能與擴展性較差；C、D 難以滿足庫存的強一致性需求。"
+ },
+ "115-1-L22-Q14": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "分片是把同一張表的資料列依分片鍵水平切分到多個節點，使儲存與查詢負載分散，從而提升水平擴展能力與負載均衡。A 增加備份屬於複寫（Replication），B 是預先彙總或快取，D 是壓縮，都不是分片的主要目的。"
+ },
+ "115-1-L22-Q31": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "兩個團隊都需要相同的「過去 30 天交易行為」特徵，若各自開發，會重複撰寫與維護同樣的計算邏輯，也可能定義不一致；以特徵倉儲（Feature Store）統一管理與共用，主要目的就是降低重複開發與維護成本。A、C、D 談的是推論延遲、儲存空間與模型版本管理，並非共用特徵要解決的核心問題。"
+ },
+ "115-1-L22-Q36": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "情境要求精確的數值聚合、資料庫層級權限控管與查詢審計，Text-to-SQL Agent 由 LLM 把自然語言轉成 SQL，再由資料庫引擎實際執行，結果精確且可沿用既有權限與稽核機制。B 的 RAG 依賴檢索片段讓 LLM 生成答案，無法可靠完成數百億筆的轉換率統計；A、C 用途不符。"
+ },
+ "SIM-L22202-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22202-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22202-003": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L22202-004": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L22202-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22202-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-4-01": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-4-05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-4-08": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q11": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "即時監控大量物聯網裝置需要能承接高頻、大量資料的大數據平台，並搭配串流等即時分析技術才能及時發現異常。A 的傳統關聯式資料庫難以應付大量高頻寫入，B 的批次處理有延遲無法即時，D 為人工作業，皆不適合。"
+ },
+ "114-2-L22-Q19": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "選項文字有多餘括號：A「批次特徵工程(→模型推論」、D「雲端報表系統)→」，疑為 PDF 轉檔殘留，建議清理。",
+  "explain": "C 先在邊緣節點就近處理以達毫秒級回應，再以串流處理框架持續處理事件，並把完整資料寫入雲端資料湖供後續模型訓練，同時滿足即時性、完整性與擴展性。A、D 含批次步驟或報表系統，延遲過高；B 直接送雲端資料倉儲，缺少邊緣即時處理，且資料倉儲不利於保存完整原始資料。"
+ },
+ "114-2-L22-Q27": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "近似分位數（如 t-digest、GK 演算法）以有限記憶體在一次掃描中估算分位值，誤差控制在可接受範圍，換取大幅提升的速度，適合大量資料與即時分析。A 追求完全精確，正與其目的相反；B 並非用機器學習預測；C 錯誤，近似分位數正適用於資料流。"
+ },
+ "114-2-L22-Q43": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree",
+  "note": "答案正確；補充：實際 vgsales.csv 的 Year 欄為整數字樣，float64 主因是含 N/A 缺值，原因D 屬「可能」情形。",
+  "explain": "pandas 的整數型別 int64 無法表示 NaN，只要 Year 欄有缺值，整欄就會轉成 float64（原因A）；若 CSV 內年份本身寫成 2006.0 之類帶小數點的形式，也會被解析為浮點數（原因D）。原因B 錯誤，純數字字串會被正常解析；原因C 錯誤，pandas 對全為整數的欄位預設讀成 int64。"
+ },
+ "114-2-L22-Q44": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "pandas 的 'Int64'（大寫 I）是可為空的整數型別，能把年份轉成整數並以 <NA> 保留缺值。A 的 astype(int) 遇到 NaN 會拋出錯誤；B、C 用 0 或 1 填補會產生不存在的年份，扭曲後續趨勢分析。"
+ },
+ "114-2-L22-Q49": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "pandas DataFrame 偵測缺值的方法是 isnull() 與 isna()，兩者為同義別名，接 .sum() 即可逐欄計算 NaN 個數，故選項A、C 正確。isNaN() 與 isnan() 並非 DataFrame 的方法（isnan 屬於 NumPy 的 np.isnan），呼叫會產生 AttributeError。"
+ },
+ "114-2-L22-Q50": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "題幹「E：…解釋力F：截距項…」缺換行；選項D 末尾混入「《以下空白》」頁面殘字，建議刪除。",
+  "explain": "sklearn 的寫法是 fit(X, y)，故 B 正確；摘要表中 const 係數為 3.5561，故 F 正確。C 錯，reg.coef_ 只有 3 個斜率，截距在 intercept_；D 錯，應為 sm.OLS(y, X2)；E 錯，newspaper 的 p 值 0.914 大於 0.05，不顯著。"
+ },
+ "115-1-L22-Q12": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "chunksize=10000 讓 read_csv 回傳可迭代的讀取器，每次只載入一萬列處理後再讀下一批，記憶體使用量與檔案總大小無關，最能解決 OOM。D 指定 dtype 雖能降低記憶體，但 50GB 遠超記憶體時仍可能不夠；A 只讀前 N 筆會遺漏資料；B 的 usecols 不接受比例值。"
+ },
+ "115-1-L22-Q21": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "在 Spark 中應使用內建的分散式聚合，例如 DataFrame 的 stddev 或 RDD.aggregate，各 Executor 先計算局部的筆數、總和與平方和等統計量，再由 Driver 合併求出標準差，只需少量資料傳輸。A 用 collect() 把 10 億筆資料拉回 Driver，會造成記憶體溢位並失去平行運算的優勢。"
+ },
+ "115-1-L22-Q41": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項以 fillna(..., inplace=True) 作用於 df['daily_earnings']，在 pandas 2 啟用 Copy-on-Write／pandas 3 下可能不會修改原 df，與題幹「Pandas 2 以上」並列略有瑕疵，但不影響選答。",
+  "explain": "平均數 223.4 遠大於中位數 128.6，且最大值達 4500，顯示資料明顯右偏並含極端值；中位數不受極端值影響，以它補值較能保持原分布並降低偏差。A 的平均數已被極端值拉高；C 用最大值補值會嚴重扭曲分布；D 直接刪除會損失約 5% 樣本，且題目並未說明缺值是隨機發生。"
+ },
+ "115-1-L22-Q45": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "題幹引用 df 的 CustomerID、Revenue 欄位，但本批未附對應的題組情境（資料集說明），疑缺 shared_context。",
+  "explain": "「總貢獻營收」需先依 CustomerID 分組加總 Revenue，再用 nlargest(3) 取前三名，C 一次完成且效率高。A 只依單筆交易排序，同一客戶可能重複出現，也沒有加總；B 取每位客戶的單筆最大值且 head(3) 未排序；D 計算的是交易筆數，不是營收。"
+ },
+ "115-1-L22-Q46": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "note": "題幹引用 df 的 Category、Revenue 欄位，但未附題組情境說明，疑缺 shared_context。",
+  "explain": "A 以布林索引 df['Category'] == 'Electronics' 篩出電子產品的資料列，再取 Revenue 欄計算平均，是標準寫法。B 的 'Category' == 'Electronics' 只是兩個字串比較，結果為 False；C 的 loc 會以列索引標籤找 'Electronics'；D 的 filter 依欄位或索引名稱篩選，不是依欄位值篩選。"
+ },
+ "115-1-L22-Q47": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "題幹引用 df 與 customers 兩表，但未附題組情境說明，疑缺 shared_context。另選項D 的 df.join 以 customers 索引比對，與 inner 語意不同，答案無誤。",
+  "explain": "inner join 只保留兩表鍵值都存在的資料列，因此只有在 customers 中有對應 CustomerID 的交易會被保留並帶入 Region。B 的 outer join 會保留雙方所有資料列；A 的 concat 只是依列位置左右拼接，未依鍵比對；D 的 join 預設為 left join，且是以 customers 的索引比對，會保留沒有對應的交易。"
+ },
+ "115-1-L22-Q49": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree",
+  "note": "答案可接受但鑑別點較細：A 與 B 僅 solver 不同；liblinear 在舊版 sklearn 可用 OvR 處理三類別，嚴格說並非錯誤。另兩者皆 train_size=0.2（訓練集僅 20%），題目本身寫法不佳。",
+  "explain": "train_test_split 的參數須特徵在前、標籤在後（X_norm, y），才會依序回傳 X_train, X_test, y_train, y_test，故 C、D 錯誤。iris 為三類別問題，預設求解器 lbfgs 原生支援多類別，故選 B；A 的 liblinear 只能以一對多處理多類別，新版 scikit-learn 已不建議用於多類別。"
+ },
+ "SIM-L22203-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22203-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22203-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22203-004": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L22203-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項B 程式碼反引號位置錯亂（`df.show`(10)、`df.limit`(10).`collect()`），建議改為 `df.show(10)` 或 `df.limit(10).collect()`。"
+ },
+ "SIM-L22203-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22203-007": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22203-008": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L22203-009": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22203-010": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22203-011": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22203-012": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-4-06": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-5-07": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q06": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "C 不正確：Z-score 標準化讓資料平均值為 0、標準差為 1，但不會把數值壓縮到 0～1，轉換後仍可能出現負值或大於 1 的值；壓縮到 0～1 是 Min-Max 正規化的效果。A、B、D 對 One-Hot 維度爆炸、標籤編碼的誤導性順序，以及分箱造成的資訊損失描述都正確。"
+ },
+ "114-2-L22-Q08": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "利用既有欄位經運算（此處為相除）產生新的變數，例如平均每次瀏覽帶來的銷售金額，就是特徵衍生（特徵建構）。C 的特徵轉換通常指對單一特徵做對數、標準化等變換，不涉及組合多個欄位；A 是挑選既有特徵，D 是把連續值分段。"
+ },
+ "114-2-L22-Q09": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "穩健縮放以中位數與四分位距（IQR）進行縮放，這兩個統計量幾乎不受極端值影響，因此適合含離群值的資料。A 的 Min-Max 以最大最小值為基準，極端值會把多數資料擠到很窄的區間；B 的平均數與標準差也會被極端值拉動。"
+ },
+ "114-2-L22-Q29": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "PCA 是找出變異最大的方向，若未先標準化，量級約 10⁵ 的交易金額變異遠大於其他欄位，PC1 自然被它主導，這是尺度造成的偏誤而非真實結構。應先將各特徵標準化為平均 0、標準差 1 再做 PCA。A 誤把尺度差異當成資訊；C 刪除欄位會損失資訊。"
+ },
+ "114-2-L22-Q36": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "Y 右偏且變異數隨 X 增大（異質變異），違反線性迴歸的常態與等變異假設；Box–Cox 轉換（含對數轉換等特例）可同時降低偏態並穩定變異數，但要求 Y 為正值。A 標準化 X 不改變 Y 的分布；C 差分用於時間序列去除趨勢；D 刪除樣本會造成偏誤。"
+ },
+ "115-1-L22-Q10": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "第一步在含測試集的全體資料上計算相關並篩選特徵，等於讓測試集資訊影響模型設計，屬資料洩漏，測試 AUC 0.81 可能被高估；且皮爾森相關只衡量線性關係，無法反映非線性關係。D 錯，因為洩漏下的測試成績不可信；A、C 都未指出洩漏這個核心問題。"
+ },
+ "115-1-L22-Q26": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "把連續數值依區間切成有限個類別（如早晨、下午、夜晚）即為特徵離散化，也就是分箱（Binning）。B 的特徵縮放只改變數值範圍，仍是連續值；C 是減少特徵數量；D 的 One-Hot 是把已存在的類別轉成二元向量，可在離散化之後再進行。"
+ },
+ "115-1-L22-Q48": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "fit_transform(X) 會先由 X 計算各特徵的平均數與標準差（fit），再完成轉換（transform），一次得到標準化後的陣列。A 在尚未 fit 前直接 transform 會出現 NotFittedError；B 的 fit 只回傳 scaler 物件本身，不是轉換後的資料；D 不是正確的呼叫方式。"
+ },
+ "SIM-L22301-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22301-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項B 反引號位置錯亂（`scaler.transform`(`X_test`)），建議改為 `scaler.transform(X_test)`。"
+ },
+ "SIM-L22301-003": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L22301-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22301-005": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L22301-006": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L22301-007": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ }
+}

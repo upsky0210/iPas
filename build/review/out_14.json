@@ -1,0 +1,416 @@
+{
+ "G-L22-3-01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-3-03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-3-04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-3-08": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L22-3-10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-5-03": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-5-09": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q02": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "pandas 的 describe() 會一次回傳 count、mean、std、min、四分位數與 max 等敘述統計量，最符合題意。sum() 只算總和、sort_values() 只是排序，而 Series 並沒有 stats() 這個方法，執行會出錯。"
+ },
+ "114-2-L22-Q03": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "圖中資料主峰集中在約 40 附近，左側拖著一條延伸到 -20 的長尾，屬於左偏（負偏）分佈，偏態值小於 0。右偏才是長尾在右側、偏態大於 0；偏態為 0 則需左右大致對稱，與圖形不符。"
+ },
+ "114-2-L22-Q30": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "皮爾森相關係數介於 -1 到 1，正負號表示方向、絕對值表示線性關係強度，且已標準化不受單位影響，適合本題無離群值的線性資料。共變異數雖能看方向，但數值受變數單位尺度影響，無法直接比較強度；RMSE、MAE 是模型預測誤差指標。"
+ },
+ "114-2-L22-Q48": {
+  "blind": "D",
+  "confidence": "low",
+  "key": "D",
+  "verdict": "agree",
+  "note": "題幹「根據上述結果」但缺少 shared_context／輸出結果圖（應為 summary 輸出表），題目無法單獨作答，需補上前導情境與圖片。",
+  "explain": "依原題所附的摘要統計輸出，youtube 的第一四分位數（1st Qu.）為 89.25，故 D 正確。其餘選項所列的筆數、變數數、sales 中位數或 facebook 第三四分位數與輸出表數值不符（例如 16.827 為 sales 的平均數而非中位數）。"
+ },
+ "115-1-L22-Q01": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "盒子代表中間 50% 資料（IQR），城市 A 盒子短表示中段房價集中，鬚很長表示兩端存在極端值；城市 C 中位數靠近盒子下緣，代表上半部資料拉得較開，呈右偏。B、C 把城市 C 判為左偏是方向弄反；盒鬚圖本身即可粗略判斷偏態，D 不正確。"
+ },
+ "SIM-L22101-001": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L22101-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22101-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22101-004": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L22101-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22101-006": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-3-02": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "G-L22-3-09": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q01": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "Z 分數 = (x − μ) / σ，表示資料點距離平均值幾個標準差。Z = 2 即該點比平均值高 2 個標準差；若為 -2 才是低於平均。Z 分數不是原始數值，是否判為異常值也要看所訂門檻（常用 |Z|≥3），不能直接斷定。"
+ },
+ "114-2-L22-Q04": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "累積分佈函數定義為 F(x) = P(X ≤ x)，對連續型隨機變數而言就是機率密度函數從負無限大積分到 x 的結果。離散總和對應的是機率質量函數（PMF）的累加，不是 PDF；平均值與標準差則是分佈的摘要量，並非 CDF 的定義。"
+ },
+ "114-2-L22-Q15": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "「單位時間內事件發生次數」、事件彼此獨立且發生率固定，正是卜瓦松分佈的適用情境，平均每分鐘約 20/60 ≈ 0.33 通。指數分佈描述的是兩次來電之間的等待時間，屬連續型，不是次數；常態與均勻分佈也不符合非負整數計數的特性。"
+ },
+ "114-2-L22-Q16": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "Z = (3200 − 2000) / 400 = 1200 / 400 = 3，達到 |Z| ≥ 3 的門檻，應標記為異常值。其他選項的 Z 值 2.5、2、1.5 皆為計算錯誤，結論自然也不成立。"
+ },
+ "114-2-L22-Q31": {
+  "blind": "A",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "ambiguous",
+  "note": "n=5000、p=0.4，np=2000、n(1-p)=3000 遠大於門檻，A「可直接以常態近似」的判斷在本情境亦成立；B 為一般化的經驗法則（且門檻有 5 或 10 之說，「只有當」措辭過強）。官方答 B 可接受，但 A 亦可辯護。",
+  "explain": "二項分佈以常態近似的常用條件是 np 與 n(1−p) 皆大於 5（有些教材用 10），此時分佈夠對稱。本題 np = 5000×0.4 = 2000、n(1−p) = 3000，條件成立。A 只看樣本數大是不夠的，若 p 極接近 0 或 1，n 很大仍可能偏斜；C、D 皆錯誤。"
+ },
+ "114-2-L22-Q42": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "卜瓦松分佈假設事件彼此獨立、單位時間平均發生率固定，C 正確。程式中 lambda_poisson = 5 是平均每小時 5 個，不是上限；poisson.pmf(5, 5) 是恰好 5 個的機率，而非小於 5；poisson.cdf(10, 5) 是 P(X ≤ 10)，即至多 10 個，不是大於或等於 10。"
+ },
+ "115-1-L22-Q03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "單位時間內的來電次數、事件獨立且發生率穩定，應優先使用卜瓦松分布；其特性是平均數等於變異數。若實際變異數明顯大於平均數（過度離散），常改用負二項分布。C 增加樣本數無法修正模型假設不符；常態與二項分布也不適合此計數情境。"
+ },
+ "115-1-L22-Q05": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "Z = (x − μ) / σ，Z = −2 表示該特徵值比歷史平均值低 2 個標準差，已達 |Z| ≥ 2 的警示門檻。負號只代表方向在平均值下方，並不表示落在分布之外；常態分布本來就涵蓋負的 Z 值，D 錯誤。"
+ },
+ "SIM-L22102-001": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L22102-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22102-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22102-004": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-3-05": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-3-06": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-3-07": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q23": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "雙尾檢定中，95% 信賴區間 [95, 108] 包含 100 萬元，與 p = 0.08 > 0.05 一致，皆表示無法拒絕虛無假設。A 的 p 值並未小於 0.05；B 若 α 改為 0.10，0.08 < 0.10 就會顯著；D 錯在信賴區間寬度還受樣本數與資料變異影響。"
+ },
+ "114-2-L22-Q38": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "良率是「合格與否」的二元資料，比較兩條生產線的比例差異，最直接的方法是雙比例 Z 檢定（大樣本下以常態近似）。t 檢定與 ANOVA 是比較連續變數平均數；2×2 卡方檢定雖在數學上等價於雙尾雙比例檢定，但題目要比較兩比例差異，最貼切的仍是 B。"
+ },
+ "115-1-L22-Q04": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "三組獨立樣本、近似常態且變異數相近，要同時比較三組平均數，應使用單因子變異數分析，一次檢定即可控制整體型一錯誤率。若改用獨立樣本 t 檢定兩兩比較需做 3 次，錯誤率會膨脹；卡方檢定用於類別資料，Wilcoxon 符號等級檢定用於成對資料。"
+ },
+ "115-1-L22-Q06": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "檢定結果不顯著時，只能說「沒有足夠證據拒絕虛無假說」，不能宣稱「接受並確認」女士無此能力，因為可能是檢定力不足而犯了型二錯誤，故 D 不正確。B 中 8 杯選 4 杯的組合數為 C(8,4) = 70，全對的機率 1/70 ≈ 0.014 < 0.05，敘述正確。"
+ },
+ "115-1-L22-Q07": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "同一批 40 名患者在導入前後各量一次血壓，兩組資料彼此配對、不獨立，且差值近似常態，應使用成對樣本 t 檢定。獨立樣本 t 檢定假設兩組為不同受試者，不適用；Wilcoxon 符號等級檢定是資料不符常態時的無母數替代方案。"
+ },
+ "115-1-L22-Q08": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "依公式 Z = (40 − 36) / (16 / √9) = 4 / (16/3) = 4 / 5.33 ≈ 0.75。右尾檢定臨界值為 1.645，0.75 < 1.645，未落入拒絕域，故不拒絕虛無假說。若忘記除以 √n，會誤算成 0.25；選項的 0.08 也是錯誤算法。"
+ },
+ "115-1-L22-Q09": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "α 是型一錯誤（偽陽性）的機率上限，由 0.05 降到 0.01 會讓「把無效藥誤判為有效」的機率降低。代價是門檻更嚴，在其他條件不變下型二錯誤 β 反而上升、檢定力下降，所以 A 方向相反；調整 α 也不會改變樣本數或數值計算精度。"
+ },
+ "SIM-L22103-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22103-002": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L22103-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22103-004": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L22103-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22103-006": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L22103-007": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-4-02": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-4-07": {
+  "blind": "A",
+  "confidence": "low",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L22-4-10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q05": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "Label Encoding 把類別依序轉成 0、1、2 等整數，模型（特別是線性模型或距離型模型）可能誤以為類別之間存在大小或順序，例如誤判 2 比 1「大」。它可以搭配缺值處理、也能套用到新資料，記憶體反而比 One-Hot 省，因此 A、C、D 都不是主要風險。"
+ },
+ "114-2-L22-Q17": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "會員等級若直接以 Label Encoding 轉成整數，切分點會依數值大小分組，可能讓模型誤判類別存在不正確的順序，影響切分與特徵重要性解讀。A 錯在 One-Hot 會增加欄位與記憶體；C 目標編碼反而容易造成資料洩漏與過擬合；D 類別少時無需用 PCA 降維。"
+ },
+ "115-1-L22-Q11": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "有序的「客服評價」適合 Ordinal Encoding；無序的「居住縣市」在 Logistic Regression 中應 One-Hot 並 Drop First 以避免共線性，XGBoost 則可啟用 enable_categorical 原生處理類別。B 在資料切分前計算歷史續約率會造成資料洩漏，且對無序縣市用 Ordinal 會引入虛假順序。"
+ },
+ "115-1-L22-Q15": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "把影像預先轉成固定特徵並快取，等於每個 epoch 都餵入完全相同的資料，也讓資料增強失去作用，模型更容易記住訓練集，過度擬合可能更嚴重。資料增強、擴充多樣化資料與清除錯誤標註，都是在資料層面緩解過度擬合的常見做法。"
+ },
+ "115-1-L22-Q17": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "D 同時處理各項問題：前向填補加缺失指標保留缺失資訊、滾動中位數校正感測器漂移、以個別病患基準處理個體差異、依病患分組交叉驗證避免資料洩漏，並以 PR-AUC 與 Recall 評估極不平衡資料。B 隨機切分會讓同一病患同時出現在訓練與測試集；C 用 Accuracy 在 3.2% 正例下會失真。"
+ },
+ "115-1-L22-Q39": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "函式預設參數 tags=[] 只在定義時建立一次，之後每次未傳入 tags 時都共用同一個串列。處理 row1 時 append 後為 [\"checked\"]，處理 row2 時再 append 一次變成 [\"checked\", \"checked\"]，且兩筆資料指向同一物件。B 是誤以為每次呼叫都會建立新串列。"
+ },
+ "115-1-L22-Q42": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "note": "題幹以「承上題」開頭，但本題資訊已足以作答；若前題情境未一併顯示，建議補上 shared_context 或刪去「承上題」。",
+  "explain": "隨機森林由決策樹組成，以門檻切分特徵，例如可先切 region ≤ 1 再切 region ≤ 2，把各區分開，不會假設編碼值與目標呈線性大小關係。羅吉斯迴歸、Ridge 迴歸與線性核 SVM 都對特徵做線性加權，仍會把 1、2、3 當成等距數值，無法降低此誤解。"
+ },
+ "SIM-L22201-001": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L22201-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22201-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22201-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22201-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ }
+}

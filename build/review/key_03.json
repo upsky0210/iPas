@@ -1,0 +1,258 @@
+{
+ "114-4-L11-Q04": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q05": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q06": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q11": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q13": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q19": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q39": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q40": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q44": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q03": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q20": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q30": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q39": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q40": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q43": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q49": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q50": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q02": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q19": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q22": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q23": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q36": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q48": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q01": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q02": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q20": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q24": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q25": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q26": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q27": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q28": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q29": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q31": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q33": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q18": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q19": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q20": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q21": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q22": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q23": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q24": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q49": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "SIM-L11301-001": {
+  "answer": "B",
+  "existing_explanation": "(A) ×前後配對皆誤。預估確切等待分鐘數屬於連續數值預測（迴歸），探索未標註族群屬於非監督式分群。\n\n(B) ✓正解。精確預估「等待分鐘數」需要輸出連續數值且可由歷史候診紀錄取得真實標籤，故屬監督式迴歸；在沒有預設類別標籤下歸納相似就診族群，屬非監督式分群。\n\n(C) ×兩者皆不符合任務定義；強化學習適用於依環境回饋持續調整行動策略的控制問題。\n\n(D) ×即使將等待時間切成更多離散區間，仍會丟失區間內精度，且無標籤的族群發掘不適用監督式分類。\n\n干擾項設計理由：(A) 測試是否能區分分類與迴歸；(D) 針對實務上常誤以為「把分類切更細就能取代迴歸」的迷思。\n\n延伸考點：凡業務需求從「定性區間」轉向「精確數值估計（時間、金額、數量）」，任務即應由分類轉換為迴歸。"
+ },
+ "SIM-L11301-002": {
+  "answer": "D",
+  "existing_explanation": "(A) ×模型甲訓練與驗證落差高達 23.2 個百分點，為典型過擬合，背誦了訓練雜訊。\n\n(B) ×用測試集挑模型與調參會使測試集喪失客觀評估功能，無法反映真實未知樣本的泛化表現。\n\n(C) ×模型丙訓練與驗證分數皆偏低，屬於欠擬合（高偏差），差距小不代表效能夠用。\n\n(D) ✓正解。模型乙在驗證集分數最高且與訓練集差距極小，泛化表現最穩健；同時，模型挑選與超參數調校必須在驗證集完成，測試集僅供定案後單次最終評估，避免資訊洩漏導致高估效能。\n\n干擾項設計理由：(A) 誘答迷信訓練集高分的考生；(B) 模擬實務常見的資料洩漏錯誤操作；(C) 誘答只看「差距最小」卻忽略「欠擬合」的考生。\n\n延伸考點：訓練與驗證差距大→過擬合；兩者皆低→欠擬合；測試集嚴守「最終單次評測」紀律。"
+ },
+ "SIM-L11301-003": {
+  "answer": "C",
+  "existing_explanation": "(A) ×放任不更新會導致快送業務補貨持續失準，無法因應消費型態變遷。\n\n(B) ×完全捨棄歷史資料會遺失既有家庭採購與季節性穩態規律，且短期樣本不足易造成既有業務效能退化。\n\n(C) ✓正解。當僅有部分消費型態發生變遷、既有型態仍並存時，應混合近期資料與代表性歷史樣本更新模型，並分型態驗證以確認新舊業務皆達標。\n\n(D) ×對未包含新趨勢的舊資料調大學習率重訓，不僅無法學到新行為，過大學習率還可能造成訓練震盪不收斂。\n\n干擾項設計理由：(A)(B) 分別呈現「完全不更新」與「全盤拋棄歷史」兩種極端誤區；(D) 混淆資料分布變遷與最佳化參數調整。\n\n延伸考點：概念變遷與資料分布變遷下，除重訓抽樣配比外，上線前務必分群／分型態拆解驗收，避免被總平均遮蔽局部退化。"
+ },
+ "SIM-L11301-004": {
+  "answer": "A",
+  "existing_explanation": "(A) ✓正解。多任務且風險不對稱的系統上線前，須透過混淆矩陣檢視各實際類別間的混淆分布，針對高風險任務單獨檢核重大錯誤（特別是漏報），再依實務使用比例與重要性權重綜合評估。\n\n(B) ×訓練損失下降不代表泛化表現合格，也無法揭露高風險類別的漏報狀況。\n\n(C) ×高頻低風險類別合計流量比重達九成五，即使盜用通報全數誤判，整體平均正確率仍可達九成以上，單看總平均極度危險。\n\n(D) ×Adam 最佳化器主要用於自適應調整參數更新幅度以提升訓練效率，無法單靠更換最佳化器即消除高風險類別誤判。\n\n干擾項設計理由：(C) 測試對「整體平均遮蔽高風險少數類」的警覺；(D) 故意混入本章另一考點 Adam 作為跨概念干擾。\n\n延伸考點：混淆矩陣可定位「誰跟誰最常混淆」；多任務驗收應遵循「分項檢核 → 重大錯誤紅線 → 實務權重綜合評估」。"
+ },
+ "G-L11-3.1-01": {
+  "answer": "D",
+  "existing_explanation": "強化學習（Reinforcement Learning, RL）是一種機器學習方法，讓代理（Agent）透過與環境不斷互動，學習到一系列動作，以最大化累積獎勵。這種學習方式非常適合用於訓練電腦在動態、複雜的環境中做出決策，例如下圍棋、自動駕駛等。"
+ },
+ "G-L11-3.1-05": {
+  "answer": "C",
+  "existing_explanation": "K 在K-Means 演算法中代表我們希望將數據分為幾個群組。K 值的選擇會直接影響最終的聚類結果，因此是一個非常重要的參數。"
+ },
+ "G-L11-3.2-01": {
+  "answer": "D",
+  "existing_explanation": "K-means 演算法特性為隨機選取集群中心、依距離計算、各群質心為代表點、分割式分群、易受離群值影響、類別型資料集群方法。"
+ },
+ "G-L11-3.2-03": {
+  "answer": "A",
+  "existing_explanation": "K-means 的原理相對簡單，主要透過反覆分配點到最近中心、並更新中心點來最小化平方誤差和，並非複雜方法。K-means 常與 PCA（降維）、Elbow method（選 k 值）等方法結合，具有一定彈性。對於球形且大小密度接近的群體，K-means 表現良好。"
+ },
+ "G-L11-3.3-06": {
+  "answer": "B",
+  "existing_explanation": "線性迴歸是一種典型的迴歸模型，用於解決輸出為連續值的問題，如預測銷售額或房價。"
+ },
+ "G-L11-3.3-07": {
+  "answer": "B",
+  "existing_explanation": "決策樹的分支結構清晰，便於直觀解釋，因此廣泛用於需要高可解釋性的任務，如醫學診斷或風險評估。"
+ },
+ "G-L11-3.3-08": {
+  "answer": "B",
+  "existing_explanation": "神經網路具有多層結構，能夠從數據中提取高層次特徵，適合處理複雜的非線性問題，例如圖像分類和語音辨識。"
+ },
+ "G-L11-3.3-10": {
+  "answer": "B",
+  "existing_explanation": "隨機森林是決策樹的集成演算法，透過構建多棵隨機決策樹並對其結果進行投票，有效降低了過擬合的風險。"
+ },
+ "114-4-L11-Q15": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q16": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q17": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q18": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q20": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q21": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q29": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q30": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q31": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q33": {
+  "answer": "D",
+  "existing_explanation": ""
+ }
+}

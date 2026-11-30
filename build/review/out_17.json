@@ -1,0 +1,414 @@
+{
+ "SIM-L22401-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-6-01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "115-1-L22-Q23": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "ROC 曲線是隨閾值降低而TPR與FPR同時非遞減的軌跡，因此曲線必須單調上升、不會回頭下降。曲線C中段先升後降，代表FPR增加時TPR反而減少，不可能由單一模型的閾值變化產生。水平線A對應完美分類器，斜直線D對應隨機猜測，皆屬合理的ROC曲線。"
+ },
+ "115-1-L22-Q35": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "Transformer的自注意力對輸入是平行處理的，本身不具備順序概念，打亂詞序結果相同。位置編碼將代表位置的向量（如正弦餘弦函數或可學習向量）加到詞嵌入上，使模型能分辨詞語在序列中的位置。選項C描述的是平行運算的特性，並非位置編碼的作用；遮罩(B)則用於限制注意範圍。"
+ },
+ "115-1-L22-Q50": {
+  "blind": "D",
+  "confidence": "medium",
+  "key": "D",
+  "verdict": "agree",
+  "note": "同意答案D；惟選項C「表示計算平均f1_score」並非全錯，只是未說明依support加權，較D不精確。",
+  "explain": "程式以 f1_score(..., average=\"weighted\") 計算，先求各類別的F1（精確率與召回率的調和平均），再依各類別樣本數(support)加權平均，以反映類別不平衡，故D正確。sklearn的混淆矩陣列(橫列)代表真實標籤、欄代表預測，A錯；對角線大於非對角線只表示預測多數正確，無法判斷過擬合，B錯；C只說「平均」未說明加權方式，不夠精確。"
+ },
+ "SIM-L22402-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22402-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22402-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22402-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "題幹文字重複：「幾何幾何意義」應為「幾何意義」。"
+ },
+ "SIM-L22402-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22402-006": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-6-03": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-6-04": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q24": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "資料來源多樣且含文字、影像、表格等非結構化資料，資料湖可原樣保存各種格式，再以Spark或Ray分散式平行完成清理與特徵抽取，並串接訓練管線，兼顧效率與一致性。單節點批次處理(B)難以擴展至大量資料；直接把向量餵入訓練(C)跳過必要的清理；以生成式模型清理(D)可能引入錯誤且難以控管。"
+ },
+ "SIM-L22403-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22403-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22403-003": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L22403-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-6-05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-6-06": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-6-07": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L22-6-08": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L22-6-09": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L22-Q13": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "同態加密允許在密文上直接進行加法或乘法等運算，解密後的結果與對明文運算的結果相同，因此資料在運算過程中無須解密。將資料轉為匿名識別碼(A)屬於假名化或匿名化技術，並非加密運算；標準化(B)與異常值偵測(C)則是資料前處理，與加密無關。"
+ },
+ "114-2-L22-Q20": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "題目要求雲端服務商在「不解密原始資料」的情況下執行模型運算，這正是同態加密的特性：在密文上運算，解密後得到與明文運算相同的結果。匿名化(A)與雜湊(B)會改變或遮蔽資料內容，雲端仍是處理明文或無法進行有意義運算；資料本地化(C)則是不上雲，與部署至雲端的需求不符。"
+ },
+ "114-2-L22-Q32": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "要避免模型輸出真實個資，應從源頭處理：訓練前先將姓名、電話、交易等資料匿名化或假名化，並在輸出端建立稽核過濾機制，形成多層防護，符合個資法的資料最小化精神。強化學習微調(B)只能降低機率、無法保證不洩漏；同態加密(C)不適用於語言模型訓練實務；只隱藏姓名(D)忽略電話與交易等其他個資。"
+ },
+ "115-1-L22-Q37": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "成員推斷攻擊利用模型對訓練過的樣本通常給出較高信心分數的特性，藉由觀察輸出機率判斷某筆資料是否在訓練集中。防禦方式包括以差分隱私訓練降低單筆樣本影響，或只輸出類別、降低輸出精度以減少可利用資訊。C描述的是屬性推斷(模型反演)攻擊，D描述的是模型竊取攻擊。"
+ },
+ "115-1-L22-Q38": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "差分隱私合成資料是先以滿足差分隱私的方式學習原始資料分布，再產生一份新的合成資料集供發布使用，而不是在發布查詢結果時直接對原始資料加入雜訊；B把一般差分隱私機制的作法誤套到合成資料上，故不正確。A、C分別正確描述K匿名與亂數回應；D亦正確，差分隱私具可組合、可量化的保證。"
+ },
+ "SIM-L22404-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22404-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22404-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項C格式小瑕疵：「`df.replace`()」括號位於程式碼標記外，應為「`df.replace()`」。"
+ },
+ "SIM-L22404-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22404-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L22404-006": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L23-3-01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L23-3-02": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L23-3-06": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L23-4-05": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L23-4-08": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L23-Q22": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "貝氏定理以 P(購買|特徵) = P(特徵|購買)×P(購買) / P(特徵) 計算在觀察到行為特徵下屬於各類別的後驗機率，再依機率高低分類，核心就是條件機率推論。A屬於非監督式分群；C是以MSE進行迴歸預測金額；D是強化學習的策略調整，皆不是貝氏推論的機制。"
+ },
+ "114-2-L23-Q23": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "蒙地卡羅方法透過大量隨機抽樣輸入變數，模擬許多可能情境，再彙整結果估計輸出(發電量)的機率分布與風險區間，適合處理高度隨機且難以解析求解的問題。K-means(B)是分群方法；SVR(C)是給出點估計的迴歸模型，不會模擬情境分布；特徵選取(D)只是前處理步驟。"
+ },
+ "114-2-L23-Q41": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "條件機率 P(A|B) = P(A∩B) / P(B)。程式中 A_and_B = A & B 為同時是偶數且大於3的布林陣列，B為大於3的陣列，兩者 sum() 分別為事件發生次數，相除即得估計值，理論值為 2/3（{4,6} 佔 {4,5,6}）。選項C的分母是 A.sum()，算出的是 P(B|A)，方向相反。"
+ },
+ "115-1-L23-Q01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "風險值估計中，因定價模型複雜無法得到解析解，便以大量隨機抽樣產生市場情境，再由模擬結果近似損失分布並取分位數，這正是蒙地卡羅方法。馬可夫鏈(A)描述狀態轉移過程，梯度下降(B)是最佳化演算法，貝氏推論(D)用於更新參數的後驗分布，都不是此處的核心框架。"
+ },
+ "115-1-L23-Q02": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "題目文字問題：選項A末尾附加的圖片 115-1_L23_01.webp 為試卷頁面截圖碎片（含本題選項文字與下一題Q03題幹），並非本題所需圖片，應移除。",
+  "explain": "MSE 對誤差取平方，其梯度與誤差成正比（2×誤差），大誤差的豪宅樣本會產生更大的懲罰與梯度更新，符合「對極端值更敏感」的需求。MAE(A)的梯度大小固定，Huber(B)在大誤差時轉為線性，兩者都是為了降低離群值影響，方向與題意相反；交叉熵(D)用於分類任務。"
+ },
+ "115-1-L23-Q10": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "「隔日使用時長(分鐘)」是連續數值，屬迴歸任務，適用均方誤差；「是否流失」是二元分類，適用搭配Sigmoid輸出的二元交叉熵。B把兩者顛倒；Hinge損失(C)用於分類邊界(如SVM)，不適合迴歸；D將交叉熵用於連續值預測並不恰當。"
+ },
+ "115-1-L23-Q14": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "樸素貝氏依訓練資料估計 P(詞|類別) 與類別先驗，若促銷詞大多出現在垃圾信樣本中，其在垃圾信類別下的條件機率就偏高，導致正常促銷信被誤判。改善方式是補充或重新平衡含促銷詞的正常郵件樣本，或調整先驗與決策門檻。樸素貝氏沒有Epoch概念(B)，也不依賴特徵縮放(D)。"
+ },
+ "115-1-L23-Q30": {
+  "blind": "B",
+  "confidence": "low",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項B「高變異」與C「過擬合」在概念上本質相同（過擬合即高變異的表現），題目選項互不排斥；依題幹強調預測波動與K-fold差異，以B為最佳答案，但題目設計有瑕疵。",
+  "explain": "訓練AUC 0.97 與驗證AUC 0.72 差距大，加上少數樣本預測波動大、不同K-fold結果差異明顯，顯示模型對訓練資料的變動非常敏感，屬於高變異。高偏差(A)應是訓練與驗證表現都差；資料漂移(D)指上線後資料分布改變。過擬合(C)其實是高變異的表現形式，本題強調「波動與切分差異」，故以高變異為最佳答案。"
+ },
+ "SIM-L23101-001": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23101-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23101-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23101-004": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L23101-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23101-006": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L23-3-03": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L23-3-04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L23-Q35": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "特徵值總和為 6+3+1=10，第一主成分解釋 6/10=60%，前兩個合計 (6+3)/10=90%，已超過80%門檻，因此降至二維即可保留大部分資訊。B只保留一維僅有60%，未達門檻；C誤認需保留第三主成分，但它只貢獻10%；D說三個特徵值相差不大，與 6、3、1 的明顯差距不符。"
+ },
+ "114-2-L23-Q40": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "np.dot(v1, v2) 為內積：1×4+2×5+3×6=4+10+18=32，NumPy 2 的顯示為 np.int64(32)，故C正確。v1*v2 是逐元素相乘，結果為 array([4, 10, 18])，B把它誤當成相加 [5,7,9]；np.linalg.inv 計算反矩陣而非行列式(A)，np.linalg.eig 計算特徵值與特徵向量而非反矩陣(D)。"
+ },
+ "114-2-L23-Q46": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "PCA 降噪的原理是只保留解釋變異最大的少數主成分，捨棄主要由雜訊構成的小成分後再反轉換回影像。程式碼B寫成 PCA() 未設定 n_components，會保留全部64個成分，inverse_transform 後幾乎完全還原含雜訊的資料，因此沒有降噪效果；應改為如 PCA(0.50) 或指定較少成分數。其餘 fit、transform、inverse_transform 步驟本身正確。"
+ },
+ "115-1-L23-Q03": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "矩陣相乘時，前者的欄數必須等於後者的列數：(1, 10) × (10, 64)，內側維度皆為10可相乘，結果形狀取外側維度為 (1, 64)。(10, 10) 或 (64, 1) 都不符合矩陣乘法規則，而內側維度一致，所以並非無法相乘。"
+ },
+ "115-1-L23-Q06": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "題目文字問題：選項C末尾附加的圖片 115-1_L23_02.webp 為另一題（L1/L2正則化與高度相關特徵）的題幹截圖碎片，與本題無關，應移除。",
+  "explain": "t-SNE 是非線性降維方法，著重保留局部鄰近關係，適合把高維詞嵌入投影到二維觀察群集；但它不保留全局距離結構、結果受參數與隨機性影響，且無法直接轉換新資料，不適合當作XGBoost的輸入特徵。A把t-SNE誤說成保留全局線性結構；PCA是線性方法(C錯)；t-SNE沒有可套用至新資料的映射(D錯)。"
+ },
+ "SIM-L23102-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23102-002": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23102-003": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23102-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ }
+}

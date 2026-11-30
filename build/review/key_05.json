@@ -1,0 +1,258 @@
+{
+ "114-4-L11-Q26": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q27": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q28": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q38": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "114-4-L11-Q50": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q10": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q12": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q21": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q22": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q23": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q24": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q25": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q41": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q42": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q29": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q33": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q35": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q39": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q40": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q44": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q47": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q50": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q32": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q38": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q39": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q40": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q42": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q43": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q44": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q47": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q48": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q50": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q33": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q34": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q35": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q36": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q37": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q38": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q39": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q40": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q41": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q43": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q45": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q46": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "SIM-L11401-001": {
+  "answer": "A",
+  "existing_explanation": "(A) ✓正解。模型量化透過降低權重參數的數值表示精度（如 FP16 轉 INT8／INT4），大幅縮小記憶體占用並加快邊緣端即時推論速度。\n\n(B) ×RLHF 是透過人類偏好獎勵模型進行輸出行為對齊的後訓練流程，與壓縮參數精度無關。\n\n(C) ×VAE 是一種學習潛在特徵機率分布的生成模型架構，並非參數精度壓縮技術。\n\n(D) ×獨熱編碼是類別特徵資料前處理方法，與神經網路權重精度壓縮無關。\n\n干擾項設計理由：(B)(C) 混入生成式 AI 其他專有名詞；(D) 借用第 4 章特徵工程編碼名詞測試是否混淆「資料編碼」與「參數精度壓縮」。\n\n延伸考點：部署壓縮三大技術為「模型量化（降精度）」「剪枝（去冗餘連線）」「知識蒸餾（大教小）」，量產前皆須驗證精度折損是否在容許範圍內。"
+ },
+ "SIM-L11401-002": {
+  "answer": "B",
+  "existing_explanation": "(A) ×對抗訓練與模式崩潰是 GAN 的典型機制與風險；VAE 是將輸入編碼為精簡潛在特徵機率分布並取樣解碼，無判別器對抗。\n\n(B) ✓正解。GAN 推論時由生成器執行單次前向運算速度較快，但對抗訓練容易失衡並發生模式崩潰；擴散模型透過前向加噪與反向多步去噪生成高保真影像，多步取樣使推論耗時相對較高。\n\n(C) ×前向加噪與反向逐步去噪正是擴散模型的核心原理；壓縮至低維潛在分布再解碼是 VAE 的概念。\n\n(D) ×VAE、GAN 與擴散模型皆屬深度學習生成架構，皆須訓練神經網路參數。\n\n干擾項設計理由：(A)(C) 將三大架構核心機制彼此張冠李戴；(D) 測試對生成架構皆屬深度神經網路的基本認知。\n\n延伸考點：牢記三組核心關鍵字——VAE（潛在特徵機率分布＋取樣生成）、GAN（對抗訓練＋單次前向快＋模式崩潰）、Diffusion（前向加噪＋多步反向去噪）。"
+ },
+ "SIM-L11401-003": {
+  "answer": "C",
+  "existing_explanation": "(A) ×詞彙查表僅為線性查找，非長文本記憶體與算力呈平方成長之主因；批次正規化是訓練穩定技術。\n\n(B) ×溫度只影響解碼最後一步取樣分布，不影響長輸入自注意力矩陣之運算量。\n\n(C) ✓正解。標準 Transformer 自注意力機制需計算序列內任意兩詞元間之關聯矩陣，複雜度隨輸入長度平方（`O(n²)`）急劇上升；遞迴語言模型（RLM）將超長文本置於外部環境，由模型寫程式切分子任務並遞迴呼叫處理後整合結果，藉此突破單次視窗瓶頸。\n\n(D) ×純文字磁碟讀取耗時遠低於 GPU 自注意力矩陣運算與記憶體開銷。\n\n干擾項設計理由：將硬體 I/O、字典查表與溫度設定包裝為看似合理的工程干擾項，檢驗考生是否真正掌握 Transformer 自注意力平方複雜度與 RLM 定義。\n\n延伸考點：Transformer 長輸入資源上升核心關鍵字為「自注意力」「詞元間關聯計算量劇增」；RLM 關鍵字為「外部存放」「模型寫程式切分子任務」「遞迴處理再整合」。"
+ },
+ "SIM-L11401-004": {
+  "answer": "B",
+  "existing_explanation": "(A) ×算術失誤與是否連網或量化無根本因果關係，核心在機率預測本質。\n\n(B) ✓正解。LLM 並非確定性計算引擎，而是依統計語境預測下一個最可能出現的詞元，故複雜數值運算易失誤；調低溫度／隨機性只能集中取樣於高機率詞元（提高重複一致性），無法保證內容忠實符合來源文件。\n\n(C) ×拉長最大輸出長度僅允許模型多說字，無法將機率預測轉化為確定性計算或保證來源一致。\n\n(D) ×無論中英文，純文字自回歸詞元預測皆不具備確定性精確運算保證。\n\n干擾項設計理由：(A)(C) 針對實務常見的「調一個參數就能修好本質限制」迷思；(B) 整合了 115-4 兩道相連的 LLM 生成本質考點。\n\n延伸考點：精確計算須交給程式或計算工具（見第 9 章 AI 代理工具呼叫）；來源一致性須靠檢索比對、引用驗證與允許拒答機制把關。"
+ },
+ "SIM-L11401-005": {
+  "answer": "D",
+  "existing_explanation": "(A) ×三項順序錯置。\n\n(B) ×模式崩潰屬 GAN 對抗訓練問題；災難性遺忘指微調新任務後遺忘舊能力；欠擬合指模型未學到基本規律，皆與題述三個典型生成式 AI 現象不符。\n\n(C) ×三項順序錯置。\n\n(D) ✓正解。事件一產出格式完整卻虛構的文獻與 DOI 屬「引用幻覺（Citation Hallucination）」；事件二長對話累積過時與衝突需求干擾最新指示遵循屬「上下文腐化（Context Rot）」；事件三多輪反覆拿未篩選合成資料訓練導致多樣性與長尾衰退屬「模型崩潰（Model Collapse）」。\n\n干擾項設計理由：同時呈現生成式 AI 三大高頻退化名詞並設計順序調換與近似名詞（如模式崩潰）干擾，徹底檢核名詞辨識精準度。\n\n延伸考點：除辨識三名詞外，應熟記各自解方——引用幻覺（RAG＋外部書目驗證）、上下文腐化（清開新對話＋精簡狀態摘要）、模型崩潰（保留真實人類語料＋資料來源標記與篩選）。"
+ },
+ "SIM-L11401-006": {
+  "answer": "C",
+  "existing_explanation": "(A) ×全參數微調會更新全部權重且成本高昂；模型量化是用來壓縮精度而非針對多部門訓練專屬調整權重。\n\n(B) ×前後兩階段技術對調，混淆了是否更新參數與適用時機。\n\n(C) ✓正解。第一階段不更新模型參數、僅靠輸入提示提供範例即完成分類，屬於上下文學習（In-Context Learning, ICL）；第二階段凍結共用基礎模型、各部門僅訓練與保存少量專屬調整權重，屬於參數高效微調（PEFT／LoRA）的核心優勢。\n\n(D) ×從頭預訓練成本極高且不適合快速驗證。\n\n干擾項設計理由：(B) 為經典前後對調誘答，檢驗考生是否精確掌握「不改參數看範例＝ICL」與「共用基座＋存少量專屬權重＝PEFT／LoRA」之區隔。\n\n延伸考點：若題幹再補上「法規條文每週更新且須附條文頁次」，則應再加上檢索增強生成（RAG），形成「ICL 原型驗證 → LoRA 管風格格式＋RAG 管即時知識」的完整企業架構。"
+ },
+ "G-L11-3.4-06": {
+  "answer": "C",
+  "existing_explanation": "生成式AI 用於生成多樣化數據，鑑別式AI 提升診斷準確性，兩者結合可提高醫學影像分析的整體效能。"
+ },
+ "G-L11-3.4-07": {
+  "answer": "A",
+  "existing_explanation": "生成式AI 通常生成模擬場景數據，支援鑑別式AI 進行模型訓練和決策。"
+ },
+ "G-L11-3.4-09": {
+  "answer": "B",
+  "existing_explanation": "生成式AI 透過生成多樣化的數據樣本解決數據稀缺或不平衡問題，增強模型的泛化能力。"
+ },
+ "G-L11-3.4-10": {
+  "answer": "B",
+  "existing_explanation": "整合框架的開發是未來的關鍵方向，旨在提升生成與分類模型的協同能力，實現更高效的應用。"
+ },
+ "115-1-L11-Q11": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-1-L11-Q32": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q46": {
+  "answer": "C",
+  "existing_explanation": ""
+ },
+ "115-2-L11-Q49": {
+  "answer": "D",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q34": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q37": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q41": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-3-L11-Q49": {
+  "answer": "A",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q44": {
+  "answer": "B",
+  "existing_explanation": ""
+ },
+ "115-4-L11-Q47": {
+  "answer": "D",
+  "existing_explanation": ""
+ }
+}

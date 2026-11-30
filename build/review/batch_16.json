@@ -1,0 +1,834 @@
+[
+ {
+  "id": "SIM-L22301-008",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 7章 統計學在大數據中的應用",
+  "stem": "資料 `X` 共 1,000 列、10 個數值特徵，已依時間排序；前 800 列作為訓練集。程式與輸出如下：\n\n\n```\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX_tr, X_te = X[:800], X[800:]\nsc = StandardScaler().fit(X_tr)\nZ_tr, Z_te = sc.transform(X_tr), sc.transform(X_te)\npca = PCA(n_components=0.95).fit(Z_tr)\nprint(pca.n_components_, pca.explained_variance_ratio_[:3].round(2))\n\n```\n\n\n```\n4 [0.52 0.25 0.12]\n\n```\n\n若其中「交易金額」欄位含有大量極端值且不宜刪除，想降低這些值對縮放結果的影響，應如何調整？",
+  "options": {
+   "A": "改用 `MinMaxScaler`",
+   "B": "改用 `RobustScaler`，以中位數與四分位距縮放",
+   "C": "不縮放，直接做 PCA",
+   "D": "先把極端值改成 0，再標準化"
+  }
+ },
+ {
+  "id": "G-L22-5-04",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "為了分析社群網路使用者之間的互動結構，應使用下列哪種分析方法？",
+  "options": {
+   "A": "文字探勘",
+   "B": "主成分分析",
+   "C": "圖論分析",
+   "D": "分群分析"
+  }
+ },
+ {
+  "id": "G-L22-5-05",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "在文字分析中，使用TF-IDF 技術的主要目的是？",
+  "options": {
+   "A": "去除標點符號",
+   "B": "將詞彙轉換為向量",
+   "C": "辨識常出現的關鍵詞並排除常見詞",
+   "D": "標示詞性與語法角色"
+  }
+ },
+ {
+  "id": "G-L22-5-06",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "下列哪一項屬於異常偵測技術常見的應用情境？",
+  "options": {
+   "A": "定期報表自動生成",
+   "B": "用戶行為分群",
+   "C": "信用卡詐騙識別",
+   "D": "影片推薦排序"
+  }
+ },
+ {
+  "id": "G-L22-5-08",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "在大數據分析中，哪一種資料探勘技術可用於找出客戶購買行為中常見的組合規則？",
+  "options": {
+   "A": "關聯規則分析",
+   "B": "分類分析",
+   "C": "時間序列分析",
+   "D": "迴歸分析"
+  }
+ },
+ {
+  "id": "G-L22-5-10",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "若企業需自動比對商品評論中出現的品牌名稱，建議使用哪一種處理流程？",
+  "options": {
+   "A": "結構化資料匹配",
+   "B": "命名實體識別（NER）",
+   "C": "群集分析",
+   "D": "影像分類"
+  }
+ },
+ {
+  "id": "114-2-L22-Q10",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "下列哪一種情境最適合應用異常偵測(Anomaly Detection)技術？",
+  "options": {
+   "A": "根據歷史銷售資料預測特定商品在旺季期間是否會出現供貨短缺，以提前調整庫存策略",
+   "B": "透過信用風險模型預測顧客是否可能發生違約，以輔助核貸決策",
+   "C": "即時分析金融交易資料流，偵測與平常交易行為明顯不同的可疑交易紀錄",
+   "D": "監控線上服務平台的使用者登入次數，預測次日的登入量變化趨勢"
+  }
+ },
+ {
+  "id": "114-2-L22-Q12",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "在處理分類問題時，若某一類樣本數明顯少於其他類別，研究人員可能採用隨機過採樣(Random Oversampling)以平衡資料比例，此方法最常造\n成下列哪一種問題？",
+  "options": {
+   "A": "增加過擬合風險",
+   "B": "降低模型的收斂速度",
+   "C": "減少資料總筆數數量",
+   "D": "導致訓練資料欄位缺失"
+  }
+ },
+ {
+  "id": "114-2-L22-Q14",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某組資料共10 項標籤如下：\nA, A, A, A, A, B, B, B, B, B\n若該標籤僅有A、B 兩種，請問這組資料的「正規化吉尼不純度\n(Normalized Gini impurity)」為何？",
+  "options": {
+   "A": "0",
+   "B": "0.42",
+   "C": "0.84",
+   "D": "1"
+  }
+ },
+ {
+  "id": "114-2-L22-Q26",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某串流影音平台運用關聯規則學習(Association Rule Learning)分析\n用戶的觀影行為，發現若使用者觀看了科幻影集，則有較高機率接著觀看超級英雄電影。分析顯示，同時觀看這兩種類型的使用者約佔全部觀影紀錄的12%，而觀看科幻影集的使用者中，有50%也觀看了超級英雄電影，\n該規則的提升度(Lift)為1.8。根據上述資訊，下列哪一項推論最為正\n確？",
+  "options": {
+   "A": "支持度(Support)過低，代表此規則不具任何商業價值",
+   "B": "提升度(Lift)大於 1 表示兩種類型內容無關，僅屬於隨機重疊",
+   "C": "信賴度(Confidence)為 50%，代表觀看科幻影集者有明顯傾向觀看超級英雄電影",
+   "D": "同時觀看比例僅12%，代表兩種類型互相排斥"
+  }
+ },
+ {
+  "id": "114-2-L22-Q33",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某金融機構的量化分析師在建立資產風險評估模型時，發現報酬率資料分佈明顯非對稱，且出現多次極端損失事件，使得傳統假設常態分佈的模型無法準確反映真實風險。若希望在不依賴常態分佈假設的前提下，採取更能捕捉資料極端情況的建模策略，下列哪一種方法最為合適？",
+  "options": {
+   "A": "採用線性迴歸模型(Linear Regression Model)，以常態分佈殘差 (Residuals)為基礎進行推估",
+   "B": "使用平均數(Mean)與標準差(Standard Deviation)估計波動範圍",
+   "C": "將資料裁剪至 ±3σ 範圍內以排除異常值影響",
+   "D": "採用分位數回歸模型(Quantile Regression Model)，聚焦於尾部分位(Tail Quantiles)以評估極端風險"
+  }
+ },
+ {
+  "id": "114-2-L22-Q37",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "若開發一個用於罕見疾病自動診斷的分類模型，目前資料集中確診樣本僅佔不到1%，且因為標註成本高，短期內無法取得更多資料。在此情況\n下，若希望提升模型對少數類的偵測能力，同時避免過擬合，下列哪一種策略最為合理？",
+  "options": {
+   "A": "對少數類進行隨機過採樣(Random Oversampling)",
+   "B": "對多數類進行欠採樣(Random Undersampling)",
+   "C": "使用SMOTE(Synthetic Minority Over-sampling Technique)生成合成少數類樣本後再訓練分類模型",
+   "D": "僅使用現有資料調整模型決策閾值(Decision Threshold)以提升召回率"
+  }
+ },
+ {
+  "id": "114-2-L22-Q39",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "若評估一個新開發的腫瘤分類模型，其資料集中有80%的樣本來自良性病\n例。若直接使用5-fold 交叉驗證(Cross-Validation) 進行模型評估，可能導致模型效能評估出現偏差，為避免此問題，下列哪一種作法最合\n適？",
+  "options": {
+   "A": "降低K 值以減少交叉驗證次數",
+   "B": "改為使用拔靴法(Bootstrap)",
+   "C": "調整測試集使良性樣本比例更高，以模擬真實分佈",
+   "D": "使用分層交叉驗證(Stratified K-Fold Cross-Validation)，以確保每折類別比例一致"
+  }
+ },
+ {
+  "id": "114-2-L22-Q40",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "請參考附圖，下列虛擬程式碼(pseudocode)最可能是在描述何種驗證\n法？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L22_02.webp]",
+  "options": {
+   "A": "Hold-out 驗證(Hold-out Validation)",
+   "B": "留一交叉驗證LOOCV( Leave-One-Out Cross Validation)",
+   "C": "K-fold 交叉驗證(K-fold Cross Validation)",
+   "D": "拔靴法(Bootstrap)驗證"
+  }
+ },
+ {
+  "id": "114-2-L22-Q41",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "請參考附圖，下列虛擬程式碼(pseudocode)最可能是在描述何種演算\n法？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L22_03.webp]",
+  "options": {
+   "A": "K-means 分群(K-means Clustering)",
+   "B": "高斯混合模型分群(Gaussian Mixture Model Clustering)",
+   "C": "階層式分群(Hierarchical Clustering)",
+   "D": "DBSCAN 分群(Density-based Spatial Clustering of Applications with Noise Clustering)"
+  }
+ },
+ {
+  "id": "115-1-L22-Q02",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "下圖為吉尼不純度(Gini Impurity)的計算公式，在決策樹(Decision Tree)中，吉尼不純度用於評估節點分裂的品質。關於吉尼不純度，下列敘述何者不正確？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_01.webp]",
+  "options": {
+   "A": "公式中的pᵢ代表第 i 類在該節點中的樣本數，並直接帶入公式計算",
+   "B": "公式中的k 代表節點內資料的類別數量",
+   "C": "吉尼不純度用於衡量節點內資料的類別混雜程度，數值越高代表越混雜",
+   "D": "當節點內所有樣本屬於同一類別時(完全純淨)，吉尼不純度為 0"
+  }
+ },
+ {
+  "id": "115-1-L22-Q16",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某工程師在建立推薦系統時，評估使用奇異值分解(Singular Value Decomposition, SVD)對使用者-商品評分矩陣進行潛在語意分析(Latent Semantic Analysis, LSA)。關於SVD的數學性質，下列何者不正確？",
+  "options": {
+   "A": "SVD 只能分解方陣(Square Matrix)，無法應用於行列數不相等的長方形矩陣",
+   "B": "SVD 常用於降維(Dimensionality Reduction)，透過保留最大的k 個奇異值來近似原始矩陣(截斷SVD)",
+   "C": "SVD 比PCA 更一般化，因為PCA 可視為對資料的共變異數矩陣(Covariance Matrix)進行的特殊SVD 運算",
+   "D": "LSA 是SVD 在文字-文件矩陣上的應用，透過截斷SVD 捕捉詞語與文件的潛在語意關係"
+  }
+ },
+ {
+  "id": "115-1-L22-Q18",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某零售企業的AI 工程師正在用關聯規則學習(Association Rule Learning)分析購物籃資料，評估商品A 跟商品B 之間同時購買的關係。關於「支援度(Support)」、「信賴度(Confidence)」、「提升度(Lift)」三個指標，下列敘述何者正確？",
+  "options": {
+   "A": "信賴度=P(A∩B)，即A 與B 同時出現的機率，範圍[0,1]",
+   "B": "支援度=P(B|A)，即A 出現時B 也出現的條件機率，範圍[0,1]",
+   "C": "提升度=P(A∩B) / [P(A)×P(B)]，範圍固定在[0,1]之間",
+   "D": "提升度=1 表示A 與B 獨立(無關聯)，<1 表示負相關，>1 表示正向關聯，因此提升度並非數值愈大即代表關聯愈強"
+  }
+ },
+ {
+  "id": "115-1-L22-Q19",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "下圖表為電商平台某時段的交易紀錄(共8 筆訂單)，對圖表內的資料執行Apriori 演算法，設定最低支援度為3。請問最終保留下來的最大頻繁項目集為何？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_03.webp]",
+  "options": {
+   "A": "{A}",
+   "B": "{A, D}",
+   "C": "{A, B, E}",
+   "D": "{B, E}"
+  }
+ },
+ {
+  "id": "115-1-L22-Q20",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某電信公司的AI 反詐欺模型在正常交易佔99.5%、詐欺交易僅佔0.5%的類別嚴重不平衡資料集上訓練。若工程師僅以整體準確率(Accuracy)作為模型選擇的唯一指標，最可能產生什麼嚴重問題？",
+  "options": {
+   "A": "模型訓練時間會因類別不平衡而大幅增加",
+   "B": "一個永遠預測為正常交易的模型即可達到99.5%準確率，但對詐欺交易的召回率為0%，使準確率失去判別能力",
+   "C": "類別不平衡會導致模型訓練過程出現梯度爆炸",
+   "D": "類別不平衡會直接導致模型過擬合，使測試集表現下降"
+  }
+ },
+ {
+  "id": "115-1-L22-Q22",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某連鎖便利商店集團欲建立門市未來14 天每日銷售額預測模型(500 間門市、3 年歷史資料)。資料具有明顯的週期性(週末較高)、年度季節性(暑假與年末高峰)及長期成長趨勢，並包含已知節日與不定期事件(如颱風)。在此情境下，關於資料切分與建模策略，何者最適當？",
+  "options": {
+   "A": "採隨機切分(80/20)，使用傳統時間序列模型建模，刪除節日資料避免極端值影響，並以均方根誤差(RMSE)評估",
+   "B": "依時間順序切分(最後90 天為測試集)，使用具季節性建模能力的時間序列模型並加入節日資訊，不處理不定期事件，以平均絕對百分比誤差(MAPE)評估",
+   "C": "依時間順序切分並採前進式驗證(Walk-Forward Validation)，結合時間序列分解與機器學習模型，加入時間特徵、滯後與滾動統計特徵，並納入節日與不定期事件資訊，使用均方根誤差(RMSE)與平均絕對百分比誤差(MAPE)評估",
+   "D": "依時間順序切分，直接使用深度學習模型建模，不進行特徵工程，所有門市共用模型，以平均絕對誤差(MAE)評估"
+  }
+ },
+ {
+  "id": "115-1-L22-Q24",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某AI 工程師評估客戶滿意度評分(1–5 分，含有明顯離群值)與退款率(連續型比例變數)之間的相關性，考慮使用皮爾森(Pearson)、斯皮爾曼(Spearman)或肯德爾(Kendall)相關係數。關於三者的特性比較，下列敘述何者不正確？",
+  "options": {
+   "A": "皮爾森衡量兩個連續變數間的線性關係強度；斯皮爾曼與肯德爾基於排名(Rank)計算，對非線性單調關係也適用",
+   "B": "斯皮爾曼相關係數的計算公式等價於皮爾森，只是將原始數值替換為其排名後代入計算",
+   "C": "與肯德爾相比，斯皮爾曼對離群值的穩健度更強",
+   "D": "三者的數值範圍(相關係數區間)皆相同，均在[-1, 1]之間"
+  }
+ },
+ {
+  "id": "115-1-L22-Q25",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某金融機構導入AI 模型進行信用卡詐欺偵測，由於詐欺交易極為稀少(約佔全部交易0.3%)，因此模型在測試階段得到99.6%準確率(Accuracy)，被初步認定為「高效模型」。然而在實際上線後，風控部門發現模型幾乎無法攔截詐欺交易，且大量誤判正常交易。經進一步檢查，發現資料極度不平衡，但模型仍以Accuracy 作為主要優化與評估指標。在此情境下，下列何者最適當的改善方向？",
+  "options": {
+   "A": "持續優化Accuracy 指標以提升整體分類正確率",
+   "B": "改用精確率(Precision)作為主要評估指標以降低誤報",
+   "C": "引入Class Weight 或Cost-sensitive Learning 調整損失函數",
+   "D": "移除少數類資料以提升模型穩定性與收斂速度"
+  }
+ },
+ {
+  "id": "115-1-L22-Q32",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某銀行建置貸款違約預測模型，資料共50,000 筆，其中違約樣本僅800 筆(佔1.6%)。在模型建置流程中，先對整體資料使用SMOTE 對少數類進行過採樣，之後再進行訓練／測試切分，並訓練輕量梯度提升機(LightGBM)模型，並以AUC-ROC 評估模型表現。模型在測試集的AUC-ROC 達到0.91，團隊認為模型表現良好，準備上線部署。在模型審查過程中，下列何者為使測試集評估結果失真的主要原因？",
+  "options": {
+   "A": "SMOTE 不適合用於金融違約預測場景，此類高風險業務應一律採用class_weight 調整損失函數，而非對資料本身進行過採樣",
+   "B": "SMOTE 的過採樣操作在訓練/測試切分之前即對全體資料執行，導致合成樣本資訊洩漏至測試集，使AUC-ROC 0.91 虛高而不可信",
+   "C": "AUC-ROC 在1.6%的不平衡場景下過度樂觀，應改用PR-AUC 作為評估指標，其餘流程均正確",
+   "D": "LightGBM 本身已內建處理不平衡的機制，與SMOTE 同時使用會造成少數類過度補償，導致過多誤判"
+  }
+ },
+ {
+  "id": "115-1-L22-Q33",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某線上書店希望建立一個多類別書籍推薦模型，根據讀者的「年齡、性別、過去購書類別偏好評分」等特徵，預測讀者下次最可能購買的書籍主題(共8 類)。資料已完整標註，且資料量達數十萬筆。在模型選型上，除了預測準確率外，也需考量模型訓練效率、可擴充性，並需支援快速訓練與線上部署。請問下列哪種方法最適合此情境？",
+  "options": {
+   "A": "多類別羅吉斯迴歸(Multinomial Logistic Regression)",
+   "B": "支援向量機(SVM)搭配One-vs-One",
+   "C": "K-means 分群後將群集標籤作為分類結果",
+   "D": "主成分分析(PCA)後再以最大主成分作為分類依據"
+  }
+ },
+ {
+  "id": "115-1-L22-Q34",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某電商平台希望建立二元分類模型，根據商品的「價格區間、品牌、顏色、材質」等特徵，將商品分類為「高銷量(1)」或「低銷量(0)」。同時希望模型輸出具備可解釋的機率(如P=0.73 表示73%機率為高銷量)。請問下列哪種方法最適合？",
+  "options": {
+   "A": "K-means 分群(K-means Clustering)",
+   "B": "決策樹迴歸(Decision Tree Regression)",
+   "C": "羅吉斯迴歸(Logistic Regression)",
+   "D": "線性迴歸(Linear Regression)"
+  }
+ },
+ {
+  "id": "115-1-L22-Q40",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "下圖為一段分類演算法的pseudocode，請問最可能對應下列哪一種演算法？\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_06.webp]",
+  "options": {
+   "A": "K-近鄰(K-Nearest Neighbors, KNN)",
+   "B": "K-means 分群(K-means Clustering)",
+   "C": "支援向量機(Support Vector Machine, SVM)",
+   "D": "隨機森林分類器(Random Forest Classifier)"
+  }
+ },
+ {
+  "id": "115-1-L22-Q43",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "平台安全部門發現，僅有極少數司機(約占總體0.05%)會利用外掛程式竄改gps_ping_rate，以騙取里程補貼。某新進資料科學家訓練了一個二元分類模型，並在報告中指出：「模型整體準確率(Accuracy)高達99.95%，因此可直接上線攔截可疑帳號。」\n[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\115-1_L22_08.webp]然而，資深工程師檢視後認為，僅憑上述結果(如圖)仍不足以支持模型直接上線。下列何者不是其提出質疑的合理理由？",
+  "options": {
+   "A": "在此類極度不平衡的資料中，即使模型永遠預測所有司機皆為正常，整體準確率仍可能高達99.95%",
+   "B": "報告中未呈現召回率(Recall)，因此模型可能無法有效辨識真正的外掛司機",
+   "C": "異常偵測問題不可使用分類模型處理，僅能使用分群或離群值方法",
+   "D": "對於少數類比例極低的問題，若僅觀察Accuracy，可能忽略模型對異常樣本的實際偵測能力"
+  }
+ },
+ {
+  "id": "115-1-L22-Q44",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "針對上述外掛偵測模型，營運長下達最終的商業決策目標如下：「對於作弊行為零容忍。即使誤凍結部分正常司機帳號，後續仍可交由人工覆核；但不能放過任何一個真正的外掛司機。」根據上述目標，團隊在調整模型輸出的決策機率門檻(Threshold，預設為0.5)時，應採取下列何種策略最為合理？",
+  "options": {
+   "A": "選擇使模型對作弊者的召回率(Recall)最大化的門檻，通常代表應降低 Threshold",
+   "B": "選擇使模型精確率(Precision)最大化的門檻，通常代表應提高Threshold",
+   "C": "固定使用Threshold=0.5 作為預設值，因為調整門檻將破壞演算法原有的訓練平衡",
+   "D": "選擇使模型特異度(Specificity)達到100%的門檻，以確保正常司機不會被誤判請依照以下情境回答第45~47 題。資料分析師載入一份電商交易紀錄的Pandas DataFrame df，其欄位包含：OrderID(訂單編號)、CustomerID(客戶編號)、Category(商品分類)、Revenue(該筆營收)。此外，另有一份客戶資料表customers，包含CustomerID(客戶編號)與 Region(所在地區)欄位。"
+  }
+ },
+ {
+  "id": "SIM-L22302-001",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某零售商挖掘出關聯規則「購買牛奶⇒購買麵包」，支持度 0.30、信賴度 0.75、提升度 0.98。下列解讀何者最為正確？",
+  "options": {
+   "A": "信賴度高達 0.75，應立即將牛奶與麵包相鄰陳列以促進交叉銷售",
+   "B": "提升度接近 1 表示兩者幾乎獨立，該規則雖信賴度高但缺乏商業行動價值，因為麵包本身即為高購買率商品",
+   "C": "支持度 0.30 偏低，代表此規則不可靠，應提高最小支持度門檻重新挖掘",
+   "D": "提升度小於 1 表示兩商品為互斥關係，應將其分開陳列"
+  }
+ },
+ {
+  "id": "SIM-L22302-002",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某工廠感測資料在二維空間中呈現兩個彎月形的分布，另有少量散落各處的異常讀值。若欲同時完成分群與異常標記，下列演算法何者最為適當？",
+  "options": {
+   "A": "K-Means，設 k = 2",
+   "B": "`DBSCAN`，調整鄰域半徑與最小點數",
+   "C": "階層式分群，取兩群",
+   "D": "PCA 降維後再以 K-Means 分群"
+  }
+ },
+ {
+  "id": "SIM-L22302-003",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "執行下列程式後，`n_clusters`的值為何？（假設 db.`labels_`的相異值為{‑1, 0, 1, 2}）\n\n\n```\ndb= DBSCAN(eps=0.5, min_samples=5).fit(X_scaled)\nlabels= db.labels_\nn_clusters = len(set(labels)) - (1 if -1 in labels else 0)\n\n```",
+  "options": {
+   "A": "4",
+   "B": "3",
+   "C": "2",
+   "D": "無法判斷，因 `DBSCAN`需先指定群數"
+  }
+ },
+ {
+  "id": "SIM-L22302-004",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某銀行的信用卡盜刷資料中，正樣本（盜刷）僅佔 0.4%。團隊以準確率作為驗收指標，模型達到\n\n\n- 6%而宣告成功。下列評論何者最為適當？",
+  "options": {
+   "A": "99.6%為極佳表現，可直接上線",
+   "B": "在 0.4%的盛行率下，全部預測為「正常」即可得 99.6%準確率；應改以召回率、F1 或 AUPRC 驗收，並依漏檢與誤報成本調整判定閾值",
+   "C": "應提高準確率目標至 99.9%以確保品質",
+   "D": "應改用 AUROC，因其在任何情況下都優於 AUPRC"
+  }
+ },
+ {
+  "id": "SIM-L22302-005",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "下列程式在不平衡資料上評估模型，其主要問題為何？\n\n\n```\nX_res,y_res = SMOTE().fit_resample(X, y)\nX_tr,X_te, y_tr, y_te = train_test_split(X_res, y_res, test_size=0.2)\nmodel.fit(X_tr,y_tr)\nprint(model.score(X_te, y_te))\n\n```",
+  "options": {
+   "A": "沒有問題，合成過採樣可有效解決類別不平衡",
+   "B": "重採樣在切分之前執行，由訓練資料插值產生的合成樣本會出現在測試集中，指標嚴重虛高；應先切分再僅對訓練集重採樣",
+   "C": "應把`test_size`改為 0.3 即可",
+   "D": "`model.score`()回傳的是 F1 分數，不適用於不平衡資料"
+  }
+ },
+ {
+  "id": "SIM-L22302-006",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某洗錢防制團隊欲從轉帳網絡中找出「表面上交易量不大，但位於多條資金流動路徑上的中介帳戶」。下列圖分析方法何者最為適當？",
+  "options": {
+   "A": "度中心性",
+   "B": "介數中心性",
+   "C": "最短路徑演算法",
+   "D": "社群偵測"
+  }
+ },
+ {
+  "id": "SIM-L22302-007",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "關於資料不平衡處理，下列敘述何者錯誤？",
+  "options": {
+   "A": "調整判定閾值屬決策層策略，成本低且可依業務成本動態調整",
+   "B": "設定類別權重屬演算法層策略，不改變原始資料分布",
+   "C": "合成過採樣後，模型輸出的機率仍準確反映真實盛行率，可直接用於期望損失計算",
+   "D": "極度不平衡時應改以召回率、F1 或 AUPRC 取代準確率作為驗收指標"
+  }
+ },
+ {
+  "id": "SIM-L22302-008",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某電商以羅吉斯迴歸偵測盜刷交易，標籤 `y` 為 1（盜刷）或 0（正常）。程式與測試集混淆矩陣輸出如下：\n\n\n```\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix\n\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.25, stratify=y, random_state=0)\nclf = LogisticRegression(class_weight=\"balanced\", max_iter=1000).fit(X_tr, y_tr)\nproba = clf.predict_proba(X_te)[:, 1]\npred = (proba >= 0.5).astype(int)\nprint(confusion_matrix(y_te, pred, labels=[0, 1]))\n\n```\n\n\n```\n[[9700  180]\n [  30   90]]\n\n```\n\n依輸出結果，模型對盜刷交易的召回率（Recall）與精確率（Precision）分別約為多少？",
+  "options": {
+   "A": "Recall 0.75，Precision 0.33",
+   "B": "Recall 0.33，Precision 0.75",
+   "C": "Recall 0.90，Precision 0.50",
+   "D": "Recall 0.98，Precision 0.98"
+  }
+ },
+ {
+  "id": "SIM-L22302-009",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某電商以羅吉斯迴歸偵測盜刷交易，標籤 `y` 為 1（盜刷）或 0（正常）。程式與測試集混淆矩陣輸出如下：\n\n\n```\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix\n\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.25, stratify=y, random_state=0)\nclf = LogisticRegression(class_weight=\"balanced\", max_iter=1000).fit(X_tr, y_tr)\nproba = clf.predict_proba(X_te)[:, 1]\npred = (proba >= 0.5).astype(int)\nprint(confusion_matrix(y_te, pred, labels=[0, 1]))\n\n```\n\n\n```\n[[9700  180]\n [  30   90]]\n\n```\n\n主管看到模型準確率 97.9%，比「全部預測為正常」的基準模型還低，因此認為模型沒有用。下列回應何者最適當？",
+  "options": {
+   "A": "主管正確，準確率低於基準就應放棄模型",
+   "B": "全部預測為正常的準確率雖然是 98.8%，但召回率為 0，完全抓不到盜刷；在極度不平衡時，應改看召回率、精確率與 PR-AUC",
+   "C": "應把 `class_weight` 移除，讓準確率回升到基準以上",
+   "D": "應只看訓練集準確率"
+  }
+ },
+ {
+  "id": "SIM-L22302-010",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某電商以羅吉斯迴歸偵測盜刷交易，標籤 `y` 為 1（盜刷）或 0（正常）。程式與測試集混淆矩陣輸出如下：\n\n\n```\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix\n\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.25, stratify=y, random_state=0)\nclf = LogisticRegression(class_weight=\"balanced\", max_iter=1000).fit(X_tr, y_tr)\nproba = clf.predict_proba(X_te)[:, 1]\npred = (proba >= 0.5).astype(int)\nprint(confusion_matrix(y_te, pred, labels=[0, 1]))\n\n```\n\n\n```\n[[9700  180]\n [  30   90]]\n\n```\n\n程式中 `stratify=y` 的作用為何？",
+  "options": {
+   "A": "讓訓練集的正、負樣本各佔一半",
+   "B": "讓訓練集與測試集的盜刷比例都與原始資料一致",
+   "C": "對少數類進行過採樣",
+   "D": "讓資料依時間順序切分"
+  }
+ },
+ {
+  "id": "SIM-L22302-011",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 8章 常見的大數據分析方法",
+  "stem": "某電商以羅吉斯迴歸偵測盜刷交易，標籤 `y` 為 1（盜刷）或 0（正常）。程式與測試集混淆矩陣輸出如下：\n\n\n```\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix\n\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.25, stratify=y, random_state=0)\nclf = LogisticRegression(class_weight=\"balanced\", max_iter=1000).fit(X_tr, y_tr)\nproba = clf.predict_proba(X_te)[:, 1]\npred = (proba >= 0.5).astype(int)\nprint(confusion_matrix(y_te, pred, labels=[0, 1]))\n\n```\n\n\n```\n[[9700  180]\n [  30   90]]\n\n```\n\n風控部門要求召回率至少 0.9，並接受較多的人工覆核量。在不重新訓練模型的前提下，下列調整何者最直接？",
+  "options": {
+   "A": "把判定門檻從 0.5 調低，並在驗證集上找出召回率達 0.9 的門檻，同時確認精確率與覆核量可接受",
+   "B": "把判定門檻調高到 0.8",
+   "C": "移除 `class_weight=\"balanced\"`",
+   "D": "改用準確率最高的門檻"
+  }
+ },
+ {
+  "id": "G-L22-5-01",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "在大數據的描述性分析中，最常用來呈現類別變數分佈的圖形是？",
+  "options": {
+   "A": "折線圖",
+   "B": "箱型圖",
+   "C": "長條圖",
+   "D": "散佈圖"
+  }
+ },
+ {
+  "id": "G-L22-5-02",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "若要分析網站每日訪客數量的趨勢變化，最適合使用下列哪一種視覺化工具？",
+  "options": {
+   "A": "熱力圖",
+   "B": "折線圖",
+   "C": "圓餅圖",
+   "D": "直方圖"
+  }
+ },
+ {
+  "id": "114-2-L22-Q21",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某資料分析師設計在業務績效報告時，希望單一頁面中同時呈現多區域、不同產品線的銷售趨勢變化，並確保主管能在短時間內掌握整體資料走\n向。若依據 Edward Rolf Tufte 的數據密度(Data Density) 原則，下列哪一種設計方式最能符合該概念？",
+  "options": {
+   "A": "將每個區域的銷售資料分成多張獨立折線圖，以避免資訊重疊",
+   "B": "使用顏色區分產品線，於同一圖表中整合多區域趨勢線，保持比例一致且標註清晰",
+   "C": "移除所有輔助線與標籤，僅保留主要折線以凸顯趨勢",
+   "D": "將資料轉換為表格形式，確保數值精確呈現並取代圖表視覺化"
+  }
+ },
+ {
+  "id": "114-2-L22-Q22",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某投資研究員希望分析四檔科技類股(A、B、C、D)每日報酬率的變化趨勢，以判斷這些股票之間是否存在高度相關性與共變動性，並評估投資組合分散風險的程度。若研究員希望以單一圖表快速呈現各股票間的關聯強度與方向，下列哪一種視覺化呈現方式最適合？",
+  "options": {
+   "A": "為每檔股票各自繪製直方圖(Histogram)以比較報酬率分佈",
+   "B": "針對任兩檔股票繪製散佈圖並加上趨勢線(Regression Line)",
+   "C": "使用雙軸折線圖(Dual-axis Line Chart)同時顯示四檔股價變化",
+   "D": "熱力圖(Heatmap)配合相關係數矩陣(Correlation Matrix)"
+  }
+ },
+ {
+  "id": "114-2-L22-Q25",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某電商資料團隊繪製顧客單筆消費金額的箱型圖後發現：四分位距\n(IQR)範圍極小，但上鬚線拉得很長，且在高金額區域有多筆離群值。\n若希望協助行銷部門依據消費層級設計分群策略，下列哪一種視覺化方式最有助於凸顯不同消費層級間的差異？",
+  "options": {
+   "A": "以對數刻度繪製箱型圖或長條圖，放大高金額消費族群的變化差異",
+   "B": "移除所有離群值，確保資料呈現集中分布",
+   "C": "採用等距分箱(Equal-Width Binning)方式分群",
+   "D": "改以折線圖(Line Chart)觀察時間變化趨勢"
+  }
+ },
+ {
+  "id": "114-2-L22-Q45",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "為了觀察各遊戲平台的市場表現，分析師想要統計每個平台的全球銷售總額，並以長條圖呈現。請選出最能正確實現此分析的程式碼。",
+  "options": {
+   "A": "data.groupby(\"Platform\")[\"Global_Sales\"].sum().plot(kind=\"bar\")",
+   "B": "data.groupby(\"Platform\")[\"Global_Sales\"].count().plot(kind=\"bar\")",
+   "C": "data[\"Platform\"].value_counts().plot(kind=\"bar\")",
+   "D": "data.groupby(\"Platform\")[\"Global_Sales\"].mean().plot(kind=\"bar\")"
+  }
+ },
+ {
+  "id": "114-2-L22-Q46",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "團隊希望比較北美、歐洲、日本及其他地區的整體銷售比例，並使用\nseaborn 套件以長條圖的形式進行可視化分析。請選出能正確顯示這些地\n區銷售總額比例的程式碼。",
+  "options": {
+   "A": "sns.countplot(x=[\"NA_Sales\",\"EU_Sales\",\"JP_Sales\",\"Other_Sales\"], data=data)",
+   "B": "sns.lineplot(x=\"Platform\", y=[\"NA_Sales\",\"EU_Sales\",\"JP_Sales\",\"Other_Sales\"], data=data)",
+   "C": "sns.barplot(x=\"variable\", y=\"value\", data=pd.melt(data, value_vars=[\"NA_Sales\",\"EU_Sales\",\"JP_Sales\",\"Other_Sales\"]), estimator=sum)",
+   "D": "sns.histplot(data[[\"NA_Sales\",\"EU_Sales\",\"JP_Sales\",\"Other_Sales\"]])"
+  }
+ },
+ {
+  "id": "114-2-L22-Q47",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "研究團隊想要知道在北美地區(NA)銷售成績最好的遊戲前五名，並希望以seaborn 的條狀圖呈現結果。請選出能正確完成這項分析的程式碼。",
+  "options": {
+   "A": "sns.barplot(x=\"NA_Sales\", y=\"Name\", data=data.head(5))",
+   "B": "sns.barplot(x=\"Name\", y=\"NA_Sales\", data=data.nlargest(5, \"NA_Sales\"))",
+   "C": "sns.lineplot(x=\"Name\", y=\"NA_Sales\", data=data.nlargest(5, \"NA_Sales\"))",
+   "D": "sns.countplot(x=\"Name\", y=\"NA_Sales\", data=data) 使用銷售資料集(marketing.csv)進行迴歸分析，附圖程式碼展示資料載入與處理，請回答後續48~50 題。下圖顯示資料集的前5 筆資料與相關資訊。[圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L22_07.webp][圖片: C:\\AI\\Claude\\IT\\iPas\\site\\assets\\q\\114-2_L22_08.webp]"
+  }
+ },
+ {
+  "id": "115-1-L22-Q27",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某AI 產品的商業分析師在準備月度報告時，需要在單一頁面上同時呈現1,000 位使用者的留存率、活躍程度與付費轉換率三項指標，以讓決策層快速掌握整體趨勢。若依據Edward Tufte 的資料視覺化原則中資料密度(Data Density)的概念，下列何者最符合此原則的設計方向？",
+  "options": {
+   "A": "將1,000 筆資料分散至多張圖表(每張顯示約100 筆)，避免單一圖表資訊過載",
+   "B": "移除所有圖例、軸標籤與輔助線等非資料墨水(Non-data Ink)，使版面最簡潔",
+   "C": "在圖表中加入大量裝飾性元素(如色塊、陰影、3D 效果)，使視覺效果更豐富",
+   "D": "在有限頁面空間中呈現盡可能多的有效資料資訊，同時維持可讀性與清楚的視覺層次"
+  }
+ },
+ {
+  "id": "115-1-L22-Q28",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "行銷團隊比較三種廣告投放管道(A／B／C)的轉換率差異，原始數據如下，A：3.2%、B：3.8%、C：4.0%。若設計圖表時將y 軸刻意截斷(不從0 開始)，造成視覺差異放大。此做法最可能產生的問題為何？",
+  "options": {
+   "A": "提升資料解析效率並減少認知負擔",
+   "B": "增強小幅差異的可視化辨識能力",
+   "C": "造成視覺誤導並放大實際差異感",
+   "D": "提升圖表計算準確性與數據正確性"
+  }
+ },
+ {
+  "id": "115-1-L22-Q29",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某AI 系統的維運工程師需要在儀表板上呈現「模型推論延遲(ms)隨時間的變化趨勢」，以便即時監控服務水準協議(Service Level Agreement, SLA)是否達標(P99<200 ms)。在資料視覺化的圖表類型選擇上，下列哪種圖表最適合呈現連續數值隨時間變化的趨勢？",
+  "options": {
+   "A": "面積圖(Area Chart)",
+   "B": "散佈圖(Scatter Plot)",
+   "C": "長條圖(Bar Chart)",
+   "D": "折線圖(Line Plot)"
+  }
+ },
+ {
+  "id": "SIM-L22303-001",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某團隊欲比較 12 個產品線的年度營收占比。下列圖表何者最為適當？",
+  "options": {
+   "A": "圓餅圖，因其最能表達「占比」概念",
+   "B": "橫向長條圖（依數值排序），必要時輔以百分比標籤",
+   "C": "3D 立體圓餅圖，視覺效果較佳",
+   "D": "折線圖"
+  }
+ },
+ {
+  "id": "SIM-L22303-002",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "下列程式繪製各分行的客戶滿意度（滿分 100，實際值介於 96 至 98 之間）。其主要問題為何？\n\n\n```\nax.bar(branches,scores)\nax.set_ylim(95.5,98.5)\n\n```",
+  "options": {
+   "A": "沒有問題，縮小範圍可看清細微差異",
+   "B": "長條圖截斷 Y 軸會使 96 與 98 的差距在視覺上被放大數倍，構成誤導；長條圖應從 0 起，若需強調細微差異應改用點圖或明確標示截斷",
+   "C": "應改用`set_xlim`",
+   "D": "應加上`set_yscale`('log')即可解決"
+  }
+ },
+ {
+  "id": "SIM-L22303-003",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某分析師需在儀表板中呈現 2 億筆交易的「金額與交易時長」關係。直接繪製散布圖導致瀏覽器停止回應。下列處置何者最為適當？",
+  "options": {
+   "A": "提高前端機器規格，即可繪製完整散布圖",
+   "B": "在伺服器端先以六角形分箱彙總密度，或採分層抽樣後繪製，並提供鑽取查看細節",
+   "C": "隨機刪除 99%的資料後直接繪製，不需說明",
+   "D": "改用長條圖呈現"
+  }
+ },
+ {
+  "id": "SIM-L22303-004",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某銀行的模型監控儀表板呈現「整體核准率」與「整體誤判率」兩條趨勢線，數值皆穩定良好。稽核人員認為此呈現不足以支持公平性宣稱。下列理由何者最為適當？",
+  "options": {
+   "A": "應改用 3D 圖表以增加資訊量",
+   "B": "整體平均會掩蓋子群差異；公平性檢視應以各群體並列呈現核准率與誤判率，並揭露群間差距",
+   "C": "應將 Y 軸截斷以放大變化，讓趨勢更明顯",
+   "D": "應只呈現表現最佳的季度，以增強說服力"
+  }
+ },
+ {
+  "id": "SIM-L22303-005",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某電商平台分析年度各筆訂單交易金額的分佈型態。資料具有極端長尾特徵：95% 的日常零售訂單金額介於 100 至 1,000 元之間，但少數大宗企業採購訂單高達數百萬元。若在常規線性尺度下繪製直方圖，所有零售訂單會被嚴重擠壓在最左側緊貼 Y 軸的單一狹窄長條內，無法觀察其內部分佈形態。下列視覺化處置與程式設計何者最為正確？",
+  "options": {
+   "A": "在 Matplotlib 繪圖中呼叫 `ax.set_xscale('log')` 改用對數坐標軸，並在坐標軸標籤明確註明「對數尺度（Log Scale）」，以等比級數展開跨數量級之細部結構",
+   "B": "直接呼叫 `ax.set_ylim(bottom=0)` 強制切斷 X 軸，即可自動展開零售訂單",
+   "C": "直接將所有金額大於 10,000 元之大宗訂單整批刪除，以迎合線性坐標圖之視覺美觀",
+   "D": "將 X 軸與 Y 軸任意顛倒置換，即可在線性坐標下消除偏態長尾"
+  }
+ },
+ {
+  "id": "SIM-L22303-006",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 9章 數據可視化工具",
+  "stem": "某智慧工廠戰情室大螢幕儀表板負責即時監控機台狀態。工程團隊以純色長條圖顯示機台運轉，並「僅以純紅色代表機台異常停機、純綠色代表機台正常運轉」，圖中未附加任何文字狀態或輔助符號。外部顧問指出此設計違反資料視覺化之可及性（Accessibility）原則。下列改善處置何者最為適當？",
+  "options": {
+   "A": "維持純紅純綠配色，但將所有圖表字體大小放大三倍",
+   "B": "落實雙重編碼（Double Encoding）：改採色盲友善調色盤（如藍橘或高對比配色），並同步結合圖形幾何符號（如正常顯示綠圓形、停機顯示紅三角形驚嘆號）與文字標籤，確保色弱者亦能即時正確判讀",
+   "C": "將整個儀表板背景強制轉為高對比黑底，即可使所有色盲人員正確分辨紅綠差異",
+   "D": "在螢幕右上角加註「色弱人員請勿擔任值班工程師」警語以規避合規責任"
+  }
+ },
+ {
+  "id": "G-L22-6-02",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 10章 大數據與機器學習",
+  "stem": "為了加速大數據環境下的AI 模型訓練，以下哪一項為常見技術？",
+  "options": {
+   "A": "早期停止（Early Stopping）",
+   "B": "批次分群（Mini-batching）",
+   "C": "混合精度訓練（Mixed Precision Training）",
+   "D": "主成分分析（PCA）"
+  }
+ },
+ {
+  "id": "G-L22-6-10",
+  "source": "guide",
+  "volume": "L22",
+  "chapter": "第 10章 大數據與機器學習",
+  "stem": "若欲在大數據環境中有效訓練深度學習模型，以下哪一項策略最常用於解決資料與運算資源不對稱的問題？",
+  "options": {
+   "A": "將所有資料轉存為影像格式以提升讀取效率",
+   "B": "將模型拆解為多個子模型並分別部署於本機",
+   "C": "採用分散式訓練與硬體加速架構",
+   "D": "改以監督式學習取代非監督式學習以降低負載"
+  }
+ },
+ {
+  "id": "114-2-L22-Q28",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 10章 大數據與機器學習",
+  "stem": "若在高維度(>500 維)的資料上應用DBSCAN(Density-Based Spatial\nClustering of Applications with Noise)演算法，卻發現所有資料點\n皆被判定為雜訊(Noise)，下列何者為最有可能的原因？",
+  "options": {
+   "A": "高維下距離變化趨同，導致 ε(Epsilon)閾值選擇失效",
+   "B": "使用錯誤的距離函數(Distance Function)",
+   "C": "MinPts 參數設得太小",
+   "D": "資料過度標準化導致特徵消失"
+  }
+ },
+ {
+  "id": "115-1-L22-Q30",
+  "source": "official",
+  "volume": "L22",
+  "chapter": "第 10章 大數據與機器學習",
+  "stem": "訓練資料共5,000 萬筆，工程師比較Batch Size=32 與 Batch Size = 4096 的訓練表現，發現大批次(Large Batch)雖然訓練較快，但模型泛化能力較差。從最佳化理論角度，下列何者為此現象最合理的解釋？",
+  "options": {
+   "A": "大批次(Large Batch)計算量過大，GPU 無法有效處理",
+   "B": "大批次(Large Batch)梯度估計更穩定，但容易收斂至局部極小值(Local Minima)，導致泛化能力較差",
+   "C": "小批次(Small Batch)因隨機性高，更容易發生梯度爆炸(Gradient Explosion)",
+   "D": "批次大小(Batch Size)與泛化能力無關，問題出在學習率(Learning Rate)設定"
+  }
+ },
+ {
+  "id": "SIM-L22401-001",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 10章 大數據與機器學習",
+  "stem": "X 為形狀(1000, 20)的 NumPy 陣列（1000 個樣本、20 個特徵）。若欲對每個特徵做中心化，下列何者正確？",
+  "options": {
+   "A": "X‑ X.mean(`axis=1`)",
+   "B": "X‑ X.mean(`axis=0`)",
+   "C": "X ‑ X.`mean()`",
+   "D": "X.mean(`axis=0`) ‑ X"
+  }
+ },
+ {
+  "id": "SIM-L22401-002",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 10章 大數據與機器學習",
+  "stem": "某團隊的模型在 100 萬筆資料上訓練誤差與驗證誤差皆偏高且兩者接近。主管建議「再蒐集 500 萬筆資料」。下列評論何者最為適當？",
+  "options": {
+   "A": "建議正確，資料量是模型效能最主要的決定因素",
+   "B": "兩條誤差曲線皆高且已收斂，屬高偏差（欠擬合）；增加資料量幫助有限，應改用更複雜的模型或增加更有資訊量的特徵",
+   "C": "應直接增加特徵數量至數千維，維度越高模型表達力越強",
+   "D": "應改用距離型演算法以充分利用大量資料"
+  }
+ },
+ {
+  "id": "SIM-L22401-003",
+  "source": "sim",
+  "volume": "L22",
+  "chapter": "第 10章 大數據與機器學習",
+  "stem": "某都會區智慧交通監控中心每日匯流數億筆路側感測器與行車即時車速數據（具有極高的 Volume 與 Velocity 特徵）。然而，因戶外設備受風雨侵蝕及傳輸封包丟失，資料中夾雜約 8% 的量測極值、時間戳記錯亂與錯誤標籤。分析團隊主張「在大數據時代，只要資料量足夠龐大，模型就能自行克服所有瑕疵，故無須進行耗時的前置資料治理」。下列專業評估何者最為正確？",
+  "options": {
+   "A": "團隊主張正確，深度神經網路在海量資料支援下，具有數學定理保證可完全免疫於任何標籤雜訊",
+   "B": "團隊主張有嚴重誤導；大數據 5V 中的 Veracity（真實性與品質）是模型效能的底層基石。標籤雜訊與資料污染會直接設定模型泛化能力的天花板，盲目依賴未經治理的海量髒資料只會導致訓練過程震盪與擬合錯誤訊號",
+   "C": "Velocity 過快會導致所有優化演算法的學習率強制失效",
+   "D": "感測器資料量大時，應改用無監督分群，因分群演算法在數學上保證完全不依賴資料品質"
+  }
+ }
+]

@@ -1,0 +1,383 @@
+{
+ "115-1-L23-Q32": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "F1-score 為精確率與召回率的調和平均：F1 = 2PR/(P+R)。調和平均會被較小的一方拉低，例如 P=0.9、R=0.1 時 F1 僅 0.18，因此能反映兩者是否兼顧。選項 A 的算術平均同例會得 0.5，掩蓋了召回率過低的問題；F1 也常用於類別不平衡資料，並非僅限平衡資料。"
+ },
+ "115-1-L23-Q44": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "程式先以全部資料執行 lda.fit_transform(X, y)，LDA 為監督式降維，會用到每一折驗證資料的標籤與分布，之後才做交叉驗證，造成資料洩漏，0.973 的分數偏樂觀。正確作法是用 Pipeline 把 LDA 與 KNN 包在一起放入 cross_val_score，讓每折只用訓練部分擬合 LDA。選項 A、C 忽略了此洩漏。"
+ },
+ "115-1-L23-Q45": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "要讓每折類別比例與原始資料一致須使用分層切分。程式碼 B 的 StratifiedKFold 與 D 的 RepeatedStratifiedKFold 皆為分層；程式碼 C 的 cv=5 在估計器為分類器（KNeighborsClassifier）時，sklearn 預設即採 StratifiedKFold。程式碼 A 的 KFold 僅隨機切分，不保證類別比例，故選 B、C、D。"
+ },
+ "SIM-L23303-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23303-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23303-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "existing_explanation「延伸考點」段落字元間有多餘空格（延 伸 考 點、正 確 寫 法），且「imblearn.`pipeline.make_pipeline`」程式碼標記斷裂，需整理格式。"
+ },
+ "SIM-L23303-004": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23303-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23303-006": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L23303-007": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "existing_explanation 混淆矩陣示意以多個空行排版，在網頁上可能顯示破碎，建議改為表格或單行描述。"
+ },
+ "SIM-L23303-008": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23303-009": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L23303-010": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L23303-011": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23303-012": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L23-5-05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L23-5-08": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L23-Q11": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "Grid Search 需窮舉所有候選組合，參數維度一多，組合數呈指數成長；Random Search 以固定次數在參數空間中隨機抽樣，成本可控，且重要參數能被試到更多不同取值，因此在高維空間更有效率。它不會自動產生模型架構，也不是防止過擬合的方法。"
+ },
+ "114-2-L23-Q26": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "L1/L2 正則化懲罰權重大小，Dropout 隨機停用神經元，早期停止則在驗證表現不再改善時中止訓練，三者都在限制模型的學習能力或有效複雜度。擴增輸入特徵反而提高模型表達能力與複雜度，通常會加劇過擬合，故不屬於此類作法。"
+ },
+ "114-2-L23-Q31": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "早期停止應監控驗證集損失。驗證損失呈週期性波動時，若一出現上升就停止，容易過早中斷，因此設定適度的耐心值（patience），連續多輪未改善才停止，並保留最佳權重。選項 C 用測試集決定停止點，會使測試集參與模型選擇而失去公正評估的作用；選項 A 依訓練損失停止則無法反映泛化能力。"
+ },
+ "115-1-L23-Q13": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "L2 權重衰減在損失函數中加入權重平方的懲罰，迫使參數值變小，直接限制模型的有效複雜度，是從降低複雜度角度緩解過擬合的典型作法。增加 Epoch 或加入 URL、HTML 等雜訊特徵會加重過擬合；把驗證集併入訓練集屬於增加資料，且會失去監控過擬合的依據。"
+ },
+ "115-1-L23-Q21": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "把 32 位元浮點權重轉為 8 位元整數，屬於模型量化；在不重新訓練的前提下進行即為訓練後量化（Post-Training Quantization），可使模型約縮小為四分之一並加快推論。知識蒸餾需另外訓練學生模型，剪枝是移除權重或結構，張量分解則是把大矩陣拆成低秩乘積，都不是改變數值位元數。"
+ },
+ "115-1-L23-Q34": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "網格搜尋的組合數為各參數候選值個數相乘：3×4×5×3×3 = 540 組。每組都做 5-Fold 交叉驗證需訓練 5 次，總計 540×5 = 2,700 個模型。選項 A 誤把候選值相加，選項 B、C 則未計入所有參數的組合。"
+ },
+ "115-1-L23-Q48": {
+  "blind": "D",
+  "confidence": "medium",
+  "key": "D",
+  "verdict": "agree",
+  "note": "圖中第 6 輪驗證準確率為單點驟降，第 7、8 輪又回升至約 0.80 以上；單看第 6 輪較像驗證波動，以整體趨勢（訓練持續上升、驗證停滯起伏）解讀為過擬合較合理，題意略不嚴謹但答案 D 仍為最佳選項。",
+  "explain": "圖中訓練準確率隨 Epoch 持續上升到約 0.84，驗證準確率在第 5 輪後開始起伏，第 6 輪降到約 0.72，訓練值明顯高於驗證值，代表模型對訓練資料擬合得比對未見資料好，屬過擬合的徵兆。低度擬合時訓練與驗證表現都會偏低，與此圖訓練值持續上升的情況不符。"
+ },
+ "SIM-L23304-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23304-002": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23304-003": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L23304-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23304-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23304-006": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L23304-007": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23304-008": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L23304-009": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L23-6-01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L23-6-02": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "existing_explanation 內容（外部比對再識別風險）與題目（隨機擾動定義）不相符，疑為誤植他題解析，需改寫。"
+ },
+ "G-L23-6-07": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L23-6-10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L23-Q36": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "同態加密允許直接對密文進行加法、乘法等運算，運算結果解密後與對明文運算的結果相同，因此模型訓練或推論可在資料未解密的狀態下完成，避免原始資料外洩。選項 A 描述的是差分隱私；同態加密也不涉及交換私鑰或壓縮資料。"
+ },
+ "114-2-L23-Q37": {
+  "blind": "B",
+  "confidence": "medium",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "「資料在任何時間不得被平台解密」需由同態加密達成，使平台直接在密文上運算；防止傳輸中被竄改或重放，則需以非對稱加密進行身分驗證與金鑰交換（或數位簽章）、以單向雜湊檢查完整性，再以對稱加密有效率地加密傳輸內容，組合即為 B。選項 A 與 C 缺少能在密文上運算的完整機制或混入不必要的差分隱私。"
+ },
+ "115-1-L23-Q36": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "同態加密可讓單一雲端服務商直接對密文執行模型運算，結果回傳後由資料擁有者解密，全程不需解密資料，完全符合需求。安全多方計算需要多個參與方共同運算，不符合「單一服務商」的條件；聯邦學習是分散訓練、不傳原始資料，差分隱私則是加入雜訊，兩者都不是對加密資料運算。"
+ },
+ "SIM-L23401-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23401-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23401-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23401-004": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L23401-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L23-6-03": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L23-6-04": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L23-6-05": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L23-6-06": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L23-6-08": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L23-6-09": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "114-2-L23-Q14": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "醫療影像判讀直接影響病患的診斷與治療，屬高風險決策，醫師必須了解模型為何判定腫瘤可能為惡性（例如關注的影像區域），才能驗證、信任並承擔診療責任，因此可解釋性最為關鍵。其餘選項為行銷、廣告與留客等商業最佳化情境，誤判後果相對較輕。"
+ },
+ "115-1-L23-Q37": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "SHAP 值以 Shapley 值計算每個特徵對單筆預測的貢獻，可針對每位被拒絕的申請者說明哪些因素推高或拉低其分數，屬局部可解釋性。全域特徵重要性只描述整體模型的平均影響，無法說明個案；Grad-CAM 主要用於影像模型，混淆矩陣則是整體效能評估工具。"
+ },
+ "115-1-L23-Q38": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "統計均等要求各群體獲得正向決策的比例相同，與是否使用敏感欄位或準確率無關。本例男性通過率 55%、女性 30%，差距達 25 個百分點，因此不符合統計均等。選項 A 忽略代理變數仍可能造成差異；選項 D 談的是準確率，屬於其他公平性定義。"
+ },
+ "115-1-L23-Q39": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "在訓練中於損失函數加入公平性懲罰項，可直接降低各群體錯誤拒絕比例（偽陰性率）的差異，且訓練時使用性別即可，推論階段不需輸入性別，符合法務限制。選項 C 的後處理需在推論時依性別調整門檻，違反限制；選項 D 改換指標並不會讓錯誤拒絕差異自動消失。"
+ },
+ "SIM-L23402-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23402-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23402-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23402-004": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L23402-005": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ }
+}

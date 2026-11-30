@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" role="img" aria-labelledby="t">
+  <title id="t">輕黏土風格的 AI 劍客城堡地圖：左邊是共通城門，中間是數據瞭望塔，右邊是冒著煙的模型鍛造所</title>
+  <defs>
+    <filter id="clay" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/>
+      <feSpecularLighting in="blur" surfaceScale="6" specularConstant=".5" specularExponent="14" lighting-color="#fffaf0" result="spec">
+        <feDistantLight azimuth="235" elevation="52"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feOffset in="SourceAlpha" dx="-4" dy="-7" result="off"/>
+      <feComposite in="SourceAlpha" in2="off" operator="out" result="rim"/>
+      <feGaussianBlur in="rim" stdDeviation="4" result="rimBlur"/>
+      <feFlood flood-color="#231a44" flood-opacity=".24"/>
+      <feComposite in2="rimBlur" operator="in" result="shade"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0" result="grain"/>
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="grainIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="specIn"/><feMergeNode in="grainIn"/></feMerge>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7f78c9"/>
+      <stop offset=".6" stop-color="#c7b7ea"/>
+      <stop offset="1" stop-color="#fbe3d4"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6d9a2"/><stop offset="1" stop-color="#7fb788"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94c99a"/><stop offset="1" stop-color="#5e9b7c"/></linearGradient>
+    <radialGradient id="stone" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#f4eee6"/><stop offset="1" stop-color="#c9bfb4"/></radialGradient>
+    <radialGradient id="stone2" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#e5e8f5"/><stop offset="1" stop-color="#a9afcf"/></radialGradient>
+    <radialGradient id="teal" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#5fc1b2"/><stop offset="1" stop-color="#22796e"/></radialGradient>
+    <radialGradient id="red" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#f07a5f"/><stop offset="1" stop-color="#b8453a"/></radialGradient>
+    <radialGradient id="gold" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e2a83a"/></radialGradient>
+  </defs>
+
+  <rect width="1120" height="720" fill="url(#sky)"/>
+  <g fill="#fff8d8">
+    <circle cx="120" cy="80" r="3"/><circle cx="260" cy="130" r="2.5"/><circle cx="400" cy="60" r="3"/>
+    <circle cx="700" cy="90" r="2.5"/><circle cx="860" cy="50" r="3"/><circle cx="1000" cy="140" r="2.5"/>
+  </g>
+  <g filter="url(#clay)">
+    <circle cx="980" cy="96" r="46" fill="#fff1c4"/>
+    <circle cx="1002" cy="82" r="40" fill="#a597d8"/>
+  </g>
+
+  <g filter="url(#clay)">
+    <path d="M0 400 C200 340 380 380 560 360 C760 338 920 320 1120 350 V720 H0 Z" fill="url(#g1)"/>
+    <path d="M0 560 C220 520 420 560 620 540 C820 520 980 520 1120 540 V720 H0 Z" fill="url(#g2)"/>
+  </g>
+
+  <path d="M140 690 C220 630 250 560 300 520 C360 470 470 500 560 440 C640 390 720 470 820 480 C900 488 930 520 960 560" fill="none" stroke="#f1dcc0" stroke-width="30" stroke-linecap="round" filter="url(#clay)"/>
+  <path d="M140 690 C220 630 250 560 300 520 C360 470 470 500 560 440 C640 390 720 470 820 480 C900 488 930 520 960 560" fill="none" stroke="#d8b98c" stroke-width="4" stroke-dasharray="14 18" stroke-linecap="round"/>
+
+  <!-- 共通城門 -->
+  <g filter="url(#clay)">
+    <rect x="150" y="350" width="70" height="200" rx="14" fill="url(#stone)"/>
+    <rect x="370" y="350" width="70" height="200" rx="14" fill="url(#stone)"/>
+    <rect x="200" y="400" width="190" height="150" rx="14" fill="url(#stone)"/>
+    <path d="M250 550 v-70 a45 45 0 0 1 90 0 v70 z" fill="#5a3b6e"/>
+    <path d="M140 356 L185 290 L230 356 Z" fill="url(#teal)"/>
+    <path d="M360 356 L405 290 L450 356 Z" fill="url(#teal)"/>
+    <rect x="200" y="384" width="190" height="24" rx="8" fill="#e1d6c8"/>
+  </g>
+  <g filter="url(#clay)">
+    <rect x="183" y="250" width="5" height="44" fill="#7a4a25"/>
+    <path d="M188 252 h40 l-10 12 10 12 h-40 z" fill="url(#red)"/>
+  </g>
+
+  <!-- 數據瞭望塔 -->
+  <g filter="url(#clay)">
+    <rect x="530" y="170" width="100" height="290" rx="18" fill="url(#stone2)"/>
+    <path d="M512 186 L580 76 L648 186 Z" fill="url(#red)"/>
+    <rect x="556" y="220" width="48" height="56" rx="20" fill="#ffe9a8"/>
+    <rect x="548" y="320" width="16" height="60" rx="6" fill="#5fc1b2"/>
+    <rect x="572" y="300" width="16" height="80" rx="6" fill="#f3c85c"/>
+    <rect x="596" y="340" width="16" height="40" rx="6" fill="#f07a5f"/>
+  </g>
+
+  <!-- 模型鍛造所 -->
+  <g filter="url(#clay)">
+    <rect x="800" y="420" width="220" height="130" rx="18" fill="url(#stone)"/>
+    <path d="M780 432 Q910 330 1040 432 Q1042 446 1026 446 H794 Q778 446 780 432 Z" fill="url(#teal)"/>
+    <rect x="960" y="320" width="34" height="90" rx="10" fill="#b9a99a"/>
+    <rect x="880" y="470" width="62" height="80" rx="14" fill="#5a3b6e"/>
+    <circle cx="911" cy="500" r="16" fill="#ffb05c"/>
+  </g>
+  <g filter="url(#clay)" fill="#efe9f7">
+    <circle cx="980" cy="296" r="20"/><circle cx="1004" cy="262" r="16"/><circle cx="1020" cy="232" r="12"/>
+  </g>
+  <g transform="translate(850 380)" filter="url(#clay)">
+    <path d="M0 -26 l7 0 3 9 8 4 8 -5 5 5 -5 8 4 8 9 3 0 7 -9 3 -4 8 5 8 -5 5 -8 -5 -8 4 -3 9 -7 0 -3 -9 -8 -4 -8 5 -5 -5 5 -8 -4 -8 -9 -3 0 -7 9 -3 4 -8 -5 -8 5 -5 8 5 8 -4 3 -9z" fill="url(#gold)" transform="translate(-3.5 13)"/>
+  </g>
+
+  <!-- bushes -->
+  <g filter="url(#clay)" fill="#6fb37c">
+    <circle cx="90" cy="560" r="34"/><circle cx="130" cy="574" r="26"/>
+    <circle cx="700" cy="560" r="30"/><circle cx="736" cy="572" r="22"/>
+    <circle cx="1070" cy="600" r="32"/>
+  </g>
+</svg>

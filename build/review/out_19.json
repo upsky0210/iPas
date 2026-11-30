@@ -1,0 +1,434 @@
+{
+ "114-2-L23-Q49": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "選項A文字被截斷：「其數學式為」後的公式未出現在選項中；題幹另附的公式圖（114-2_L23_25）其實是sigmoid公式，應放回選項A。",
+  "explain": "輸入特徵為 X_train 的 9 欄（dataset_train[:, 0:9]），第一層 Dense(10) 參數量 = 9×10+10 = 100；第二層 Dense(10) 接前層 10 個輸出，參數量 = 10×10+10 = 110，故空格1 為 100、空格2 為 110。B 把兩者對調；A 所附公式 1/(1+e^-x) 是 sigmoid 而非 ReLU；sigmoid 用於二元分類，多類別分類應用 softmax。"
+ },
+ "115-1-L23-Q17": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "層數加深後連訓練損失都變差、收斂困難，屬於深層網路的退化與梯度消失問題，而非過擬合。ResNet 的殘差連接讓梯度能沿捷徑直接回傳到淺層，是標準解法。A 是針對過擬合的作法，與「訓練損失上升」不符；改用 Sigmoid 反而更容易梯度消失。"
+ },
+ "115-1-L23-Q18": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "池化層以最大值或平均值對局部區域做降採樣，縮小特徵圖的寬高，使後續全連結層的輸入維度與參數量、計算量大幅下降。提供非線性的是激活函數；改善梯度消失靠殘差連接或正規化等技術；池化本身就是在降低特徵維度，D 的「不影響特徵維度」錯誤。"
+ },
+ "115-1-L23-Q19": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "Self-Attention 讓序列中任兩個 token 直接計算關聯，路徑長度與距離無關，能捕捉首頁與第 20 頁的跨段落關係；且各位置可同時運算，不必像 LSTM 逐步遞迴，因此訓練可平行化。B 錯在位置編碼只提供順序資訊，並不代表模型天生理解章節結構；LSTM 也沒有 512 token 的硬性限制。"
+ },
+ "115-1-L23-Q20": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "PyTorch 的 CrossEntropyLoss 內部已結合 LogSoftmax 與 NLLLoss，輸入應為未經正規化的 logits，因此輸出層不加激活函數，維度設為類別數 3。若再接 Softmax（D）等於做了兩次 Softmax，會壓縮梯度並影響訓練；Sigmoid 適用於多標籤情境。"
+ },
+ "115-1-L23-Q22": {
+  "blind": "C",
+  "confidence": "medium",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "純向量搜尋擅長語意相似，但對專有名詞、代號等精確字詞較弱；混合搜尋同時使用語意向量與 BM25 關鍵字檢索，再以 RRF 融合兩者排名，能直接提升檢索相關性。B 只能過濾低分結果，無法修正排序本身不準的問題；切片大小屬索引前處理，洗牌則與匹配準確度無關。"
+ },
+ "115-1-L23-Q23": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "BERT 是僅含編碼器的雙向模型，以遮罩語言模型預訓練，擅長理解而非依前文逐字生成；GPT-2 為自迴歸解碼器，天生適合續寫。因此問題出在架構與預訓練目標，增加資料也無法彌補。A、C 的領域知識與規模問題可透過資料或換大模型改善，與題述「加資料也無效」不符。"
+ },
+ "115-1-L23-Q31": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "機器手臂反覆放開再抓取以刷分，是獎勵設計不當導致的獎勵駭客（Reward Hacking）。修正方式是重新設計獎勵，只在真正完成揀貨任務時給分，使獎勵與目標一致。C 的信用分配問題是指難以判斷哪個動作造成延遲獎勵，此處代理人並非學不會，而是學到了錯誤目標。"
+ },
+ "115-1-L23-Q35": {
+  "blind": "D",
+  "confidence": "medium",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "在顯存已滿的前提下，降低 rank 但將 LoRA 套用到更多層（例如同時套到注意力與 FFN 投影層），可維持可訓練參數總量與記憶體大致不變，同時讓更多模組獲得調整能力。A 提高 rank 會增加參數與優化器狀態的記憶體；B 完整微調需大量顯存；C 只降 rank 會削弱表達能力。"
+ },
+ "115-1-L23-Q40": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "10 類互斥的單標籤分類，輸出層應用 softmax 讓 10 個輸出成為總和為 1 的機率分布；標籤已轉為 One-Hot，損失函數對應 categorical_crossentropy。D 的 sparse_categorical_crossentropy 用於整數標籤；sigmoid 與 binary_crossentropy 適用於二元或多標籤。"
+ },
+ "115-1-L23-Q42": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "題幹提到「程式中行(A)」，但未附程式圖；所需圖片（115-1_L23_05.webp）被錯置於Q41選項D。",
+  "explain": "行(A) 將 resnet50 所有參數設 requires_grad = False，凍結預訓練骨幹，只訓練新換上的 model.fc，即把預訓練網路當作固定的特徵萃取器。全面微調會更新所有層權重；知識蒸餾是以大模型指導小模型；零樣本學習不需要用目標任務資料訓練。"
+ },
+ "115-1-L23-Q43": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "note": "選項D末尾混入第44~45題的題組說明（Iris／LDA／KNN）與四張圖（115-1_L23_06~09），應移除。",
+  "explain": "預訓練權重已學到良好的通用特徵，微調時若學習率過大，單次更新步伐太大會快速改寫這些權重，造成特徵被破壞甚至災難性遺忘，因此常設為 1e-4 等小值。小學習率反而通常使收斂變慢，故 B 錯；學習率與記憶體用量無關，也無法使損失強制歸零。"
+ },
+ "115-1-L23-Q47": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "附圖 115-1_L23_19 是 115-1_L23_18 的局部重複截圖，可考慮刪除。",
+  "explain": "描述 C：BatchNormalization 穩定各層輸入分布，有助緩解梯度消失或爆炸；E：Dropout 隨機丟棄神經元可降低過擬合；F：Flatten 把 3D 特徵圖展平成 1D 向量。A 錯，Input 只宣告輸入形狀；B 錯，32 個濾波器且 same 填充，輸出為 (32,32,32)；D 錯，Dropout 是將 25% 輸出設為 0 而非 1。"
+ },
+ "115-1-L23-Q49": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "ResNet 以殘差連接讓訊號與梯度可跨層直接傳遞，即使超過 50 層（如 ResNet-50、101）也能穩定訓練，最適合本需求。VGG 單純堆疊卷積層，並無解決深層梯度消失的機制；GoogLeNet 的 Inception 著重多尺度特徵；ViT 仍可能有訓練困難，「不會出現任何問題」的說法過於絕對。"
+ },
+ "SIM-L23203-001": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23203-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23203-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23203-004": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "SIM-L23203-005": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23203-006": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L23203-007": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "SIM-L23203-008": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree"
+ },
+ "G-L23-3-07": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree"
+ },
+ "G-L23-5-01": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "G-L23-5-02": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L23-5-04": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L23-5-10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L23-Q09": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "KNN 與 SVM 依樣本間距離或間隔運算，若特徵數值範圍差異大（如收入與年齡），大尺度特徵會主宰距離計算，因此特徵縮放（標準化或正規化）最為關鍵。缺失值補齊與類別平衡雖也是常見前處理，但並非距離型模型特有的關鍵；將連續變數離散化反而會損失資訊。"
+ },
+ "114-2-L23-Q20": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "互動特徵用來表示兩個以上特徵共同作用的效果，最常見作法是將特徵相乘或交互組合，例如「價格×滿意度」。單一特徵取平方只描述該特徵自身的非線性，不涉及特徵間的關聯；對數轉換與標準化屬於單一特徵的尺度或分布轉換。"
+ },
+ "114-2-L23-Q48": {
+  "blind": "C",
+  "confidence": "medium",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "A 正確：減去各欄平均後平均值為 0。D 正確：標準化使各特徵尺度一致，有助梯度更新穩定、降低梯度爆炸或消失的風險。B 錯，除以標準差後標準差為 1 而非 0；C 錯，z-score 標準化不會把資料限制在 0 到 1 之間，那是 Min-Max 正規化；E 錯，標準化屬特徵縮放而非特徵選擇。"
+ },
+ "115-1-L23-Q04": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "手寫數字的類別與方向密切相關，水平翻轉後部分數字會變成不存在的鏡像字形，甚至與其他字形混淆，形成標籤與影像語意不一致。貓狗、車型與行人在左右翻轉後類別不變，水平翻轉對這些任務是合理的增強方式。"
+ },
+ "115-1-L23-Q24": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "One-Hot 編碼會為每個類別各建一個欄位，3,000 個類別就產生約 3,000 維的稀疏特徵，最容易造成維度爆炸。標籤編碼與目標編碼都只產生 1 個欄位；Embedding 層把類別映射到固定的低維稠密向量（例如 16 或 32 維），正是用來處理高基數問題。"
+ },
+ "115-1-L23-Q25": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "Log 轉換適合壓縮嚴重右偏的變數，對距離有幫助；但若屋齡與房價原本近似線性關係，取對數會讓這種線性關係變成非線性，模型反而更難擬合。B 錯在 Log 轉換並非對所有特徵一律有害；C 錯在有無單位與能否取 Log 無關；各特徵本來就可依分布採用不同轉換。"
+ },
+ "115-1-L23-Q26": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "滑動窗口把 t-1、t-2…t-k 等過去時間點的觀測值整理成當前時間點的輸入欄位，本質上就是建立滯後特徵（lag features），讓模型學習時間依賴關係。它會增加特徵數而非降低維度；去除雜訊通常靠移動平均等平滑方法，與此處目的不同。"
+ },
+ "115-1-L23-Q41": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "選項D末尾混入第42~43題的題組說明文字與程式圖（115-1_L23_05.webp），應移至Q42題幹。",
+  "explain": "程式第一行 RandomHorizontalFlip(p=0.5) 會以一半機率將字母左右翻轉，而 b 與 d、p 與 q 互為鏡像，翻轉後影像實際對應另一個字母卻保留原標籤，使模型學到錯誤對應。旋轉 15 度與亮度調整都屬溫和增強，不會讓字母變成另一個類別；ToTensor 放在最後是正確順序。"
+ },
+ "115-1-L23-Q46": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "程式把像素值除以 255，將 0~255 縮放到 0~1（Min-Max 正規化），可穩定梯度並有助泛化，故 B、D 成立；to_categorical 將 y_train 轉為 10 維獨熱編碼（E），正好對應輸出層 softmax 的 10 個機率（F）。A 錯，範圍是 0~1 而非 0~31；C 錯，除以 255 不是 z-score 標準化。"
+ },
+ "SIM-L23301-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23301-002": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23301-003": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23301-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23301-005": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "SIM-L23301-006": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "114-2-L23-Q10": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "AutoML 能自動嘗試多種演算法與超參數，最適合需要短時間比較多種模型、又缺乏專職建模人力的情境，例如行銷部門的流失預測。D 的信用風險模型需要精細控制特徵與演算法細節，自動化反而限制彈性；A、B 已有成熟流程或穩定模型，導入效益有限。"
+ },
+ "SIM-L23302-001": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23302-002": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23302-003": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "SIM-L23302-004": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree"
+ },
+ "G-L23-5-06": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree"
+ },
+ "114-2-L23-Q01": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "交叉驗證把資料反覆切成訓練與驗證部分，以模型沒看過的資料評估表現，是檢驗泛化能力最直接的方法；若資料有時間順序，可採依時間切分的交叉驗證檢查不同月份的穩定性。F 檢定、卡方檢定與配對 t 檢定是比較變異數、類別關聯或兩組平均數的統計檢定，並非用來評估模型泛化能力。"
+ },
+ "114-2-L23-Q13": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "標籤偏差來自標記過程本身，例如標註者的主觀判斷、文化背景或標註規則不一致，使標籤系統性偏離真實情況，模型便會學到這些偏見。資料量大小、模型結構與特徵數量影響的是擬合能力或變異，並不是標籤偏差的成因。"
+ },
+ "114-2-L23-Q15": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "R² 為決定係數，R² = 1 - SSE/SST，0.85 表示應變數的總變異中有 85% 可由模型解釋，其餘 15% 為未解釋的殘差變異。R² 不是分類準確率，也不是預測誤差百分比或信心水準，因此「預測誤差為 15%」是常見誤解。"
+ },
+ "114-2-L23-Q16": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "F1 為精確率與召回率的調和平均：F1 = 2×0.8×0.6 ÷ (0.8+0.6) = 0.96 ÷ 1.4 ≈ 0.686。0.700 是算術平均，調和平均會偏向兩者中較小的值，因此必然小於 0.7。"
+ },
+ "114-2-L23-Q19": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "正樣本只占 3% 時，把所有樣本都判為陰性也有 97% 的準確率，Accuracy 無法反映模型找出病例的能力，因此最不適合；應改用召回率、F1 或 PR-AUC。SMOTE 過採樣、調整類別權重與欠採樣多數類都是處理類別不平衡的有效手段。"
+ },
+ "114-2-L23-Q24": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "理想的殘差圖應隨機分散在 0 附近；部分殘差極大顯示存在異常值，高價區出現系統性彎曲則代表資料有非線性關係而線性模型沒有捕捉到，違反線性與誤差隨機性的假設。過擬合無法從殘差的彎曲型態看出；D 與題述的觀察相反。"
+ },
+ "114-2-L23-Q28": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "訓練樣本只取「購買三次以上」的活躍顧客，新會員與低消費會員在訓練資料中幾乎沒有出現，模型自然無法對這些族群準確預測，屬於取樣偏差。題目並未提及人工標註或特徵設計問題，而過擬合不會只針對特定族群造成落差。"
+ },
+ "114-2-L23-Q29": {
+  "blind": "D",
+  "confidence": "high",
+  "key": "D",
+  "verdict": "agree",
+  "explain": "運行環境與工況隨時間改變，屬於資料漂移，固定的舊驗證集無法代表現況。採用時間序列交叉驗證或滑動視窗驗證，以較新的資料持續驗證並更新模型，才能反映時間演進。正則化與簡化模型是處理過擬合的手段，無法解決分布隨時間改變的問題。"
+ },
+ "114-2-L23-Q30": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "F1 是精確率與召回率的調和平均，換到西班牙文後，模型對未學過的情緒詞彙辨識能力不足，許多正確類別被漏判，召回率下降便拉低 F1，符合語言轉移造成的分布差異。B 錯在部署資料並未用於訓練，談不上過度擬合；MSE 是迴歸指標，不適用於分類。"
+ },
+ "114-2-L23-Q34": {
+  "blind": "D",
+  "confidence": "medium",
+  "key": "D",
+  "verdict": "agree",
+  "note": "「分層留一法」概念上有疑義：每折只有一筆驗證樣本，無法真正分層；實務最佳解應為分層K-fold，但選項中未提供，D為相對最佳。",
+  "explain": "樣本只有 150 筆，留一法讓每次訓練都使用其餘全部資料，資料利用率最高；題目同時要求兼顧類別比例，選項中只有 D 同時標示「分層」與「留一」，最符合兩項需求。A、C 未做分層，陽性樣本不到 8% 時，有些折可能幾乎沒有陽性；一般 LOO 則未考慮類別比例。"
+ },
+ "114-2-L23-Q38": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "explain": "程式計算 sum((y_true - y_pred) ** 2) / len(y_true)，即誤差平方和除以樣本數，正是均方誤差 MSE。若取絕對值後平均為 MAE；RMSE 需再開根號，程式中沒有開根號，因此不是 RMSE。"
+ },
+ "114-2-L23-Q47": {
+  "blind": "B",
+  "confidence": "high",
+  "key": "B",
+  "verdict": "agree",
+  "note": "四段程式皆未匯入或載入 digits（缺 load_digits），屬題目設計上的共同省略，不影響答案判斷。",
+  "explain": "digits 是 10 類的多類別資料，程式碼 A（StratifiedKFold 搭配 accuracy）與 C（cv=5，分類器預設即為分層 5 折）都能正確輸出準確率。B、D 使用 scoring=\"f1\"，預設為二元 F1，用於多類別時會出錯，各折分數為 nan，且 F1 也不是題目要求的準確率。"
+ },
+ "114-2-L23-Q50": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "note": "選項D末尾混入「《以下空白》」字樣，應移除。",
+  "explain": "由圖例可見 Training Loss 為藍色實線，Validation Loss 為紅色虛線，因此空格1 填 \"b-\"、空格2 填 \"r--\"，即 A、D。E 錯：驗證損失約在 0.45 附近持平，訓練損失則持續降到約 0.40，下降較明顯的是訓練損失。"
+ },
+ "115-1-L23-Q05": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "殘差的分散程度隨預測值增大而變大，呈喇叭狀擴散，代表誤差的變異數不固定，即異質變異（heteroscedasticity），違反變異數同質假設。殘差彼此相關通常要看殘差的序列型態或 Durbin-Watson 檢定；特徵高度相關屬共線性，無法從殘差圖判斷；常態性應以 Q-Q 圖檢查。"
+ },
+ "115-1-L23-Q12": {
+  "blind": "A",
+  "confidence": "high",
+  "key": "A",
+  "verdict": "agree",
+  "explain": "陽性只占 1%，模型即使把所有人都判為正常也有 99% 的準確率，因此 99.1% 無法顯示模型找出肺癌的能力，漏診風險被掩蓋，應搭配召回率（敏感度）、PR-AUC 等指標。Accuracy 可用於多分類，C 錯；它本來就不衡量收斂速度，也不會遺漏邊界樣本。"
+ },
+ "115-1-L23-Q27": {
+  "blind": "C",
+  "confidence": "high",
+  "key": "C",
+  "verdict": "agree",
+  "explain": "滾動窗口驗證依時間順序切分，每次以最近一段期間訓練、緊接其後的期間驗證，並隨時間向前滑動，使模型持續依最新資料評估與更新，能反映行為模式的變化。一般 K-fold、分層 K-fold 與留一法會打亂時間順序，可能用未來資料預測過去，造成資料洩漏。"
+ }
+}
