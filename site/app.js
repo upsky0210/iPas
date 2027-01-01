@@ -33,17 +33,21 @@ const volOf = id => id.match(/L\d\d/)[0];
 const byId = id => window.ipasBank?.[volOf(id)]?.find(q => q.id === id);
 
 // ---------- routes ----------
-// #home · #L1 · #L1/L11-ch01[/quiz|/results] · #L1/L11-final · #L1/L11-exam-115-4 · #mistakes[/quiz|/results]
+// #home · #terms[/term-001[/quiz|/results]] · #L1 · #L1/L11-ch01[/quiz|/results] · #L1/L11-final · #L1/L11-exam-115-4 · #mistakes[/quiz|/results]
 function route() {
   const [first, id = '', screen = ''] = location.hash.slice(1).split('/');
   if (first === 'plan') return { special: 'plan', id: '' };
   if (typeof Account !== 'undefined' && (first === 'account' || first === 'history')) return { special: first, id };
   if (first === 'mistakes') return { world: null, special: 'mistakes', id: '', screen: id };
-  return { world: worlds[first] ? first : null, special: null, id, screen };
+  return { world: worlds[first] || first === 'terms' ? first : null, special: null, id, screen };
 }
 const path = (...parts) => '#' + parts.filter(Boolean).join('/');
 const worldOfBook = vol => Object.keys(worlds).find(w => worlds[w].books.includes(vol));
 const parseLevel = id => {
+  if (id?.startsWith('term-')) {
+    const term = termOf(id.slice(5));
+    return term ? { kind: 'term', term, id } : null;
+  }
   const m = id.match(/^(L\d\d)-(ch\d\d|N\d\d|final|exam-(\d{3}-\d))$/);
   if (!m || !books[m[1]]) return null;
   const book = books[m[1]];
@@ -54,7 +58,7 @@ const parseLevel = id => {
 };
 
 const record = id => read(id + ':result', null);
-const roundSize = level => level.kind === 'chapter' ? Math.min(ROUND, level.chapter.total) : level.kind === 'final' ? FINAL_ROUND : 50;
+const roundSize = level => level.kind === 'term' ? Math.min(ROUND, level.term.picks.length) : level.kind === 'chapter' ? Math.min(ROUND, level.chapter.total) : level.kind === 'final' ? FINAL_ROUND : 50;
 const passMark = n => Math.ceil(n * 5 / 7);
 const mastered = level => { const r = record(level.id); return r && r.best >= passMark(r.total); };
 const chapterLevels = book => book.chapters.map(c => parseLevel(c.id));
@@ -108,6 +112,7 @@ function home() {
       </div>
       <div class="hero-art"><img src="assets/puss.svg" alt="羊毛氈風格的鞋貓劍客，戴羽毛帽、披紅圍巾，一手舉木劍、一手拿著寫有 AI 的卷軸" width="420" height="500"></div>
     </section>
+    <a class="term-banner panel" href="#terms"><span aria-hidden="true">📖</span><span><strong>名詞小教室</strong><small>初級 132 個名詞：白話解釋、例子、易混淆比較，看完馬上練題</small></span><i aria-hidden="true">→</i></a>
     <section class="selection" id="worlds" aria-labelledby="worlds-title">
       <div class="section-heading"><h2 id="worlds-title" tabindex="-1">選擇鑑定級別</h2>
         <p>共 ${Object.values(books).reduce((n, b) => n + b.total, 0)} 題</p></div>
@@ -150,7 +155,7 @@ function map(key) {
           </nav>
         </div>
       </section>
-      ${key === 'L1' ? '<a class="secondary planner-link" href="#plan">116 考程、考綱對照與讀書計畫 →</a>' : ''}
+      ${key === 'L1' ? '<a class="secondary planner-link" href="#plan">116 考程、考綱對照與讀書計畫 →</a> <a class="secondary planner-link" href="#terms">📖 名詞小教室 →</a>' : ''}
       <details class="guide panel">
         <summary>修練指南</summary>
         <p>每一章是一關，每次從該章題庫隨機抽 7 題（題庫不足 7 題時全部作答），一輪答對 5／7 以上即精熟。一科的所有章節都精熟就能拿到徽章；所有章節都完成後，會開放該科的「總複習」。「歷屆試卷」可以隨時挑戰，依正式考試的題數與時間計時（初級每科 75 分鐘、中級每科 90 分鐘，每科 70 分及格）。未登入時，紀錄只存在此裝置的瀏覽器。新增關卡後，已取得的徽章及已開放的總複習會保留。</p>
@@ -195,6 +200,7 @@ function zone(key, b, i) {
 const chapterTitle = c => c.new116 ? `${c.code}　${esc(c.title)}` : `第 ${c.number} 章　${esc(c.title)}`;
 function levelTitle(level) {
   if (level.kind === 'chapter') return chapterTitle(level.chapter);
+  if (level.kind === 'term') return `名詞・${esc(level.term.name)}`;
   if (level.kind === 'final') return `${level.book.title}總複習`;
   return `${level.exam.replace('-', ' 年第 ')} 次公告試題・${level.book.id === 'L12' ? '生成式 AI 應用與規劃' : level.book.title}`;
 }
@@ -232,6 +238,7 @@ function drawRound(level, bank) {
   if (level.kind === 'exam') {
     return bank.filter(q => q.src === 'official' && q.exam === level.exam).sort((a, b) => a.n - b.n).map(q => q.id);
   }
+  if (level.kind === 'term') return shuffle(level.term.picks).slice(0, roundSize(level));
   const priority = level.kind === 'final' ? flags() : {};
   const first = shuffle(bank.filter(q => priority[q.id])).slice(0, roundSize(level));
   const pool = level.kind === 'chapter' ? bank.filter(q => q.ch === level.id) : bank.filter(q => !priority[q.id]);
@@ -326,7 +333,7 @@ function quiz(key, level, bank) {
   const removed = draft.removed[draft.index] ?? -1;
   return `
     <article class="inner narrow" data-world="${key}">
-      ${back(path(key, level.id), '關卡首頁')}
+      ${back(path(key, level.id), level.kind === 'term' ? '名詞小教室' : '關卡首頁')}
       <section class="panel quiz">
         <span class="pill">${levelTitle(level)}</span>
         <div class="question-top"><span>第 ${draft.index + 1} / ${total} 題</span>
@@ -376,9 +383,10 @@ function results(key, level) {
   const review = reviewList(r);
   const score = exam ? r.score * 2 : r.score;
   const passed = exam ? score >= 70 : r.score >= passMark(r.total);
+  const term = level.term, home = term ? path(key, level.id) : path(key);
   return `
     <article class="inner narrow" data-world="${key}">
-      ${back(path(key), worlds[key].title)}
+      ${back(home, term ? '名詞小教室' : worlds[key].title)}
       <section class="panel results">
         <span class="pill">${levelTitle(level)}</span>
         <img class="result-art" src="assets/puss.svg" alt="" width="140" height="167">
@@ -386,8 +394,9 @@ function results(key, level) {
         <p class="score">${exam ? `${score} 分` : `${r.score} / ${r.total}`}</p>
         <p class="muted">${exam ? `${r.timedOut ? '時間到，已自動交卷。' : ''}答對 ${r.score} / 50 題，用時 ${formatTime(r.seconds || 0)}，最佳 ${r.best * 2} 分。${passed ? '' : '70 分及格，再練一下就到了！'}` : `本次答對 ${r.score} 題，最佳 ${r.best} 題。${passed ? '' : `答對 ${passMark(r.total)} 題以上就能精熟。`}`}答錯的題目已收進錯題本。</p>
         <div class="actions">
-          <a class="button" href="${path(key)}">回到地圖 →</a>
+          <a class="button" href="${home}">${term ? '回到這個名詞' : '回到地圖'} →</a>
           <a class="secondary" href="${path(key, level.id, 'quiz')}" data-action="again">再次挑戰</a>
+          ${term ? knownButton(term, knownTerms().has(term.id)) : ''}
         </div>
         ${review ? `<section class="review"><h2>檢討答錯的題目</h2>${review}</section>` : '<p class="notice">全部答對，太厲害了喵！</p>'}
       </section>
@@ -503,6 +512,20 @@ async function render(focus = null) {
       await Promise.all([...volumes].map(loadBook));
       if (version !== renderVersion || hash !== location.hash) return;
       main.innerHTML = screen === 'quiz' ? mistakeQuiz() : mistakesPage();
+    } else if (world === 'terms') {
+      await loadGlossary();
+      const level = parseLevel(id);
+      if (level && screen && Store.rivals(level.id).length && screen !== 'results') {
+        main.innerHTML = Account.rivalPage(level.id, path('terms', level.id));
+      } else if (level && (screen === 'quiz' || screen === 'results')) {
+        const bank = (await Promise.all([...new Set(level.term.picks.map(volOf))].map(loadBook))).flat();
+        if (version !== renderVersion || hash !== location.hash) return;
+        main.innerHTML = (screen === 'quiz' ? quiz(world, level, bank) : results(world, level)) ?? termsPage();
+      } else {
+        if (version !== renderVersion || hash !== location.hash) return;
+        if (level && focus === 'route') openTerm(id);
+        main.innerHTML = termsPage();
+      }
     } else if (!world) {
       main.innerHTML = home();
       showOfflineStatus();
@@ -527,7 +550,7 @@ async function render(focus = null) {
   }
   startTimer();
   if (focus === 'route') {
-    const target = id && id.startsWith('zone-') ? document.getElementById(id) : null;
+    const target = id && (id.startsWith('zone-') || (id.startsWith('term-') && !screen)) ? document.getElementById(id) : null;
     if (target) {
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'start' });
@@ -586,6 +609,7 @@ main.addEventListener('click', event => {
   if (!target) return;
   const action = target.dataset.action;
   if (action === 'coach') return copyCoach(target);
+  if (action === 'term-filter' || action === 'term-known') return termAction(target);
   if (Store.stale === 'ended') return render('route');   // 這輪已在另一台裝置交卷或重抽
   if (action === 'flag' || action === 'learned') {
     const id = target.dataset.id;

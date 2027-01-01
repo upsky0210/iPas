@@ -293,6 +293,24 @@ const tests = {
     g.login(); g.S.importItems(g.S.guestId(), items); g.sync();
     assert.equal([...s.docs.keys()].filter(p => p.startsWith('attempts/')).length, 1); assert.equal(g.S.read('L11-ch01:result').best, 6);
   },
+  '名詞標記：兩台各標各的會合併，訪客標記可匯入，練習一輪'() {
+    const s = cloud(), a = device(s), b = device(s);
+    a.S.term('005', true); a.S.term('007', true); a.S.term('007', false);
+    assert.deepEqual(plain(a.S.read('terms', [])), ['005']);
+    const { items } = C.guestItems(plain(a.S.guestData()));
+    assert.equal(C.summary(items).terms, 1);
+    a.login(); b.login();
+    assert.deepEqual(plain(a.S.read('terms', [])), [], '匯入前不混入訪客標記');
+    a.S.importItems(a.S.guestId(), items); a.sync(); b.pull();
+    a.S.term('010', true); b.S.term('001', true); b.S.term('005', false);
+    a.flush(); b.flush(); a.pull(); b.pull();
+    assert.deepEqual(plain(a.S.read('terms', [])), ['001', '010']);
+    assert.deepEqual(plain(b.S.read('terms', [])), ['001', '010']);
+    assert.deepEqual(C.cleanDoc('settings/terms', { known: ['002', '<b>', '002', 3, '001'] }).known, ['001', '002']);
+    a.S.start('term-081', { picks: picks(7), index: 0, answers: [], removed: [] });
+    a.finish('term-081', R0(7)); a.sync(); b.pull();
+    assert.equal(b.S.read('term-081:result').total, 7);
+  },
   '壞資料與讀書計畫'() {
     assert.equal(C.cleanDoc('levels/L11-ch01', { picks: ['<img src=x>'], score: 1 }), null);
     assert.equal(C.cleanDoc('levels/<b>', { picks: picks(1), score: 1 }), null);

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 site = Path(__file__).resolve().parents[1] / 'site'
-files = ['index.html', 'style.css', 'app.js', 'plan.js', 'sync-core.js', 'store.js',
+files = ['index.html', 'style.css', 'app.js', 'glossary.js', 'plan.js', 'sync-core.js', 'store.js',
          'firebase-config.js', 'cloud.js', 'account.js', 'worlds.js', 'manifest.webmanifest']
 for folder in ['assets', 'data', 'vendor']:
     files.extend(sorted(p.relative_to(site).as_posix() for p in (site / folder).rglob('*')

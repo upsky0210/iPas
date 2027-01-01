@@ -19,6 +19,7 @@ const vm = require('node:vm');
     crypto: require('node:crypto').webcrypto,
     window: {addEventListener() {}, scrollTo() {}},
     document: {
+      addEventListener() {},
       getElementById(id) {
         return id === 'main' ? main : id === 'timer' ? (main.innerHTML.includes('id="timer"') ? timer : null) : {};
       },
@@ -35,7 +36,7 @@ const vm = require('node:vm');
     Date: class extends Date { static now() { return time; } },
     confirm: () => true,
   });
-  for (const file of ['worlds.js', 'sync-core.js', 'store.js', 'data/L11.js', 'data/L12.js', 'data/L21.js', 'plan.js', 'data/L22.js', 'data/L23.js', 'app.js']) {
+  for (const file of ['worlds.js', 'sync-core.js', 'store.js', 'data/L11.js', 'data/L12.js', 'data/L21.js', 'plan.js', 'data/L22.js', 'data/L23.js', 'data/glossary.js', 'glossary.js', 'app.js']) {
     vm.runInContext(fs.readFileSync('site/' + file, 'utf8'), ctx, {filename: file});
   }
   const run = source => vm.runInContext(source, ctx);
@@ -115,5 +116,40 @@ const vm = require('node:vm');
   click({choice: '0'});
   assert.equal(read('L23-exam-115-2:result').answers.length, 0);
   assert.equal(read('L23-exam-115-2:result').timedOut, true);
+
+  // 名詞小教室：先顯示 ★★★、標記懂了、練相關題目、答錯進錯題本
+  location.hash = '#terms';
+  await run('render()');
+  const cards = () => main.innerHTML.match(/class="term" id="term-\d{3}"/g)?.length ?? 0;
+  assert.equal(cards(), run('allTerms().filter(t => t.star === 3).length'));
+  run("termView.star = 'all'");
+  await run('render()');
+  assert.equal(cards(), 132);
+  const rag = run("allTerms().find(t => t.en === 'RAG').id");
+  run(`Store.term('${rag}', true)`);
+  assert.deepEqual(read('terms'), [rag]);
+  run("termView.star = 'todo'");
+  await run('render()');
+  assert.equal(cards(), 131);
+  run(`openTerm('term-${rag}')`);
+  assert.equal(run('termView.star'), 3);
+  for (const t of run('allTerms()')) assert.equal(run(`drawRound(parseLevel('term-${t.id}'), []).length`), Math.min(7, t.picks.length));
+  location.hash = `#terms/term-${rag}/quiz`;
+  await run('render()');
+  const practice = read(`term-${rag}:draft`);
+  assert.equal(practice.picks.length, 7);
+  practice.picks.forEach((id, i) => {
+    const right = run(`byId(${JSON.stringify(id)}).answer`);
+    click({choice: String(i === 0 ? (right + 1) % 4 : right)});
+    click({action: 'next'});
+  });
+  assert.equal(read(`term-${rag}:result`).score, 6);
+  assert.equal(read('mistakes')[practice.picks[0]], 1);
+  assert.equal(location.hash, `#terms/term-${rag}/results`);
+  await run('render()');
+  assert.match(main.innerHTML, /回到這個名詞/);
+  run(`Store.term('${rag}', false)`);
+  assert.deepEqual(read('terms'), []);
+  console.log('Passed: glossary filters, learned marks, practice rounds.');
   console.log('Passed: immediate wrong-answer logging, no double count, review, 50 questions, results, timeout, late-click rejection.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

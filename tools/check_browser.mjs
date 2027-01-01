@@ -241,6 +241,50 @@ const scenarios = {
     await until('兩分頁都上傳', async () => (await cloudList(uid, 'attempts')).filter(r => /^L2/.test(r.levelId) && r.logged[0]).length === 2);
     return [a, b];
   },
+  async '名詞小教室：篩選、搜尋、標記與練題同步、離線、版面'() {
+    const pc = await device({ viewport: { width: 1280, height: 900 } }), p = pc.page, email = 'terms@gmail.com', uid = await owner(pc, email);
+    const phone = await device(); await signIn(phone, email, { existing: true });
+    await go(p, '#terms'); await p.waitForSelector('.term');
+    assert.equal(await p.locator('.term').count(), 29, '先顯示 ★★★');
+    await shot(p, 'terms-1280');
+    await p.click('[data-star="all"]'); assert.equal(await p.locator('.term').count(), 132);
+    await p.locator('#term-search').pressSequentially('召回');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'term-search');
+    const recall = p.locator('.term', { has: p.locator('h3', { hasText: '召回率' }) });
+    await recall.locator('[data-action="term-known"]').click();
+    assert.equal(await recall.locator('[data-action="term-known"]').getAttribute('aria-pressed'), 'true');
+    assert.match(await p.innerText('#term-progress'), /已懂 1 \/ 132/);
+    await until('標記上傳', async () => (await cloudList(uid, 'settings')).some(d => d.id === 'terms' && d.known.length === 1));
+    await new Promise(r => setTimeout(r, 600));
+    assert(!(await p.innerText('body')).includes('其他裝置有新的紀錄'), '自己的標記不該跳提示');
+    await go(phone.page, '#terms'); await phone.page.click('[data-star="all"]');
+    await phone.page.click('.term [data-action="term-known"][aria-pressed="false"]'); await until('手機的標記出現在電腦畫面', async () => /已懂 2 \/ 132/.test(await p.innerText('#term-progress')));
+    await phone.page.click('.term [data-action="term-known"][aria-pressed="true"]'); await until('取消也會出現', async () => /已懂 1 \/ 132/.test(await p.innerText('#term-progress')));
+    await until('手機收到標記', () => phone.page.evaluate(() => Store.read('terms', []).length === 1));
+    await p.locator('.term-mix a', { hasText: 'MSE' }).or(recall.locator('.term-mix a')).first().click();
+    await p.waitForFunction(() => document.activeElement?.classList.contains('term'));
+    const id = await recall.getAttribute('id').catch(() => null) || await p.evaluate(() => 'term-' + allTerms().find(t => t.name === '召回率').id);
+    await openQuiz(p, `#terms/${id}/quiz`); await answer(p, false); await next(p); await answer(p);
+    await until('練習上傳', async () => (await cloudList(uid, 'attempts')).some(r => r.levelId === id && r.logged[1]));
+    const q = phone.page; await openQuiz(q, `#terms/${id}/quiz`);
+    assert.deepEqual(await draft(q, id).then(d => d.answers), await draft(p, id).then(d => d.answers), '手機接續同一輪');
+    await next(q);
+    for (;;) { await answer(q); const last = await q.evaluate(l => { const d = Store.read(l + ':draft', null); return d.index === d.picks.length - 1; }, id); await next(q); if (last) break; await q.waitForSelector('[data-choice]:enabled'); }
+    await q.waitForSelector('.results'); await shot(q, 'terms-results');
+    await until('結果同步', async () => (await cloudList(uid, 'levels')).some(r => r.id === id));
+    await until('錯題同步', () => p.evaluate(() => Object.keys(Store.read('mistakes', {})).length === 1));
+    await go(q, '#history'); await q.getByText('名詞・召回率').waitFor();
+    await go(q, '#terms'); await q.waitForSelector('.term'); await shot(q, 'terms-390');
+    for (const width of [320, 390, 768, 1280]) {
+      await q.setViewportSize({ width, height: 740 });
+      assert(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `名詞頁寬度 ${width} 超出畫面`);
+    }
+    await q.evaluate(() => navigator.serviceWorker.ready);
+    await phone.context.setOffline(true); await q.reload();
+    await q.waitForSelector('.term');
+    assert(await q.evaluate(() => Store.read('terms', []).length === 1), '離線重開仍看得到標記');
+    return [pc, phone];
+  },
   async '訪客：未設定、模組被擋、關閉登入視窗、版面'() {
     const plainSite = await device({}, off.url), p0 = plainSite.page;
     await openQuiz(p0, '#L1/L11-ch01/quiz'); await answer(p0, false);

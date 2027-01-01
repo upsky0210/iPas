@@ -12,7 +12,7 @@ service cloud.firestore {
         && request.auth.token.firebase.sign_in_provider == 'google.com'
         && get(/databases/$(database)/documents/ipasOwners/$(uid)).data.enabled == true;
     }
-    function levelId(x) { return x is string && x.size() <= 20 && x.matches('^(L[0-9][0-9]-(ch[0-9][0-9]|N[0-9][0-9]|final|exam-[0-9]{3}-[0-9])|mistakes)$'); }
+    function levelId(x) { return x is string && x.size() <= 20 && x.matches('^(L[0-9][0-9]-(ch[0-9][0-9]|N[0-9][0-9]|final|exam-[0-9]{3}-[0-9])|term-[0-9]{3}|mistakes)$'); }
     function questionId(x) { return x.size() <= 32 && x.matches('^[A-Z0-9][A-Z0-9.-]*L[0-9][0-9][A-Z0-9.-]*$'); }
     function stableId(x) { return x.matches('^[A-Za-z0-9_-]{6,80}$'); }
     function between(x, low, high) { return x is int && x >= low && x <= high; }
@@ -104,6 +104,16 @@ service cloud.firestore {
             && d.scope in ['both', 'L11', 'L12'] && when(d.at);
         }
         allow create, update: if owner(uid) && goodPlan(request.resource.data);
+      }
+      match /settings/terms {
+        function goodTerms(d) {
+          return d.keys().hasOnly(['known', 'version', 'updatedAt'])
+            && step(d) && d.known is list && d.known.size() <= 400
+            && d.known.join(',').size() <= 1600
+            && d.known.join(',').matches('^([0-9]{3}(,[0-9]{3})*)?$')
+            && d.known.toSet().size() == d.known.size();
+        }
+        allow create, update: if owner(uid) && goodTerms(request.resource.data);
       }
       match /settings/legacy {
         function earned(x) { return x.keys().hasOnly(['done', 'badge']) && x.done is bool && x.badge is bool; }

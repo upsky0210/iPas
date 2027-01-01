@@ -281,3 +281,37 @@ progress { box-shadow: inset 0 2px 4px rgba(150, 92, 45, .2); }
 .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .file:focus-within { outline: 3px solid var(--teal); outline-offset: 3px; }
 .plan-fields input { display: block; width: 100%; padding: 10px; margin-top: 6px; font: inherit; background: white; color: var(--ink); border: 2px solid var(--line); border-radius: 14px; }
+
+/* ---------- 名詞小教室 ---------- */
+.term-banner { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 18px 24px; text-decoration: none; font-size: 18px; }
+.term-banner span:first-child { font-size: 30px; }
+.term-banner span + span { flex: 1; }
+.term-banner small { display: block; color: var(--muted); font-size: 14px; }
+.term-banner i { font-style: normal; font-weight: 900; }
+.term-banner:hover strong { color: var(--teal-deep); }
+.term-tools { display: grid; gap: 14px; margin-top: 16px; }
+.term-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.term-tabs .secondary { min-height: 44px; padding: 8px 16px; }
+.term-tabs [aria-pressed="true"] { background-color: #ffe499; }
+.term-tools label { font-weight: bold; }
+.term-tools input { display: block; width: 100%; padding: 10px 14px; margin-top: 6px; font: inherit; font-size: 16px; background: white; color: var(--ink); border: 2px solid var(--line); border-radius: 14px; }
+#term-list { margin-top: 20px; }
+.term-group { margin-top: 22px; }
+.term-group h2 { font-size: 1.35rem; margin-bottom: 12px; }
+.term-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.term { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border-radius: var(--round); background: var(--felt-tex), var(--card); box-shadow: var(--clay); scroll-margin-top: 18px; overflow-wrap: anywhere; }
+.term:focus { outline: 3px solid var(--gold); outline-offset: 3px; }
+.term header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.term h3 { font-size: 1.2rem; }
+.term .tag { font-size: 13px; font-weight: 800; }
+.term-en { color: var(--muted); font-size: 14px; }
+.term-plain { font-weight: 700; }
+.term-example strong, .term-mix > strong { display: block; font-size: 13px; color: var(--teal-deep); }
+.term-example { padding: 10px 14px; border-radius: 16px; background: #fdf1df; }
+.term-mix ul { list-style: none; margin: 0; padding: 0; }
+.term-mix li { display: grid; gap: 2px; padding: 8px 0; border-top: 1.5px dashed var(--line); font-size: 15px; }
+.term-mix li:first-child { border-top: 0; padding-top: 2px; }
+.term-mix a { font-weight: 800; color: var(--teal-deep); }
+.term .actions { margin-top: auto; padding-top: 6px; }
+.term .unsure { margin: 0; }
+.term-last { font-weight: 800; color: var(--teal-deep); }

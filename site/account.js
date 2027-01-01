@@ -12,11 +12,12 @@ const Account = (() => {
   const signedIn = () => Store.mode === 'user';
   const titleOf = levelId => {
     if (levelId === 'mistakes') return '錯題練習';
+    if (levelId.startsWith('term-')) { const t = termOf(levelId.slice(5)); return t ? `名詞・${esc(t.name)}` : '名詞練習'; }
     const level = parseLevel(levelId);
     return level ? `${level.book.short}・${levelTitle(level)}` : esc(levelId) + '（已下架關卡）';
   };
   const scoreOf = a => a.score === null || a.score === undefined ? '' : a.levelId.includes('-exam-') ? `${a.score * 2} 分` : `${a.score} / ${a.total}`;
-  const count = s => `成績 ${s.results} 筆、進行中 ${s.drafts} 輪、錯題 ${s.mistakes} 題、待複習 ${s.unsure} 題${s.badges ? '、舊徽章與已開放的總複習' : ''}`;
+  const count = s => `成績 ${s.results} 筆、進行中 ${s.drafts} 輪、錯題 ${s.mistakes} 題、待複習 ${s.unsure} 題${s.terms ? `、已懂名詞 ${s.terms} 個` : ''}${s.badges ? '、舊徽章與已開放的總複習' : ''}`;
   const mine = () => ({ results: Store.account ? [...Store.account.view.keys()].filter(p => p.startsWith('levels/')).length : 0,
     mistakes: Object.keys(Store.read('mistakes', {})).length, unsure: Object.keys(Store.read('unsure', {})).length });
 
@@ -154,6 +155,7 @@ const Account = (() => {
     list.items = [...byId.values()].sort((a, b) => b.doneAt - a.doneAt);
   }
   async function historyPage(id) {
+    await loadGlossary().catch(() => {});                              // 名詞練習的標題；載不到就只顯示「名詞練習」
     if (id) return detailPage(id);
     await loadMore(true);
     return historyList();
@@ -162,7 +164,7 @@ const Account = (() => {
     const shown = list.items.filter(match);
     const option = (v, t) => `<option value="${v}" ${filter.vol === v ? 'selected' : ''}>${t}</option>`;
     return `<article class="inner narrow">${back('#account', '我的紀錄')}<section class="panel mission-panel"><span class="pill">${signedIn() ? '帳號紀錄' : '訪客紀錄'}</span><h1>作答歷史</h1>
-      <div class="plan-fields" data-history-filter><label>科目<select name="vol">${option('', '全部')}${Object.values(books).map(b => option(b.id, `${b.short}・${b.title}`)).join('')}${option('mistakes', '錯題練習')}</select></label>
+      <div class="plan-fields" data-history-filter><label>科目<select name="vol">${option('', '全部')}${Object.values(books).map(b => option(b.id, `${b.short}・${b.title}`)).join('')}${option('term-', '名詞練習')}${option('mistakes', '錯題練習')}</select></label>
         <label>從<input type="date" name="from" value="${filter.from}"></label><label>到<input type="date" name="to" value="${filter.to}"></label></div>
       ${list.error ? `<p class="notice">${list.error}</p>` : ''}
       ${shown.length ? shown.map(a => `<a class="mission-link" href="#history/${esc(a.attemptId)}"><span><strong>${titleOf(a.levelId)}</strong><small>${clock(a.doneAt) || '較早的紀錄'}${a.status === 'copy' ? '・未採用的版本' : a.timedOut ? '・時間到自動交卷' : ''}</small></span><span class="state">${scoreOf(a) || '→'}</span></a>`).join('') : '<p class="notice">這個範圍沒有紀錄。</p>'}
@@ -297,9 +299,10 @@ const Account = (() => {
       if (what === 'remote' && signedIn()) {
         clearTimeout(renderTimer);
         renderTimer = setTimeout(() => {
-          const quiz = /\/quiz$/.test(location.hash), { special } = route();
+          const quiz = /\/quiz$/.test(location.hash), { special, world } = route();
           if (quiz || !signedIn()) return;
-          if (!special || special === 'account') render(); else { remoteNews = true; drawBar(); }   // 展開中的檢討不打斷
+          if (world === 'terms') refreshTerms();                                                       // 搜尋和閱讀位置不動，只更新標記
+          else if (!special || special === 'account') render(); else { remoteNews = true; drawBar(); }   // 展開中的檢討不打斷
         }, 250);
       }
     }

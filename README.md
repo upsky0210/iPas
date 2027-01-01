@@ -37,6 +37,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 - 歷屆試卷每份 50 題，初級 75 分鐘、中級 90 分鐘，單科 70 分及格。時間到自動交卷，交卷後檢討。
 - 闖關答錯時立即記錄，歷屆試卷在交卷時記錄。在錯題練習中答對就移出。
 
+- `#terms` 名詞小教室收錄初級 132 個名詞：白話解釋、例子、易混淆比較和相關題目，先顯示 ★★★（20 題以上提到）。「懂了」標記與練題紀錄登入後會同步。
 - 不確定的題目可標為待複習，總複習優先抽取。原本已得的徽章與開放的總複習會保留。歷屆試卷的標記在交卷後生效。
 - 在錯題本或結算檢討展開題目可複製 AI 教練提示詞。含圖題需另附截圖。網站不向 AI 傳送資料。
 - `#plan` 提供 116 初級考程、新舊主題對照與每週練習安排。以選定科目的全部題數估算，設定存在本機，登入後會同步。
@@ -57,6 +58,7 @@ python -I -X utf8 tools/check_official.py  # 答案與全文比對
 python -I -X utf8 tools/parse_guides.py    # 學習指引 → build/guide_parsed.json
 python -I -X utf8 tools/build_bank.py      # 合併四種來源 → build/bank.json（圖片轉 WebP）
 python -I -X utf8 tools/export_site.py     # → site/worlds.js、site/data/*.js
+node tools/build_glossary.js              # 名詞小教室：tools/glossary.js ＋ 初級題庫 → site/data/glossary.js
 python -I -X utf8 tools/offline.py        # 每次修改 site 後、提交前更新離線清單
 node tools/check_site.js
 node tools/check_flows.js
