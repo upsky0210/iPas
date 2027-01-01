@@ -4,7 +4,7 @@
 
 ## 站主要在 Console 做的事
 
-目前的專案是 `ipas-practice-e7f50`（Spark 免費方案，Firestore 在 asia-east1）。2027-01-01 已完成第 1–4 步，剩第 5、6 步。登入不限學校網域，能不能同步只看 `ipasOwners`。
+目前的專案是 `ipas-practice-e7f50`（Spark 免費方案，Firestore 在 asia-east1）。2027-01-01 已完成全部 6 步（第 5 步用本機網站登入）。登入不限學校網域，能不能同步只看 `ipasOwners`。
 
 1. 在 [Firebase Console](https://console.firebase.google.com/) 建立 **iPas 專用**專案，不要用練功王國或 3D 校園的專案。免費方案即可，Google Analytics 可關閉。
 2. 新增「網頁應用程式」，不必勾選 Hosting。把 `apiKey`、`authDomain`、`projectId`、`appId` 填進 `site/firebase-config.js`（檔案內有範例）。這四項是公開設定。Service Account、私鑰、OAuth client secret 不可放進專案。
@@ -61,6 +61,6 @@ pwsh tools/test_cloud.ps1
 | 規則：未登入、未授權、停用、跨 UID、未驗證信箱、非 Google 登入、偽造授權、非法資料 | 通過（95 項） |
 | 合併：去重、衝突、清空、匯入、時鐘、帳號切換 | 通過（18 項） |
 | 瀏覽器：授權與匯入、換機續答、離線重開補傳、共用電腦登出、試卷倒數與同時逾時、兩分頁、模組被擋、320–1280 px 版面 | 通過（6 組情境；手機為模擬視窗） |
-| 正式 Firebase 專案、真實 Google 帳號 | 專案已設定、規則已發布；**登入與同步未測** |
+| 正式 Firebase 專案、真實 Google 帳號 | 本機網站＋內建瀏覽器：登入、未授權擋下、授權後同步、作答寫入、重新載入接回，通過。**兩台實體裝置之間未測** |
 | iPhone Safari、Android Chrome、已安裝的 PWA、Edge | **未測**，需要真機 |
 | 公開網站 | **未部署** |
