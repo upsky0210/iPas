@@ -17,7 +17,8 @@ const serve = configured => new Promise(done => {
     const file = path.join(site, name);
     if (!q.url.startsWith('/iPas/') || !file.startsWith(site) || !fs.existsSync(file)) { r.writeHead(404); r.end(); return; }
     r.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
-    r.end(configured && name === 'firebase-config.js' ? config : fs.readFileSync(file));
+    // 一律換掉正式設定，測試不能連到真的專案
+    r.end(name !== 'firebase-config.js' ? fs.readFileSync(file) : configured ? config : 'const ipasFirebase = null;');
   }).listen(0, '127.0.0.1', () => done({ server, url: `http://localhost:${server.address().port}/iPas/` }));
 });
 const on = await serve(true), off = await serve(false);
