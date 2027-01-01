@@ -1,112 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" role="img" aria-labelledby="t">
-  <title id="t">羊毛氈風格的鞋貓森林村地圖：左邊是基礎劍術道場，右邊是生成魔法工坊，小路穿過山丘與森林</title>
-  <defs>
-    <filter id="felt" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3" result="edgeNoise"/>
-      <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-      <feGaussianBlur in="shape" stdDeviation=".7" result="soft"/>
-      <feOffset in="SourceAlpha" dx="-4" dy="-6" result="off"/>
-      <feComposite in="SourceAlpha" in2="off" operator="out" result="rim"/>
-      <feDisplacementMap in="rim" in2="edgeNoise" scale="9" xChannelSelector="R" yChannelSelector="G" result="rimFuzz"/>
-      <feGaussianBlur in="rimFuzz" stdDeviation="5" result="rimBlur"/>
-      <feFlood flood-color="#1d3b22" flood-opacity=".26"/>
-      <feComposite in2="rimBlur" operator="in" result="shadeRaw"/>
-      <feComposite in="shadeRaw" in2="soft" operator="in" result="shadeIn"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".55 2.2" numOctaves="2" seed="5" result="f1"/>
-      <feTurbulence type="fractalNoise" baseFrequency="2.2 .55" numOctaves="2" seed="9" result="f2"/>
-      <feBlend in="f1" in2="f2" mode="screen" result="fibres"/>
-      <feColorMatrix in="fibres" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .97  1.6 0 0 0 -1.05" result="lightFibre"/>
-      <feColorMatrix in="fibres" type="matrix" values="0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .08  -1.5 0 0 0 .62" result="darkFibre"/>
-      <feComposite in="lightFibre" in2="soft" operator="in" result="lightIn"/>
-      <feComposite in="darkFibre" in2="soft" operator="in" result="darkIn"/>
-      <feMerge><feMergeNode in="soft"/><feMergeNode in="shadeIn"/><feMergeNode in="darkIn"/><feMergeNode in="lightIn"/></feMerge>
-    </filter>
-    <filter id="cloth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".5 1.8" numOctaves="2" seed="21" result="f1"/>
-      <feTurbulence type="fractalNoise" baseFrequency="1.8 .5" numOctaves="2" seed="22" result="f2"/>
-      <feBlend in="f1" in2="f2" mode="screen" result="fibres"/>
-      <feColorMatrix in="fibres" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.4 0 0 0 -.98" result="light"/>
-      <feColorMatrix in="fibres" type="matrix" values="0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .08  -1.3 0 0 0 .5" result="dark"/>
-      <feComposite in="light" in2="SourceGraphic" operator="in" result="lightIn"/>
-      <feComposite in="dark" in2="SourceGraphic" operator="in" result="darkIn"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="darkIn"/><feMergeNode in="lightIn"/></feMerge>
-    </filter>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#bfe6f2"/>
-      <stop offset="1" stop-color="#fff2d6"/>
-    </linearGradient>
-    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d98c"/><stop offset="1" stop-color="#7cbf6a"/></linearGradient>
-    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcd7a"/><stop offset="1" stop-color="#5ea65a"/></linearGradient>
-    <linearGradient id="hill3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3e59a"/><stop offset="1" stop-color="#94c978"/></linearGradient>
-    <radialGradient id="tree" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#7fcf7c"/><stop offset="1" stop-color="#3f8f4f"/></radialGradient>
-    <radialGradient id="roof" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f07a5f"/><stop offset="1" stop-color="#b8453a"/></radialGradient>
-    <radialGradient id="roof2" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#9d86d8"/><stop offset="1" stop-color="#5f4aa6"/></radialGradient>
-    <radialGradient id="wall" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#ead2ae"/></radialGradient>
-  </defs>
-
-  <rect width="1120" height="720" fill="url(#sky)" filter="url(#cloth)"/>
-  <circle cx="1030" cy="96" r="52" fill="#ffd86b" filter="url(#felt)"/>
-  <g fill="#ffffff" filter="url(#felt)" opacity=".95">
-    <path d="M120 120 a34 34 0 0 1 64 -10 a28 28 0 0 1 44 22 a22 22 0 0 1 -6 42 h-98 a26 26 0 0 1 -4 -54 z"/>
-    <path d="M620 80 a30 30 0 0 1 56 -8 a24 24 0 0 1 38 20 a20 20 0 0 1 -6 36 h-84 a22 22 0 0 1 -4 -48 z"/>
-  </g>
-
-  <g filter="url(#felt)" transform="translate(-40 0) scale(1.072 1.08)">
-    <path d="M0 330 C160 250 330 300 470 280 C640 254 760 220 900 250 C1000 270 1070 250 1120 240 V720 H0 Z" fill="url(#hill3)"/>
-    <path d="M0 430 C140 380 300 410 430 400 C600 386 760 350 900 380 C1000 400 1070 380 1120 370 V720 H0 Z" fill="url(#hill1)"/>
-    <path d="M0 560 C180 520 360 560 560 540 C760 520 920 500 1120 520 V720 H0 Z" fill="url(#hill2)"/>
-  </g>
-
-  <!-- river -->
-  <path d="M760 720 C720 640 820 600 790 540 C770 500 840 470 880 420" fill="none" stroke="#8fd3e8" stroke-width="40" stroke-linecap="round" filter="url(#felt)"/>
-
-  <!-- path between the two stations -->
-  <path d="M120 690 C220 620 200 560 280 520 C380 470 520 520 600 470 C680 420 700 370 790 330" fill="none" stroke="#f3dcae" stroke-width="30" stroke-linecap="round" stroke-dasharray="1 0" filter="url(#felt)"/>
-  <path d="M120 690 C220 620 200 560 280 520 C380 470 520 520 600 470 C680 420 700 370 790 330" fill="none" stroke="#e3c38a" stroke-width="4" stroke-dasharray="14 18" stroke-linecap="round"/>
-
-  <!-- trees -->
-  <g filter="url(#felt)">
-    <g><rect x="62" y="380" width="16" height="44" rx="6" fill="#8a5a33"/><circle cx="70" cy="364" r="40" fill="url(#tree)"/></g>
-    <g><rect x="452" y="330" width="16" height="44" rx="6" fill="#8a5a33"/><circle cx="460" cy="314" r="36" fill="url(#tree)"/></g>
-    <g><rect x="512" y="350" width="14" height="40" rx="6" fill="#8a5a33"/><circle cx="519" cy="338" r="30" fill="url(#tree)"/></g>
-    <g><rect x="972" y="300" width="16" height="46" rx="6" fill="#8a5a33"/><circle cx="980" cy="284" r="40" fill="url(#tree)"/></g>
-    <g><rect x="1042" y="330" width="14" height="40" rx="6" fill="#8a5a33"/><circle cx="1049" cy="318" r="30" fill="url(#tree)"/></g>
-    <g><rect x="404" y="600" width="16" height="44" rx="6" fill="#8a5a33"/><circle cx="412" cy="586" r="40" fill="url(#tree)"/></g>
-    <g><rect x="940" y="590" width="16" height="44" rx="6" fill="#8a5a33"/><circle cx="948" cy="574" r="42" fill="url(#tree)"/></g>
-  </g>
-
-  <!-- 基礎劍術道場 (left station) -->
-  <g filter="url(#felt)">
-    <rect x="160" y="440" width="200" height="110" rx="16" fill="url(#wall)"/>
-    <path d="M130 452 L260 372 L390 452 Q392 466 376 466 H144 Q128 466 130 452 Z" fill="url(#roof)"/>
-    <rect x="232" y="486" width="56" height="64" rx="12" fill="#8a5a33"/>
-    <rect x="178" y="474" width="36" height="30" rx="8" fill="#a9dcef"/>
-    <rect x="306" y="474" width="36" height="30" rx="8" fill="#a9dcef"/>
-  </g>
-  <g transform="translate(260 410)" filter="url(#felt)">
-    <rect x="-36" y="-18" width="72" height="26" rx="8" fill="#f3c85c"/>
-  </g>
-  <path d="M238 412 l44 -14 M244 398 l28 18" stroke="#7a4a25" stroke-width="5" stroke-linecap="round"/>
-
-  <!-- 生成魔法工坊 (right station) -->
-  <g filter="url(#felt)">
-    <rect x="740" y="230" width="170" height="120" rx="18" fill="url(#wall)"/>
-    <path d="M720 240 Q825 110 930 240 Q932 254 916 254 H734 Q718 254 720 240 Z" fill="url(#roof2)"/>
-    <circle cx="825" cy="292" r="26" fill="#a9dcef"/>
-    <rect x="800" y="306" width="50" height="44" rx="12" fill="#5f4aa6"/>
-    <rect x="890" y="150" width="26" height="70" rx="8" fill="#e8c08a"/>
-  </g>
-  <g fill="#ffd36b" filter="url(#felt)">
-    <path d="M900 120 l7 16 16 7 -16 7 -7 16 -7 -16 -16 -7 16 -7z"/>
-    <path d="M950 170 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z"/>
-    <path d="M700 170 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z"/>
-  </g>
-
-  <!-- flowers and stones -->
-  <g filter="url(#felt)">
-    <circle cx="560" cy="610" r="12" fill="#f7a7a0"/><circle cx="590" cy="624" r="10" fill="#ffd36b"/>
-    <circle cx="640" cy="606" r="11" fill="#f7a7a0"/><circle cx="160" cy="610" r="10" fill="#ffd36b"/>
-    <ellipse cx="660" cy="470" rx="26" ry="16" fill="#c9c1b0"/>
-    <ellipse cx="350" cy="640" rx="22" ry="13" fill="#c9c1b0"/>
-  </g>
+<title id="t">鞋貓森林村地圖：左邊是基礎劍術道場，右邊是生成魔法工坊，小路穿過山丘與森林</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcf3"/><stop offset="1" stop-color="#fff3d8"/></linearGradient><linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3c4"/><stop offset="1" stop-color="#a3d3a6"/></linearGradient><linearGradient id="hill3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeb9f"/><stop offset="1" stop-color="#9ccf7c"/></linearGradient><linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aede8a"/><stop offset="1" stop-color="#78bd66"/></linearGradient><linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ace74"/><stop offset="1" stop-color="#4f9a50"/></linearGradient><linearGradient id="trunk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8713f"/><stop offset="1" stop-color="#6f4320"/></linearGradient><linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f78a6b"/><stop offset="1" stop-color="#b53f35"/></linearGradient><linearGradient id="roof2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ab94e6"/><stop offset="1" stop-color="#553f9c"/></linearGradient><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaee"/><stop offset="1" stop-color="#ecd3ab"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6f3ff"/><stop offset="1" stop-color="#86cbe8"/></linearGradient><linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8713f"/><stop offset="1" stop-color="#70431f"/></linearGradient><linearGradient id="door2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a63c4"/><stop offset="1" stop-color="#46348a"/></linearGradient><linearGradient id="chim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d3a0"/><stop offset="1" stop-color="#c9965a"/></linearGradient><linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcecf4"/></linearGradient><linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccdea"/><stop offset="1" stop-color="#a9e4f4"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset="1" stop-color="#e9ab3f"/></linearGradient>
+<radialGradient id="tree" cx="34%" cy="26%" r="85%"><stop offset="0" stop-color="#8fdc80"/><stop offset=".55" stop-color="#55ad5e"/><stop offset="1" stop-color="#2f7d47"/></radialGradient>
+<radialGradient id="sun" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#ffeb9c"/><stop offset="1" stop-color="#ffc64a"/></radialGradient>
+<radialGradient id="glow"><stop offset=".4" stop-color="#ffe9a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+<rect width="1120" height="720" fill="url(#sky)"/>
+<circle cx="1030" cy="96" r="110" fill="url(#glow)"/><circle cx="1030" cy="96" r="50" fill="url(#sun)"/>
+<g transform="translate(112 104) scale(1)"><path d="M0 60 a28 28 0 0 1 6 -55 a38 38 0 0 1 70 -12 a30 30 0 0 1 46 24 a22 22 0 0 1 -4 43 z" fill="url(#cloud)"/></g><g transform="translate(614 66) scale(0.85)"><path d="M0 60 a28 28 0 0 1 6 -55 a38 38 0 0 1 70 -12 a30 30 0 0 1 46 24 a22 22 0 0 1 -4 43 z" fill="url(#cloud)"/></g>
+<path d="M0 330 Q120 230 270 300 Q420 200 590 285 Q740 190 880 260 Q1010 200 1120 250 V720 H0Z" fill="url(#far)"/>
+<path d="M0 356 C160 270 330 324 470 302 C640 274 760 238 900 270 C1000 291 1070 270 1120 259 V720 H0Z" fill="url(#hill3)"/>
+<path d="M0 464 C140 410 300 443 430 432 C600 417 760 378 900 410 C1000 432 1070 410 1120 400 V720 H0Z" fill="url(#hill1)"/>
+<path d="M0 605 C180 562 360 605 560 583 C760 563 930 548 1120 562 V720 H0Z" fill="url(#hill2)"/>
+<path d="M882 406 C868 462 772 490 786 540 C812 604 716 640 742 720 H800 C780 650 862 610 838 540 C826 500 898 470 896 409 Q889 407 882 406Z" fill="url(#river)"/>
+<path d="M868 466 q-22 20 -46 40 M818 560 q6 26 -18 52 M772 650 q-10 20 -4 44" fill="none" stroke="#eefaff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path d="M120 690 C220 620 200 560 280 520 C380 470 520 520 600 470 C680 420 700 370 812 342" fill="none" stroke="#c99c5c" stroke-width="36" stroke-linecap="round"/><path d="M120 690 C220 620 200 560 280 520 C380 470 520 520 600 470 C680 420 700 370 812 342" fill="none" stroke="#f8e3b8" stroke-width="29" stroke-linecap="round"/><path d="M120 690 C220 620 200 560 280 520 C380 470 520 520 600 470 C680 420 700 370 812 342" fill="none" stroke="#dfb97c" stroke-width="4" stroke-dasharray="14 18" stroke-linecap="round"/>
+<g transform="translate(70 364) scale(1)"><ellipse cx="4" cy="61" rx="34" ry="7" fill="#2f6d3c" opacity=".28"/><path d="M-8 20 h16 l3 40 h-22 z" fill="url(#trunk)"/><circle r="40" fill="url(#tree)"/><path d="M-22 -14 q6 -14 20 -17 M4 14 q12 0 18 -10" fill="none" stroke="#b6eba2" stroke-width="5" stroke-linecap="round" opacity=".6"/></g><g transform="translate(519 338) scale(0.75)"><ellipse cx="4" cy="61" rx="34" ry="7" fill="#2f6d3c" opacity=".28"/><path d="M-8 20 h16 l3 40 h-22 z" fill="url(#trunk)"/><circle r="40" fill="url(#tree)"/><path d="M-22 -14 q6 -14 20 -17 M4 14 q12 0 18 -10" fill="none" stroke="#b6eba2" stroke-width="5" stroke-linecap="round" opacity=".6"/></g><g transform="translate(460 314) scale(0.9)"><ellipse cx="4" cy="61" rx="34" ry="7" fill="#2f6d3c" opacity=".28"/><path d="M-8 20 h16 l3 40 h-22 z" fill="url(#trunk)"/><circle r="40" fill="url(#tree)"/><path d="M-22 -14 q6 -14 20 -17 M4 14 q12 0 18 -10" fill="none" stroke="#b6eba2" stroke-width="5" stroke-linecap="round" opacity=".6"/></g><g transform="translate(980 284) scale(1)"><ellipse cx="4" cy="61" rx="34" ry="7" fill="#2f6d3c" opacity=".28"/><path d="M-8 20 h16 l3 40 h-22 z" fill="url(#trunk)"/><circle r="40" fill="url(#tree)"/><path d="M-22 -14 q6 -14 20 -17 M4 14 q12 0 18 -10" fill="none" stroke="#b6eba2" stroke-width="5" stroke-linecap="round" opacity=".6"/></g><g transform="translate(1049 318) scale(0.75)"><ellipse cx="4" cy="61" rx="34" ry="7" fill="#2f6d3c" opacity=".28"/><path d="M-8 20 h16 l3 40 h-22 z" fill="url(#trunk)"/><circle r="40" fill="url(#tree)"/><path d="M-22 -14 q6 -14 20 -17 M4 14 q12 0 18 -10" fill="none" stroke="#b6eba2" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>
+<ellipse cx="262" cy="552" rx="122" ry="11" fill="#2f6d3c" opacity=".25"/>
+<rect x="160" y="436" width="200" height="114" rx="10" fill="url(#wall)"/><path d="M160 466 h200 v14 q-100 10 -200 0z" fill="#9a6a3e" opacity=".22"/>
+<path d="M124 452 Q206 424 260 366 Q314 424 396 452 Q400 470 382 470 H138 Q120 470 124 452Z" fill="url(#roof)"/><path d="M128 458 H392 Q396 470 382 470 H138 Q124 470 128 458Z" fill="#8f2f29"/>
+<path d="M228 550 v-44 q0 -22 32 -22 q32 0 32 22 v44z" fill="url(#door)"/><path d="M260 484 v66" stroke="#5a3417" stroke-width="3"/><circle cx="251" cy="522" r="3.5" fill="#ffd75e"/><circle cx="269" cy="522" r="3.5" fill="#ffd75e"/><rect x="172" y="488" width="44" height="40" rx="9" fill="#9a6a3e"/><rect x="176" y="492" width="36" height="32" rx="6" fill="url(#glass)"/><path d="M194 492 v32 M176 508 h36" stroke="#9a6a3e" stroke-width="3"/><rect x="304" y="488" width="44" height="40" rx="9" fill="#9a6a3e"/><rect x="308" y="492" width="36" height="32" rx="6" fill="url(#glass)"/><path d="M326 492 v32 M308 508 h36" stroke="#9a6a3e" stroke-width="3"/>
+<rect x="222" y="396" width="76" height="32" rx="8" fill="url(#gold)"/><path d="M240 420 l40 -16 M240 404 l40 16" stroke="#70431f" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="826" cy="352" rx="104" ry="10" fill="#2f6d3c" opacity=".25"/>
+<rect x="890" y="146" width="28" height="90" rx="6" fill="url(#chim)"/><rect x="885" y="140" width="38" height="14" rx="6" fill="#b98044"/>
+<rect x="740" y="226" width="170" height="124" rx="10" fill="url(#wall)"/><path d="M740 252 h170 v14 q-85 9 -170 0z" fill="#553f9c" opacity=".18"/>
+<path d="M712 242 Q772 222 826 138 Q878 222 938 242 Q942 258 924 258 H726 Q708 258 712 242Z" fill="url(#roof2)"/><path d="M716 247 H934 Q938 258 924 258 H726 Q712 258 716 247Z" fill="#3e2d7b"/>
+<circle cx="770" cy="298" r="16" fill="url(#glass)" stroke="#8b74cf" stroke-width="5"/><circle cx="881" cy="298" r="16" fill="url(#glass)" stroke="#8b74cf" stroke-width="5"/><path d="M800 350 v-38 q0 -26 26 -26 q26 0 26 26 v38z" fill="url(#door2)"/><circle cx="842" cy="324" r="3.5" fill="#ffd75e"/>
+<path transform="translate(906 112) scale(1)" d="M0 -22 Q3 -3 22 0 Q3 3 0 22 Q-3 3 -22 0 Q-3 -3 0 -22z" fill="#ffd75e"/><path transform="translate(950 186) scale(0.7)" d="M0 -22 Q3 -3 22 0 Q3 3 0 22 Q-3 3 -22 0 Q-3 -3 0 -22z" fill="#ffd75e"/><path transform="translate(700 186) scale(0.7)" d="M0 -22 Q3 -3 22 0 Q3 3 0 22 Q-3 3 -22 0 Q-3 -3 0 -22z" fill="#ffd75e"/>
+<g transform="translate(660 478) scale(1)"><ellipse rx="27" ry="16" fill="#a79e8d"/><ellipse cx="-3" cy="-3" rx="22" ry="11" fill="#d3ccbd"/></g><g transform="translate(350 640) scale(0.85)"><ellipse rx="27" ry="16" fill="#a79e8d"/><ellipse cx="-3" cy="-3" rx="22" ry="11" fill="#d3ccbd"/></g><g transform="translate(412 586) scale(1)"><ellipse cx="4" cy="61" rx="34" ry="7" fill="#2f6d3c" opacity=".28"/><path d="M-8 20 h16 l3 40 h-22 z" fill="url(#trunk)"/><circle r="40" fill="url(#tree)"/><path d="M-22 -14 q6 -14 20 -17 M4 14 q12 0 18 -10" fill="none" stroke="#b6eba2" stroke-width="5" stroke-linecap="round" opacity=".6"/></g><g transform="translate(948 574) scale(1.05)"><ellipse cx="4" cy="61" rx="34" ry="7" fill="#2f6d3c" opacity=".28"/><path d="M-8 20 h16 l3 40 h-22 z" fill="url(#trunk)"/><circle r="40" fill="url(#tree)"/><path d="M-22 -14 q6 -14 20 -17 M4 14 q12 0 18 -10" fill="none" stroke="#b6eba2" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>
+<g transform="translate(560 612)" fill="#f78f95"><circle cy="-7" r="6"/><circle cx="7" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-7" cy="-2" r="6"/><circle r="4.5" fill="#fff3b8"/></g><g transform="translate(592 630)" fill="#ffd75e"><circle cy="-7" r="6"/><circle cx="7" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-7" cy="-2" r="6"/><circle r="4.5" fill="#fff3b8"/></g><g transform="translate(642 606)" fill="#f78f95"><circle cy="-7" r="6"/><circle cx="7" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-7" cy="-2" r="6"/><circle r="4.5" fill="#fff3b8"/></g><g transform="translate(160 604)" fill="#ffd75e"><circle cy="-7" r="6"/><circle cx="7" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-7" cy="-2" r="6"/><circle r="4.5" fill="#fff3b8"/></g><g transform="translate(1040 650)" fill="#fff"><circle cy="-7" r="6"/><circle cx="7" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-7" cy="-2" r="6"/><circle r="4.5" fill="#fff3b8"/></g><g transform="translate(1066 636)" fill="#f78f95"><circle cy="-7" r="6"/><circle cx="7" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-7" cy="-2" r="6"/><circle r="4.5" fill="#fff3b8"/></g>
 </svg>
