@@ -24,7 +24,7 @@ const shortDate = day => new Date(day * dayMs).toISOString().slice(5, 10).replac
 function planPage() {
   const pref = read('studyPlan', {});
   const upcoming = schedule.rounds.findIndex(r => examDay(r) > todayTW());
-  const index = pref.round ?? (upcoming < 0 ? schedule.rounds.length - 1 : upcoming);
+  const index = (pref.year ?? schedule.year) === schedule.year && schedule.rounds[pref.round] ? pref.round : (upcoming < 0 ? schedule.rounds.length - 1 : upcoming);
   return `<article class="inner narrow">
     ${back('#L1', '鞋貓森林村')}
     <section class="panel mission-panel plan">
@@ -82,14 +82,15 @@ function workload(start, end, days, chapters) {
     <div class="review">${weeks.join('')}</div>`;
 }
 
-function refreshPlan() {
+/* chosen＝本人改了選項才存檔，只是打開頁面不算 */
+function refreshPlan(chosen = false) {
   const round = Number(document.getElementById('round').value);
   const days = Number(document.getElementById('days').value);
   const scope = document.getElementById('scope').value;
-  write('studyPlan', {round, days, scope});
+  if (chosen) Store.plan({year: schedule.year, round, days, scope});
   const chapters = worlds.L1.books.filter(v => scope === 'both' || scope === v).flatMap(v => books[v].chapters);
   document.getElementById('workload').innerHTML = workload(todayTW(), examDay(schedule.rounds[round]), days, chapters);
 }
 document.getElementById('main').addEventListener('change', e => {
-  if (e.target.closest('.plan-fields')) refreshPlan();
+  if (e.target.closest('.plan-fields')) refreshPlan(true);
 });

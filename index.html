@@ -11,6 +11,11 @@
   <link rel="icon" href="assets/puss-head.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="worlds.js" defer></script>
+  <script src="sync-core.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="cloud.js" defer></script>
+  <script src="account.js" defer></script>
   <script src="plan.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -21,9 +26,11 @@
       <a class="brand" href="#home"><img class="brand-icon" src="assets/puss-head.svg" alt="" width="46" height="46"><span>鞋貓劍客 AI 修練場<small>iPAS AI 應用規劃師</small></span></a>
       <nav class="tools" aria-label="工具">
         <a class="chip-button" href="#mistakes" aria-label="錯題本與待複習"><span aria-hidden="true">📕</span><span>錯題本</span><span class="count" id="mistake-count" hidden></span></a>
+        <a class="chip-button" href="#account" id="account-chip" aria-label="我的紀錄與同步"><span aria-hidden="true">👤</span><span>我的紀錄</span></a>
       </nav>
     </div>
   </header>
+  <div id="sync-bar" class="wide" role="status" hidden></div>
   <main id="main" class="wide" tabindex="-1"></main>
   <footer class="wide footer">
     <span>鞋貓劍客 AI 修練場</span>
