@@ -24,7 +24,7 @@ BOOKS = {
 }
 WORLDS = {
     'L1': {'label': '初級', 'title': '鞋貓森林村', 'image': 'village', 'books': ['L11', 'L12'],
-           'intro': '從森林道場出發，練好 AI 基礎與生成式 AI 的應用規劃，拿下初級徽章。'},
+           'intro': '從森林道場出發，練好 AI 基礎，學習規劃生成式與代理式 AI 應用，拿下初級徽章。'},
     'L2': {'label': '中級', 'title': 'AI 劍客城堡', 'image': 'castle', 'books': ['L21', 'L22', 'L23'],
            'intro': '穿過共通城門，再選數據瞭望塔或模型鍛造所，挑戰中級的技術與實作題。'},
 }
@@ -47,13 +47,22 @@ for v in manifest['volumes']:
             'official': src_count[(vol, c['id'], 'official')],
             'sim': src_count[(vol, c['id'], 'sim')], 'guide': src_count[(vol, c['id'], 'guide')],
         })
+    extra = {q['ch']: q['chTitle'] for q in bank if q['vol'] == vol and q['src'] == 'new116'}
+    for ch, title in sorted(extra.items()):
+        chapters.append({
+            'id': f'{vol}-{ch}', 'ch': ch, 'number': len(chapters) + 1, 'code': ch,
+            'title': title, 'total': count[vol, ch], 'new116': src_count[vol, ch, 'new116'],
+            'official': 0, 'guide': 0, 'sim': 0,
+        })
+    if vol == 'L12':
+        v['title'] = '生成式／代理式 AI 應用與規劃'
     exams = sorted({q['exam'] for q in bank if q['vol'] == vol and q['src'] == 'official'},
                    key=lambda e: [int(x) for x in e.split('-')], reverse=True)
     books[vol] = {'id': vol, 'title': v['title'], 'track': v['track'], **BOOKS[vol],
                   'chapters': chapters, 'exams': exams, 'total': sum(c['total'] for c in chapters)}
 
 order = {q['id']: i for i, q in enumerate(sorted(
-    bank, key=lambda q: (q['vol'], q['ch'], {'sim': 0, 'guide': 1, 'official': 2}[q['src']], q.get('exam', ''), q.get('n', 0), q['id'])))}
+    bank, key=lambda q: (q['vol'], q['ch'], {'sim': 0, 'guide': 1, 'official': 2, 'new116': 3}[q['src']], q.get('exam', ''), q.get('n', 0), q['id'])))}
 (SITE / 'data').mkdir(exist_ok=True)
 for vol in books:
     rows = sorted((q for q in bank if q['vol'] == vol), key=lambda q: order[q['id']])
@@ -69,8 +78,8 @@ for vol in books:
         if q['src'] == 'official':
             item['exam'] = q['exam']
             item['n'] = q['n']
-            if q.get('topic'):
-                item['topic'] = q['topic']
+        if q['src'] in ('official', 'new116') and q.get('topic'):
+            item['topic'] = q['topic']
         if q.get('section'):
             item['section'] = q['section']
         out.append(item)

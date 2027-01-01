@@ -9,7 +9,7 @@ const worlds = {
    "L11",
    "L12"
   ],
-  "intro": "從森林道場出發，練好 AI 基礎與生成式 AI 的應用規劃，拿下初級徽章。"
+  "intro": "從森林道場出發，練好 AI 基礎，學習規劃生成式與代理式 AI 應用，拿下初級徽章。"
  },
  "L2": {
   "label": "中級",
@@ -130,6 +130,42 @@ const books = {
     "official": 11,
     "sim": 4,
     "guide": 4
+   },
+   {
+    "id": "L11-N25",
+    "ch": "N25",
+    "number": 10,
+    "code": "N25",
+    "title": "116新綱：法規與治理",
+    "total": 15,
+    "new116": 15,
+    "official": 0,
+    "guide": 0,
+    "sim": 0
+   },
+   {
+    "id": "L11-N26",
+    "ch": "N26",
+    "number": 11,
+    "code": "N26",
+    "title": "116新綱：Hybrid AI與XAI局限",
+    "total": 15,
+    "new116": 15,
+    "official": 0,
+    "guide": 0,
+    "sim": 0
+   },
+   {
+    "id": "L11-N27",
+    "ch": "N27",
+    "number": 12,
+    "code": "N27",
+    "title": "116新綱：前沿LLM與混合部署",
+    "total": 15,
+    "new116": 15,
+    "official": 0,
+    "guide": 0,
+    "sim": 0
    }
   ],
   "exams": [
@@ -139,11 +175,11 @@ const books = {
    "115-1",
    "114-4"
   ],
-  "total": 324
+  "total": 369
  },
  "L12": {
   "id": "L12",
-  "title": "生成式 AI 應用與規劃",
+  "title": "生成式／代理式 AI 應用與規劃",
   "track": "初級第 II 冊｜必考科目二",
   "zone": "生成魔法工坊",
   "symbol": "✨",
@@ -225,6 +261,54 @@ const books = {
     "official": 33,
     "sim": 5,
     "guide": 5
+   },
+   {
+    "id": "L12-N28",
+    "ch": "N28",
+    "number": 8,
+    "code": "N28",
+    "title": "116新綱：代理式AI與MCP",
+    "total": 19,
+    "new116": 19,
+    "official": 0,
+    "guide": 0,
+    "sim": 0
+   },
+   {
+    "id": "L12-N29",
+    "ch": "N29",
+    "number": 9,
+    "code": "N29",
+    "title": "116新綱：護欄與安全",
+    "total": 15,
+    "new116": 15,
+    "official": 0,
+    "guide": 0,
+    "sim": 0
+   },
+   {
+    "id": "L12-N30",
+    "ch": "N30",
+    "number": 10,
+    "code": "N30",
+    "title": "116新綱：開發工具與RAG進階",
+    "total": 21,
+    "new116": 21,
+    "official": 0,
+    "guide": 0,
+    "sim": 0
+   },
+   {
+    "id": "L12-N31",
+    "ch": "N31",
+    "number": 11,
+    "code": "N31",
+    "title": "116新綱：評測與TCO",
+    "total": 15,
+    "new116": 15,
+    "official": 0,
+    "guide": 0,
+    "sim": 0
    }
   ],
   "exams": [
@@ -234,7 +318,7 @@ const books = {
    "115-1",
    "114-4"
   ],
-  "total": 313
+  "total": 383
  },
  "L21": {
   "id": "L21",

@@ -1,4 +1,4 @@
-"""Merge official exam questions, practice (SIM) questions and study-guide questions
+"""Merge official exam questions, practice (SIM) questions study-guide and 116 practice questions
 into one bank: build/bank.json. Also converts figure PNGs to WebP.
 
 Usage: python -I -X utf8 tools/build_bank.py
@@ -209,6 +209,20 @@ def main():
             'options': {k: esc(v) for k, v in opts.items()},
             'answer': ans, 'explain': f"<p>{esc(o.get('explanation', g['explanation']))}</p>"
             + (f'<p class="note">編註：{esc(o["note"])}</p>' if o.get('note') else ''), 'type': '學習指引練習題',
+        })
+
+    # Supplementary practice, kept separate from exam papers.
+    extra = json.loads((ROOT / 'tools' / 'questions-116.json').read_text(encoding='utf-8'))
+    for q in extra:
+        vol, ch = q['vol'], q['ch']
+        assert q['id'].startswith(f'N116-{vol}-{ch[1:]}-')
+        assert chapters.setdefault((vol, ch), q['chTitle']) == q['chTitle']
+        assert set(q['options']) == set('ABCD') and q['answer'] in q['options']
+        bank.append({
+            **q, 'src': 'new116', 'ref': f"{q['type']} {q['id']}", 'group': '',
+            'stem': f"<p>{esc(q['stem'])}</p>",
+            'options': {k: f'<p>{esc(v)}</p>' for k, v in q['options'].items()},
+            'explain': f"<p>{esc(q['explain'])}</p>",
         })
 
     # --- explanations written for official questions
