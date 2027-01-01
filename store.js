@@ -79,8 +79,9 @@ const Store = (() => {
     },
     clearReview() { for (const key of ['mistakes', 'lastWrong', 'unsure']) guest.write(key, {}); guest.write('mistakes:draft', null); },
     plan(value) { guest.write('studyPlan', value); },
+    term(id, on) { guest.write('terms', C.setTerm(guest.read('terms', []), id, on)); },
   };
-  const GUEST_KEY = /^(mistakes|lastWrong|unsure|studyPlan|history|before116:L1[12]|.+:(result|draft))$/;
+  const GUEST_KEY = /^(mistakes|lastWrong|unsure|studyPlan|terms|history|before116:L1[12]|.+:(result|draft))$/;
   function guestData() {
     const out = {};
     for (const key of raw.keys('local', GUEST)) {
@@ -188,6 +189,7 @@ const Store = (() => {
     lastWrong: () => Object.fromEntries(projections.reviewDocs().filter(([, d]) => d.last !== undefined && (d.tot > d.cut || d.unsure)).map(([q, d]) => [q, d.last])),
     unsure: () => Object.fromEntries(projections.reviewDocs().filter(([, d]) => d.unsure).map(([q]) => [q, true])),
     studyPlan: () => u.view.get('settings/studyPlan'),
+    terms: () => u.view.get('settings/terms')?.known,
     'before116:L11': () => u.view.get('settings/legacy')?.L11,
     'before116:L12': () => u.view.get('settings/legacy')?.L12,
   };
@@ -225,6 +227,7 @@ const Store = (() => {
     },
     flag(q, on) { enqueue({ type: 'flag', q, on }); },
     clearReview() { user.abandon('mistakes'); enqueue({ type: 'clear' }); },
+    term(id, on) { enqueue({ type: 'term', term: id, on }); },
     plan(value) { enqueue({ type: 'plan', value: { ...value, at: now() } }); },
   };
   const reviewTotal = q => {
@@ -384,6 +387,7 @@ const Store = (() => {
     flag: (q, on) => api().flag(q, on),
     clearReview: () => api().clearReview(),
     plan: value => api().plan(value),
+    term: (id, on) => api().term(id, on),
     // 作答畫面
     hold(levelId) { if (mode === 'user' && u.pin?.levelId !== levelId) { const a = actives(levelId)[0]; if (a) setPin(levelId, a); } },
     release() { if (u?.pin) { u.pin = null; emit('stale'); } },

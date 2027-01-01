@@ -7,6 +7,7 @@
      attempts/{場次}         一輪作答，status：active 進行中、done 完成、dropped 放棄、copy 未採用的版本
      review/{題號}           { clear, tot, cut, unsure, last? }   答錯次數＝tot − cut；clear 和 root 不同就是清空前的舊資料
      settings/studyPlan      { year, round, days, scope, at }
+     settings/terms          { known:[...] }                      名詞小教室標記「懂了」的名詞編號
      settings/legacy         { L11:{done,badge}, L12:{...} }
      imports/{來源}          { sigs:[...] }                       已匯入項目的收據
    每份文件都有 version，每寫一次加 1。
@@ -14,7 +15,8 @@
    操作（op）只記「哪一格從什麼變成什麼」。reduce() 把操作套在文件上；本機樂觀畫面和雲端交易用同一個函式，
    而且重送同一個操作結果不變。 */
 (function (root) {
-  const LEVEL = /^(L\d\d-(ch\d\d|N\d\d|final|exam-\d{3}-\d)|mistakes)$/;
+  const LEVEL = /^(L\d\d-(ch\d\d|N\d\d|final|exam-\d{3}-\d)|term-\d{3}|mistakes)$/;
+  const TERM = /^\d{3}$/;
   const QID = /^[A-Z0-9][A-Z0-9.-]*L\d\d[A-Z0-9.-]*$/;
   const ID = /^[A-Za-z0-9_-]{6,80}$/;
   const isLevel = id => typeof id === 'string' && LEVEL.test(id);
@@ -78,6 +80,8 @@
       scope: ['both', 'L11', 'L12'].includes(d.scope) ? d.scope : 'both', at: time(d.at) };
     return p.round === null || p.days === null ? null : p;
   }
+  const cleanTerms = list => [...new Set(Array.isArray(list) ? list.filter(t => typeof t === 'string' && TERM.test(t)) : [])].sort();
+  const setTerm = (list, id, on) => cleanTerms(on ? [...cleanTerms(list), id] : cleanTerms(list).filter(t => t !== id));
   const cleanEarned = d => ({ done: d?.done === true, badge: d?.badge === true });
 
   function cleanDoc(path, d) {
@@ -113,6 +117,7 @@
       const p = cleanPlan(d);
       return p && { ...p, version };
     }
+    if (path === 'settings/terms') return { known: cleanTerms(d.known), version };
     if (path === 'settings/legacy') return { L11: cleanEarned(d.L11), L12: cleanEarned(d.L12), version };
     if (kind === 'imports') return Array.isArray(d.sigs) ? { sigs: d.sigs.filter(s => typeof s === 'string'), version } : null;
     return null;
@@ -161,6 +166,7 @@
     if (op.type === 'flag') return ['root', 'review/' + op.q];
     if (op.type === 'copy') return ['root', 'attempts/' + op.attemptId];
     if (op.type === 'plan') return ['root', 'settings/studyPlan'];
+    if (op.type === 'term') return ['root', 'settings/terms'];
     if (op.type === 'import') {
       const list = new Set(['root', 'imports/' + op.importId]);
       for (const it of op.items) {
@@ -169,6 +175,7 @@
         if (it.kind === 'mistake' || it.kind === 'unsure') list.add('review/' + it.q);
         if (it.kind === 'legacy') list.add('settings/legacy');
         if (it.kind === 'plan') list.add('settings/studyPlan');
+        if (it.kind === 'terms') list.add('settings/terms');
       }
       return [...list];
     }
@@ -237,6 +244,8 @@
       const old = now('settings/studyPlan');
       if (!old || op.value.at >= old.at) put('settings/studyPlan', op.value);
     }
+
+    if (op.type === 'term') put('settings/terms', { known: setTerm(now('settings/terms')?.known, op.term, op.on) });   // 只動這一個名詞，兩台各標各的會合在一起
 
     if (op.type === 'round') {
       const path = 'attempts/' + op.attemptId;
@@ -330,6 +339,7 @@
           const was = d[it.vol];
           put('settings/legacy', { L11: d.L11, L12: d.L12, [it.vol]: { done: was.done || it.value.done, badge: was.badge || it.value.badge } });
         }
+        if (it.kind === 'terms') put('settings/terms', { known: cleanTerms([...(now('settings/terms')?.known || []), ...it.ids]) });
         if (it.kind === 'plan' && !now('settings/studyPlan')) put('settings/studyPlan', it.value);
       }
       put('imports/' + op.importId, { sigs: [...sigs] });
@@ -374,13 +384,15 @@
       const e = cleanEarned(data['before116:' + vol]);
       if (e.done || e.badge) add({ kind: 'legacy', sig: 'l:' + vol + Number(e.done) + Number(e.badge), vol, value: e });
     }
+    const terms = cleanTerms(data.terms);
+    if (terms.length) add({ kind: 'terms', sig: 't:' + hash(terms.join()).slice(0, 10), ids: terms });
     const plan = cleanPlan(data.studyPlan);
     if (plan) add({ kind: 'plan', sig: 'p:' + hash(JSON.stringify(plan)).slice(0, 10), value: plan });
     return { items, skipped };
   }
   const summary = items => {
     const of = kind => items.filter(i => i.kind === kind);
-    return { results: new Set(of('result').map(i => i.attemptId)).size, drafts: of('draft').length, mistakes: of('mistake').length, unsure: of('unsure').length, badges: of('legacy').length };
+    return { results: new Set(of('result').map(i => i.attemptId)).size, drafts: of('draft').length, mistakes: of('mistake').length, unsure: of('unsure').length, badges: of('legacy').length, terms: Math.max(0, ...of('terms').map(i => i.ids.length)) };
   };
   /* 分批，每批是一個可以重送的操作；中斷後剩下的批次照樣接著送 */
   function importOps(importId, items, clear, at, size = 40) {
@@ -389,6 +401,6 @@
     return ops;
   }
 
-  root.SyncCore = { LEVEL, QID, isLevel, isQid, clone, hash, newId, cleanRound, cleanResult, cleanPlan, cleanEarned, cleanDoc, diffRound, coalesce, pathsOf, reduce, attemptIdOf, guestItems, summary, importOps };
+  root.SyncCore = { LEVEL, QID, isLevel, isQid, clone, hash, newId, cleanRound, cleanResult, cleanPlan, cleanTerms, setTerm, cleanEarned, cleanDoc, diffRound, coalesce, pathsOf, reduce, attemptIdOf, guestItems, summary, importOps };
   if (typeof module !== 'undefined') module.exports = root.SyncCore;
 })(typeof window === 'undefined' ? globalThis : window);
