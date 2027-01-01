@@ -12,12 +12,12 @@
   --gold: #f3c85c;
   --line: #ead6bd;
   --round: 26px;
-  /* felt = matte soft shadow + fibre texture + dashed stitching (no glossy highlight) */
+  /* soft shadow + faint paper texture + dashed stitching */
   --clay: 0 6px 14px rgba(120, 75, 40, .16), 0 1px 2px rgba(120, 75, 40, .12);
   --clay-sm: 0 3px 8px rgba(120, 75, 40, .16);
   --pressed: inset 0 2px 6px rgba(120, 70, 30, .22);
   --stitch: rgba(122, 78, 44, .30);
-  --felt-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.45 1.7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .24 0 0 0 0 .13 0 0 0 .55 -.17'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.7 .45' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  --felt-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.45 1.7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .24 0 0 0 0 .13 0 0 0 .2 -.065'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.7 .45' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 -.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
   font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
 }
 
@@ -230,7 +230,7 @@ code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-si
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ---------- wool felt finish ---------- */
+/* ---------- paper and stitching finish ---------- */
 .panel, .zone, .world-card, .map-hero, .secondary, .chip-button, .option, .puss-line, .notice, .loading,
 .feedback, .exams, .book-counts li, .jump-grid button, .landmark, .pill, .brand-icon, .masthead, .tag, .timer,
 .group-context, .option strong, .world-cta i, .avatar { background-image: var(--felt-tex); }

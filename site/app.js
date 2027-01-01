@@ -110,7 +110,7 @@ function home() {
         <button type="button" class="button" data-action="choose-world">選擇修練地圖 <span aria-hidden="true">↓</span></button>
         <a class="secondary planner-link" href="#plan">116 初級考程與讀書計畫 →</a>
       </div>
-      <div class="hero-art"><img src="assets/puss.svg" alt="羊毛氈風格的鞋貓劍客，戴羽毛帽、披紅圍巾，一手舉木劍、一手拿著寫有 AI 的卷軸" width="420" height="500"></div>
+      <div class="hero-art"><img src="assets/puss.svg" alt="鞋貓劍客，戴羽毛帽、披紅圍巾，一手舉木劍、一手拿著寫有 AI 的卷軸" width="420" height="500"></div>
     </section>
     <a class="term-banner panel" href="#terms"><span aria-hidden="true">📖</span><span><strong>名詞小教室</strong><small>初級 132 個名詞：白話解釋、例子、易混淆比較，看完馬上練題</small></span><i aria-hidden="true">→</i></a>
     <section class="selection" id="worlds" aria-labelledby="worlds-title">

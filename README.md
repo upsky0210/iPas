@@ -1,6 +1,6 @@
 # 鞋貓劍客 AI 修練場
 
-iPAS「AI 應用規劃師」初級與中級的闖關練習網站，風格仿照 [溪口數位探險隊（XKInfoSec）](https://github.com/upsky0210/XKInfoSec)，主角是羊毛氈風格的鞋貓劍客。不需登入即可練習，紀錄存在使用者的瀏覽器。站主可用 Google 帳號跨裝置同步，設定與說明見 [FIREBASE.md](FIREBASE.md)。
+iPAS「AI 應用規劃師」初級與中級的闖關練習網站，風格仿照 [溪口數位探險隊（XKInfoSec）](https://github.com/upsky0210/XKInfoSec)，主角是繪本風格的鞋貓劍客。不需登入即可練習，紀錄存在使用者的瀏覽器。站主可用 Google 帳號跨裝置同步，設定與說明見 [FIREBASE.md](FIREBASE.md)。
 
 ## 開啟網站
 
@@ -81,4 +81,4 @@ git subtree push --prefix site origin gh-pages
 
 ## 原創插畫
 
-`site/assets/` 的鞋貓劍客（`puss.svg`、`puss-head.svg`）、森林村地圖（`village.svg`）與城堡地圖（`castle.svg`）都是手繪 SVG，用 SVG 濾鏡做出羊毛氈的毛邊、交錯纖維與霧面陰影（`tools/felt_svg.py` 統一套用）；網頁卡片與按鈕也用纖維紋理和虛線縫線呈現毛氈質感。角色是原創造型（青綠羽毛帽、紅圍巾、木劍與 AI 卷軸），沒有沿用電影版的鞋貓設計。
+`site/assets/` 的鞋貓劍客（`puss.svg`、`puss-head.svg`）、森林村地圖（`village.svg`）與城堡地圖（`castle.svg`）都是繪本風格的手繪 SVG，只用形狀和漸層，不用濾鏡，所以放大後邊緣仍然清楚；網頁卡片與按鈕保留淡淡的紙感紋理和虛線縫線。插圖由 `node tools/build_art.js` 產生，加上 `--icons` 會一起輸出手機圖示 `icon-*.png`；改完要重跑 `tools/offline.py`。角色是原創造型（青綠羽毛帽、紅圍巾、木劍與 AI 卷軸），沒有沿用電影版的鞋貓設計。
