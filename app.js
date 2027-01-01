@@ -52,13 +52,14 @@ const byId = id => window.ipasBank?.[volOf(id)]?.find(q => q.id === id);
 // #home · #L1 · #L1/L11-ch01[/quiz|/results] · #L1/L11-final · #L1/L11-exam-115-4 · #mistakes[/quiz|/results]
 function route() {
   const [first, id = '', screen = ''] = location.hash.slice(1).split('/');
+  if (first === 'plan') return { special: 'plan', id: '' };
   if (first === 'mistakes') return { world: null, special: 'mistakes', id: '', screen: id };
   return { world: worlds[first] ? first : null, special: null, id, screen };
 }
 const path = (...parts) => '#' + parts.filter(Boolean).join('/');
 const worldOfBook = vol => Object.keys(worlds).find(w => worlds[w].books.includes(vol));
 const parseLevel = id => {
-  const m = id.match(/^(L\d\d)-(ch\d\d|final|exam-(\d{3}-\d))$/);
+  const m = id.match(/^(L\d\d)-(ch\d\d|N\d\d|final|exam-(\d{3}-\d))$/);
   if (!m || !books[m[1]]) return null;
   const book = books[m[1]];
   if (m[2] === 'final') return { kind: 'final', book, id };
@@ -72,8 +73,16 @@ const roundSize = level => level.kind === 'chapter' ? Math.min(ROUND, level.chap
 const passMark = n => Math.ceil(n * 5 / 7);
 const mastered = level => { const r = record(level.id); return r && r.best >= passMark(r.total); };
 const chapterLevels = book => book.chapters.map(c => parseLevel(c.id));
-const bookDone = book => chapterLevels(book).every(l => record(l.id));
-const bookBadge = book => chapterLevels(book).every(mastered);
+// Preserve progress already earned on the original map, once per browser.
+for (const b of [books.L11, books.L12]) {
+  const key = 'before116:' + b.id;
+  if (!read(key, null)) {
+    const old = chapterLevels(b).filter(l => !l.chapter.new116);
+    write(key, { done: old.every(l => record(l.id)), badge: old.every(mastered) });
+  }
+}
+const bookDone = book => read("before116:" + book.id, {})?.done || chapterLevels(book).every(l => record(l.id));
+const bookBadge = book => read("before116:" + book.id, {})?.badge || chapterLevels(book).every(mastered);
 
 // ---------- small helpers ----------
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -89,18 +98,25 @@ function shuffle(items) {
   return a;
 }
 function mistakes() { return read('mistakes', {}); }
-function markMistake(id, wrong) {
+const flags = () => read('unsure', {});
+const reviewIds = () => [...new Set([...Object.keys(flags()), ...Object.keys(mistakes())])];
+function markMistake(id, wrong, picked) {
+  const last = read('lastWrong', {});
+  if (wrong) last[id] = picked ?? null;
+  else if (flags()[id]) last[id] = picked;
+  else delete last[id];
+  write('lastWrong', last);
   const m = mistakes();
   if (wrong) m[id] = (m[id] || 0) + 1; else delete m[id];
   write('mistakes', m);
   updateMistakeCount();
 }
 function updateMistakeCount() {
-  const n = Object.keys(mistakes()).length;
+  const n = reviewIds().length;
   mistakeCount.hidden = !n;
   mistakeCount.textContent = n;
 }
-const sourceLabel = q => q.src === 'official' ? '公告試題' : q.src === 'guide' ? '學習指引' : '模擬題';
+const sourceLabel = q => q.src === 'new116' ? '116 新綱自編題' : q.src === 'official' ? '公告試題' : q.src === 'guide' ? '學習指引' : '模擬題';
 const formatTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 // ---------- screens ----------
@@ -110,8 +126,9 @@ function home() {
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true">✦</span> iPAS AI 應用規劃師・初級／中級</p>
         <h1 id="hero-title">鞋貓劍客<br><span>AI 修練場</span></h1>
-        <p>跟著鞋貓劍客闖關，練習歷屆公告試題、學習指引練習題與模擬題。每題都有解析，錯題自動收進錯題本。</p>
+        <p>跟著鞋貓劍客闖關，練習歷屆公告試題、學習指引、模擬題與 116 新綱自編題。每題都有解析，錯題自動收進錯題本。</p>
         <button type="button" class="button" data-action="choose-world">選擇修練地圖 <span aria-hidden="true">↓</span></button>
+        <a class="secondary planner-link" href="#plan">116 初級考程與讀書計畫 →</a>
       </div>
       <div class="hero-art"><img src="assets/puss.svg" alt="羊毛氈風格的鞋貓劍客，戴羽毛帽、披紅圍巾，一手舉木劍、一手拿著寫有 AI 的卷軸" width="420" height="500"></div>
     </section>
@@ -129,6 +146,11 @@ function home() {
           <img src="assets/${w.image}.svg" alt="" width="1120" height="720">
         </a>`).join('')}
       </div>
+      <details class="guide panel"><summary>加入手機主畫面與離線練習</summary>
+        <p>iPhone 或 iPad 用 Safari 點「分享」→「加入主畫面」。Android 用 Chrome 選單選「安裝應用程式」或「加入主畫面」。第一次請保持連線，等題庫下載完成。</p>
+        <p id="offline" role="status">正在確認離線題庫…</p>
+        <p>進度只存在目前瀏覽器，請在私人裝置上作答。清除網站資料會移除進度。</p>
+      </details>
     </section>`;
 }
 
@@ -152,9 +174,10 @@ function map(key) {
           </nav>
         </div>
       </section>
+      ${key === 'L1' ? '<a class="secondary planner-link" href="#plan">116 考程、考綱對照與讀書計畫 →</a>' : ''}
       <details class="guide panel">
         <summary>修練指南</summary>
-        <p>每一章是一關，每次從該章題庫隨機抽 7 題（題庫不足 7 題時全部作答），首次作答答對 5／7 以上即精熟。一科的所有章節都精熟就能拿到徽章；所有章節都完成後，會開放該科的「總複習」。「歷屆試卷」可以隨時挑戰，依正式考試的題數與時間計時（初級每科 75 分鐘、中級每科 90 分鐘，每科 70 分及格）。所有紀錄只存在這台電腦的瀏覽器。</p>
+        <p>每一章是一關，每次從該章題庫隨機抽 7 題（題庫不足 7 題時全部作答），一輪答對 5／7 以上即精熟。一科的所有章節都精熟就能拿到徽章；所有章節都完成後，會開放該科的「總複習」。「歷屆試卷」可以隨時挑戰，依正式考試的題數與時間計時（初級每科 75 分鐘、中級每科 90 分鐘，每科 70 分及格）。所有紀錄只存在此裝置的瀏覽器。新增關卡後，已取得的徽章及已開放的總複習會保留。</p>
       </details>
       <section class="selection" aria-labelledby="stations-title">
         <div class="section-heading">
@@ -179,10 +202,10 @@ function zone(key, b, i) {
       ${b.chapters.map(c => {
         const r = record(c.id);
         return `<a class="mission-link" href="${path(key, c.id)}">
-          <span><strong>第 ${c.number} 章　${esc(c.title)}</strong><small>${c.code}・${c.total} 題</small></span>
+          <span><strong>${chapterTitle(c)}</strong><small>${c.new116 ? '自編補充題' : (key === 'L1' ? '舊綱 ' : '') + c.code}・${c.total} 題</small></span>
           <span class="state">${r ? (mastered(parseLevel(c.id)) ? '★ 精熟' : '✓ 完成') : '→'}</span></a>`;
       }).join('')}
-      ${finalOpen ? `<a class="mission-link final" href="${path(key, b.id + '-final')}"><span><strong>🏆 ${b.title}總複習</strong><small>全科隨機 ${FINAL_ROUND} 題</small></span><span class="state">${record(b.id + '-final') ? (mastered(parseLevel(b.id + '-final')) ? '★ 精熟' : '✓ 完成') : '→'}</span></a>`
+      ${finalOpen ? `<a class="mission-link final" href="${path(key, b.id + '-final')}"><span><strong>🏆 ${b.title}總複習</strong><small>全科 ${FINAL_ROUND} 題・待複習優先</small></span><span class="state">${record(b.id + '-final') ? (mastered(parseLevel(b.id + '-final')) ? '★ 精熟' : '✓ 完成') : '→'}</span></a>`
         : `<div class="locked"><span><strong>🏆 ${b.title}總複習</strong><small>完成全部章節後開放</small></span><span aria-hidden="true">🔒</span></div>`}
       <details class="exams"><summary>📜 歷屆試卷（${b.exams.length} 份）</summary>
         ${b.exams.map(e => {
@@ -193,10 +216,11 @@ function zone(key, b, i) {
     </section>`;
 }
 
+const chapterTitle = c => c.new116 ? `${c.code}　${esc(c.title)}` : `第 ${c.number} 章　${esc(c.title)}`;
 function levelTitle(level) {
-  if (level.kind === 'chapter') return `第 ${level.chapter.number} 章　${esc(level.chapter.title)}`;
+  if (level.kind === 'chapter') return chapterTitle(level.chapter);
   if (level.kind === 'final') return `${level.book.title}總複習`;
-  return `${level.exam.replace('-', ' 年第 ')} 次公告試題・${level.book.title}`;
+  return `${level.exam.replace('-', ' 年第 ')} 次公告試題・${level.book.id === 'L12' ? '生成式 AI 應用與規劃' : level.book.title}`;
 }
 
 function intro(key, level) {
@@ -205,9 +229,9 @@ function intro(key, level) {
   const n = roundSize(level);
   const c = level.chapter;
   const desc = level.kind === 'chapter'
-    ? `本章題庫共 ${c.total} 題：公告試題 ${c.official} 題、學習指引 ${c.guide} 題、模擬題 ${c.sim} 題。每次隨機抽 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
+    ? `本章題庫共 ${c.total} 題：${c.new116 ? '116 新綱自編補充題，非官方試題' : `公告試題 ${c.official} 題、學習指引 ${c.guide} 題、模擬題 ${c.sim} 題`}。每次隨機抽 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
     : level.kind === 'final'
-      ? `從《${level.book.title}》全部 ${level.book.total} 題中隨機抽 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
+      ? `從《${level.book.title}》全部 ${level.book.total} 題中優先抽待複習題，隨機補滿 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
       : `50 題單選、限時 ${examMinutes[key]} 分鐘、每題 2 分，單科 70 分及格。時間到自動交卷，交卷後可看成績與解析。`;
   return `
     <article class="inner narrow" data-world="${key}">
@@ -230,15 +254,17 @@ function intro(key, level) {
 // ---------- drawing a round ----------
 function drawRound(level, bank) {
   if (level.kind === 'exam') {
-    return bank.filter(q => q.exam === level.exam).sort((a, b) => a.n - b.n).map(q => q.id);
+    return bank.filter(q => q.src === 'official' && q.exam === level.exam).sort((a, b) => a.n - b.n).map(q => q.id);
   }
-  const pool = level.kind === 'chapter' ? bank.filter(q => q.ch === level.id) : bank;
-  const n = roundSize(level);
+  const priority = level.kind === 'final' ? flags() : {};
+  const first = shuffle(bank.filter(q => priority[q.id])).slice(0, roundSize(level));
+  const pool = level.kind === 'chapter' ? bank.filter(q => q.ch === level.id) : bank.filter(q => !priority[q.id]);
+  const n = roundSize(level) - first.length;
   const official = shuffle(pool.filter(q => q.src === 'official'));
   const others = shuffle(pool.filter(q => q.src !== 'official'));
   const wantOthers = Math.min(others.length, Math.max(n - official.length, Math.round(n * 3 / 7)));
   const picks = [...others.slice(0, wantOthers), ...official.slice(0, n - wantOthers)];
-  return shuffle(picks).map(q => q.id);
+  return [...first, ...shuffle(picks)].map(q => q.id);
 }
 
 function startDraft(key, level, bank) {
@@ -259,12 +285,59 @@ function questionBody(q) {
     <div class="stem" tabindex="-1">${q.stem}</div>`;
 }
 
+function flagButton(q, examDraft) {
+  const on = examDraft?.pending?.[q.id] ?? !!flags()[q.id];
+  return `<button type="button" class="secondary unsure" data-action="flag" data-id="${esc(q.id)}" aria-pressed="${on}">${on ? '★ 已列入待複習' : '☆ 這題我不確定'}</button>`;
+}
+
+function coachButton(q, picked) {
+  const choice = picked === null ? 'blank' : picked ?? 'unknown';
+  return `<div class="coach"><button type="button" class="secondary" data-action="coach" data-id="${esc(q.id)}" data-picked="${choice}">複製給 AI 教練</button>
+    <span role="status"></span></div>`;
+}
+
+function asText(html) {
+  const el = document.createElement('template');
+  el.innerHTML = html;
+  for (const img of el.content.querySelectorAll('img')) img.replaceWith(`[${img.alt || '附圖'}]`);
+  for (const br of el.content.querySelectorAll('br,p,li,tr,pre')) br.after('\n');
+  for (const cell of el.content.querySelectorAll('td,th')) cell.after('\t');
+  return el.content.textContent.trim();
+}
+
+async function copyCoach(btn) {
+  const q = byId(btn.dataset.id);
+  const pick = btn.dataset.picked;
+  const answer = pick === 'blank' ? '未作答' : pick === 'unknown' ? '無作答紀錄' : letters[pick];
+  const image = /<img/i.test([q.stem, q.group, ...q.options, q.explain].join(''));
+  const prompt = [
+    `我是 iPAS ${books[volOf(q.id)].track.slice(0, 2)}考生。請用生活例子解釋觀念，說明正解與易錯處，若我選錯也請指出原因，再出一題同觀念的練習題考我。`,
+    q.ref, asText(q.group || ''), asText(q.stem),
+    ...q.options.map((o, i) => letters[i] + '. ' + asText(o)),
+    '我的答案：' + answer, '正解：' + letters[q.answer], '解析：' + asText(q.explain),
+    image ? '本題含圖，請搭配截圖判讀。' : ''
+  ].filter(Boolean).join('\n');
+  const status = btn.nextElementSibling;
+  try {
+    await navigator.clipboard.writeText(prompt);
+    status.textContent = '已複製' + (image ? '，請另附題目截圖' : '，可貼到 AI 對話');
+  } catch {
+    status.textContent = '請手動複製下方文字';
+    const field = document.createElement('textarea');
+    field.setAttribute('aria-label', 'AI 教練提示詞');
+    field.readOnly = true;
+    field.value = prompt;
+    status.append(field);
+    field.select();
+  }
+}
+
 function feedback(q, picked) {
   const ok = picked === q.answer;
   return `<div class="feedback ${ok ? 'good' : 'bad'}" aria-live="polite" tabindex="-1">
     <strong>${ok ? '答對了，好劍法！' : `正確答案是 (${letters[q.answer]})`}</strong>
     <div class="explain">${q.explain}</div>
-    <p class="source">出處：${esc(q.ref)}${q.section ? `・對應教材 ${esc(q.section)}` : ''}${q.topic ? `・考點：${esc(q.topic)}` : ''}</p>
+    <p class="source">出處：${esc(q.ref)}${q.section ? `・主題 ${esc(q.section)}` : ''}${q.topic ? `・考點：${esc(q.topic)}` : ''}</p>
   </div>`;
 }
 
@@ -295,6 +368,7 @@ function quiz(key, level, bank) {
             ${gone ? '<span class="sr-only">（鞋貓已刪除這個選項）</span>' : ''}
           </button>`;
         }).join('')}</div>
+        ${flagButton(q, exam ? draft : null)}
         ${answered ? feedback(q, picked) : ''}
         <div class="quiz-actions">
           ${exam ? `
@@ -319,7 +393,7 @@ function results(key, level) {
     return `<details><summary>${i + 1}. ${esc(q.ref)}${r.answers[i] === undefined || r.answers[i] === null ? '（未作答）' : ''}</summary>
       ${questionBody(q)}
       <ol class="review-options" type="A">${q.options.map((o, j) => `<li class="${j === q.answer ? 'right' : j === r.answers[i] ? 'wrong' : ''}">${o}</li>`).join('')}</ol>
-      ${feedback(q, r.answers[i])}</details>`;
+      ${feedback(q, r.answers[i])}${coachButton(q, r.answers[i] ?? null)}</details>`;
   }).join('');
   const score = exam ? r.score * 2 : r.score;
   const passed = exam ? score >= 70 : r.score >= passMark(r.total);
@@ -344,7 +418,23 @@ function results(key, level) {
 // ---------- mistakes ----------
 function mistakesPage() {
   const m = mistakes();
-  const ids = Object.keys(m);
+  const ids = reviewIds().filter(byId);
+  const pending = flags();
+  const last = read('lastWrong', {});
+  function list(title, items) {
+    if (!items.length) return '';
+    return `<section class="review"><h2>${title} · ${items.length}</h2>${items.map(id => {
+      const q = byId(id);
+      return `<details><summary>${esc(asText(q.stem).slice(0, 60))}${m[id] ? `（答錯 ${m[id]} 次）` : ''}</summary>
+        ${questionBody(q)}
+        <ol class="review-options" type="A">${q.options.map((o, i) => `<li class="${i === q.answer ? 'right' : i === last[id] ? 'wrong' : ''}">${o}</li>`).join('')}</ol>
+        <p>正解 ${letters[q.answer]}${last[id] != null ? '・上次選擇 ' + letters[last[id]] : ''}</p>
+        <div class="explain">${q.explain}</div>
+        ${coachButton(q, last[id])}
+        ${pending[id] ? `<button type="button" class="secondary" data-action="learned" data-id="${esc(id)}">我會了，移出待複習</button>` : ''}
+      </details>`;
+    }).join('')}</section>`;
+  }
   const perBook = Object.values(books).map(b => ({ b, n: ids.filter(id => volOf(id) === b.id).length }));
   return `
     <article class="inner narrow">
@@ -352,12 +442,14 @@ function mistakesPage() {
       <section class="panel mission-panel">
         <span class="pill">錯題本</span>
         <h1>鞋貓的錯題本</h1>
-        <p>闖關答錯時立即記錄，歷屆試卷在交卷時記錄。練習答對就會移出。目前共 ${ids.length} 題。</p>
+        <p>闖關答錯時立即記錄，歷屆試卷在交卷時記錄。練習答對會清除錯誤紀錄。「不確定」即使答對仍保留，直到手動取消。目前共 ${ids.length} 題。</p>
         <ul class="book-counts">${perBook.map(({ b, n }) => `<li><span>${b.short}・${b.title}</span><strong>${n} 題</strong></li>`).join('')}</ul>
         <div class="actions">
-          ${ids.length ? `<a class="button" href="#mistakes/quiz">練習錯題（每次最多 10 題）→</a>` : say('目前沒有錯題，去地圖闖關吧喵！')}
+          ${ids.length ? `<a class="button" href="#mistakes/quiz">練習錯題與待複習（每次最多 10 題）→</a>` : say('目前沒有錯題，去地圖闖關吧喵！')}
           ${ids.length ? '<button type="button" class="secondary" data-action="clear-mistakes">清空錯題本</button>' : ''}
         </div>
+        ${list('待複習', ids.filter(id => pending[id]))}
+        ${list('其他錯題', ids.filter(id => !pending[id]))}
       </section>
     </article>`;
 }
@@ -366,7 +458,7 @@ const mistakeLevel = { kind: 'mistakes', id: 'mistakes' };
 function mistakeQuiz() {
   let d = read('mistakes:draft', null);
   if (!d || !d.picks.every(byId)) {
-    const ids = shuffle(Object.keys(mistakes())).slice(0, 10);
+    const ids = shuffle(reviewIds()).slice(0, 10);
     if (!ids.length) return mistakesPage();
     d = { picks: ids, index: 0, answers: [], removed: [] };
     write('mistakes:draft', d);
@@ -390,6 +482,7 @@ function mistakeQuiz() {
             <strong>${letters[i]}</strong><span class="option-text">${html}</span>
             ${answered && i === q.answer ? '<span class="answer-icon" aria-label="正確答案">✓</span>' : answered && i === picked ? '<span class="answer-icon" aria-label="你的答案">×</span>' : ''}</button>`;
         }).join('')}</div>
+        ${flagButton(q)}
         ${answered ? feedback(q, picked) : ''}
         <div class="quiz-actions">
           ${answered ? `<button type="button" class="button" data-action="next">${d.index === d.picks.length - 1 ? '完成' : '下一題'} →</button>`
@@ -409,16 +502,18 @@ async function render(focus = null) {
   updateMistakeCount();
   const { world, special, id, screen } = route();
   try {
-    if (special) {
-      if (screen === 'quiz') {
-        const picks = read('mistakes:draft', null)?.picks ?? [];
-        const volumes = new Set([...Object.keys(mistakes()), ...picks].map(volOf));
-        await Promise.all([...volumes].map(loadBook));
-        if (version !== renderVersion || hash !== location.hash) return;
-      }
+    if (special === 'plan') {
+      main.innerHTML = planPage();
+      refreshPlan();
+    } else if (special) {
+      const picks = read('mistakes:draft', null)?.picks ?? [];
+      const volumes = new Set([...reviewIds(), ...picks].map(volOf));
+      await Promise.all([...volumes].map(loadBook));
+      if (version !== renderVersion || hash !== location.hash) return;
       main.innerHTML = screen === 'quiz' ? mistakeQuiz() : mistakesPage();
     } else if (!world) {
       main.innerHTML = home();
+      showOfflineStatus();
     } else {
       const level = parseLevel(id);
       if (!level || worldOfBook(level.book.id) !== world || (level.kind === 'final' && !bookDone(level.book))) {
@@ -486,8 +581,16 @@ function finish(key, level, draft, timedOut = false) {
   const score = picks.filter((q, i) => draft.answers[i] === q.answer).length;
   const prev = record(level.id);
   const exam = level.kind === 'exam';
+  if (exam && draft.pending) {
+    const pending = flags();
+    for (const [id, on] of Object.entries(draft.pending)) {
+      if (on) pending[id] = true;
+      else delete pending[id];
+    }
+    write('unsure', pending);
+  }
   picks.forEach((q, i) => {
-    if (draft.answers[i] !== q.answer && (exam || !draft.logged?.[i])) markMistake(q.id, true);
+    if (draft.answers[i] !== q.answer && (exam || !draft.logged?.[i])) markMistake(q.id, true, draft.answers[i]);
   });
   write(level.id + ':result', {
     score, total: picks.length, best: Math.max(prev?.best ?? 0, score),
@@ -503,13 +606,42 @@ main.addEventListener('click', event => {
   const target = event.target.closest('[data-action],[data-choice],[data-jump]');
   if (!target) return;
   const action = target.dataset.action;
+  if (action === 'coach') return copyCoach(target);
+  if (action === 'flag' || action === 'learned') {
+    const id = target.dataset.id;
+    const pending = flags();
+    const routeId = route().id;
+    if (parseLevel(routeId)?.kind === 'exam') {
+      // Commit exam flags only on submission so review cannot reveal the answer early.
+      const draft = read(routeId + ':draft', null);
+      if (!draft) return;
+      const on = target.getAttribute('aria-pressed') !== 'true';
+      (draft.pending ??= {})[id] = on;
+      write(routeId + ':draft', draft);
+      target.setAttribute('aria-pressed', String(on));
+      target.textContent = on ? '★ 交卷後待複習' : '☆ 這題我不確定';
+      return;
+    }
+    if (action === 'learned' || pending[id]) delete pending[id];
+    else pending[id] = true;
+    write('unsure', pending);
+    updateMistakeCount();
+    if (action === 'learned') {
+      write('mistakes:draft', null);
+      render();
+    } else {
+      target.textContent = pending[id] ? '★ 已列入待複習' : '☆ 這題我不確定';
+      target.setAttribute('aria-pressed', String(!!pending[id]));
+    }
+    return;
+  }
   if (action === 'choose-world') {
     document.getElementById('worlds-title').focus({ preventScroll: true });
     document.getElementById('worlds').scrollIntoView({ behavior: 'smooth' });
     return;
   }
   if (action === 'clear-mistakes') {
-    if (confirm('確定要清空錯題本嗎？')) { write('mistakes', {}); write('mistakes:draft', null); render(); }
+    if (confirm('確定要清空所有錯題及待複習標記嗎？')) { write('mistakes', {}); write('lastWrong', {}); write('unsure', {}); write('mistakes:draft', null); render(); }
     return;
   }
   const { world, special, id } = route();
@@ -520,7 +652,7 @@ main.addEventListener('click', event => {
     const q = byId(d.picks[d.index]);
     if (target.dataset.choice !== undefined && d.answers[d.index] == null) {
       d.answers[d.index] = Number(target.dataset.choice);
-      markMistake(q.id, d.answers[d.index] !== q.answer);
+      markMistake(q.id, d.answers[d.index] !== q.answer, d.answers[d.index]);
       write('mistakes:draft', d);
       render('.feedback');
     } else if (action === 'hint') {
@@ -560,7 +692,7 @@ main.addEventListener('click', event => {
     if (!exam && draft.answers[draft.index] != null) return;
     draft.answers[draft.index] = Number(target.dataset.choice);
     if (!exam) {
-      markMistake(q.id, draft.answers[draft.index] !== q.answer);
+      markMistake(q.id, draft.answers[draft.index] !== q.answer, draft.answers[draft.index]);
       (draft.logged ??= [])[draft.index] = true;
     }
     write(level.id + ':draft', draft);
@@ -604,4 +736,26 @@ document.querySelector('.skip').addEventListener('click', event => {
   main.focus();
 });
 window.addEventListener('hashchange', () => render('route'));
+const offlineReady = typeof navigator !== 'undefined' && navigator.serviceWorker && location.protocol !== 'file:'
+  ? navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).then(async reg => {
+      if (reg.active) return true;
+      const worker = reg.installing || reg.waiting;
+      if (!worker) return false;
+      return new Promise(resolve => {
+        function check() {
+          if (worker.state === 'activated') resolve(true);
+          if (worker.state === 'redundant') resolve(false);
+        }
+        worker.addEventListener('statechange', check);
+        check();
+      });
+    }).catch(() => false)
+  : Promise.resolve(false);
+
+async function showOfflineStatus() {
+  const ready = await offlineReady;
+  const status = document.getElementById('offline');
+  if (status) status.textContent = ready ? '離線題庫已備妥，關閉所有分頁後重開可套用已下載的更新。' : '目前無法下載離線題庫，請連線使用 HTTPS 網站。';
+}
+
 render(location.hash ? 'route' : null);
