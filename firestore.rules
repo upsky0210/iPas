@@ -1,0 +1,133 @@
+rules_version = '2';
+// iPas 個人同步的資料庫規則。部署前確認目標是 iPas 專用專案。
+// ipasOwners/{uid}：站主名單，只能在 Firebase Console 建立（欄位 enabled: true），網站不能讀寫。
+// ipasUsers/{uid}/…：只有名單裡的本人能讀寫自己的資料，而且必須是已驗證信箱的 Google 登入。
+// 沒有列出的路徑一律拒絕；任何文件都不能從網站刪除。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && get(/databases/$(database)/documents/ipasOwners/$(uid)).data.enabled == true;
+    }
+    function levelId(x) { return x is string && x.size() <= 20 && x.matches('^(L[0-9][0-9]-(ch[0-9][0-9]|N[0-9][0-9]|final|exam-[0-9]{3}-[0-9])|mistakes)$'); }
+    function questionId(x) { return x.size() <= 32 && x.matches('^[A-Z0-9][A-Z0-9.-]*L[0-9][0-9][A-Z0-9.-]*$'); }
+    function stableId(x) { return x.matches('^[A-Za-z0-9_-]{6,80}$'); }
+    function between(x, low, high) { return x is int && x >= low && x <= high; }
+    function when(x) { return between(x, 0, 4102444800000); }
+
+    // 每次寫入版本剛好加 1，並且記錄伺服器時間
+    function step(d) {
+      return d.updatedAt == request.time
+        && d.version is int
+        && d.version == (resource == null ? 1 : resource.data.version + 1);
+    }
+    function picks(d) {
+      return d.picks is list && d.picks.size() >= 1 && d.picks.size() <= 50
+        && d.picks.join(',').size() <= 1700
+        && d.picks.join(',').matches('^[A-Z0-9][A-Z0-9.-]*L[0-9][0-9][A-Z0-9.-]*(,[A-Z0-9][A-Z0-9.-]*L[0-9][0-9][A-Z0-9.-]*)*$')
+        && d.picks.toSet().size() == d.picks.size();
+    }
+    function choices(list, n) { return list is list && list.size() == n && list.hasOnly([null, 0, 1, 2, 3]); }
+
+    match /ipasUsers/{uid} {
+      function goodRoot(d) {
+        return d.keys().hasOnly(['schema', 'clear', 'version', 'updatedAt'])
+          && d.schema == 1 && step(d)
+          && between(d.clear, 0, 1000000)
+          && (resource == null ? d.clear == 0 : d.clear in [resource.data.clear, resource.data.clear + 1]);
+      }
+      allow get: if owner(uid);
+      allow create, update: if owner(uid) && goodRoot(request.resource.data);
+
+      match /levels/{level} {
+        function goodLevel(d) {
+          return d.keys().hasOnly(['best', 'score', 'total', 'answers', 'picks', 'at', 'seconds', 'timedOut', 'attemptId', 'version', 'updatedAt'])
+            && step(d) && picks(d) && choices(d.answers, d.picks.size())
+            && d.total == d.picks.size()
+            && between(d.score, 0, d.total) && between(d.best, d.score, d.total)
+            && (resource == null || d.best >= resource.data.best || d.total < resource.data.total)
+            && when(d.at) && d.timedOut is bool
+            && (!('seconds' in d) || between(d.seconds, 0, 86400))
+            && d.attemptId is string && stableId(d.attemptId);
+        }
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && levelId(level) && level != 'mistakes' && goodLevel(request.resource.data);
+      }
+
+      match /attempts/{attempt} {
+        function goodAttempt(d) {
+          return d.keys().hasOnly(['levelId', 'status', 'picks', 'index', 'answers', 'removed', 'logged', 'pending', 'started', 'score', 'total', 'seconds', 'timedOut', 'doneAt', 'version', 'updatedAt'])
+            && step(d) && levelId(d.levelId) && picks(d)
+            && between(d.index, 0, d.picks.size() - 1)
+            && choices(d.answers, d.picks.size()) && choices(d.removed, d.picks.size())
+            && d.logged is list && d.logged.size() == d.picks.size() && d.logged.hasOnly([true, false])
+            && d.pending is map && d.pending.keys().hasOnly(d.picks) && d.pending.values().hasOnly([true, false])
+            && when(d.started)
+            && (d.status in ['active', 'dropped'] ? !('doneAt' in d) && !('score' in d) : d.status in ['done', 'copy'] && goodEnd(d));
+        }
+        function goodEnd(d) {
+          return when(d.doneAt) && d.doneAt > 0 && d.timedOut is bool && d.total == d.picks.size()
+            && (between(d.score, 0, d.total) || (d.status == 'copy' && d.score == null))
+            && (!('seconds' in d) || between(d.seconds, 0, 86400));
+        }
+        // 題目、關卡不能換；完成和未採用的版本不能再改；放棄的不能復活，只能補交成完成
+        function sameRound(d, old) {
+          return d.levelId == old.levelId && d.picks == old.picks && d.started == old.started
+            && (old.status == 'active' ? d.status in ['active', 'dropped', 'done'] : old.status == 'dropped' && d.status in ['dropped', 'done']);
+        }
+        allow read: if owner(uid);
+        allow create: if owner(uid) && stableId(attempt) && goodAttempt(request.resource.data);
+        allow update: if owner(uid) && goodAttempt(request.resource.data) && sameRound(request.resource.data, resource.data);
+      }
+
+      match /review/{question} {
+        function goodReview(d) {
+          return d.keys().hasOnly(['clear', 'tot', 'cut', 'unsure', 'last', 'version', 'updatedAt'])
+            && step(d)
+            && between(d.tot, 0, 1000000) && between(d.cut, 0, d.tot) && d.unsure is bool
+            && (!('last' in d) || d.last in [null, 0, 1, 2, 3])
+            // 清空前的舊資料不能寫回來
+            && d.clear == getAfter(/databases/$(database)/documents/ipasUsers/$(uid)).data.clear
+            && (resource == null || d.clear > resource.data.clear || (d.clear == resource.data.clear && d.tot >= resource.data.tot && d.cut >= resource.data.cut));
+        }
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && questionId(question) && goodReview(request.resource.data);
+      }
+
+      match /settings/studyPlan {
+        function goodPlan(d) {
+          return d.keys().hasOnly(['year', 'round', 'days', 'scope', 'at', 'version', 'updatedAt'])
+            && step(d) && between(d.year, 2020, 2100) && between(d.round, 0, 9) && between(d.days, 1, 7)
+            && d.scope in ['both', 'L11', 'L12'] && when(d.at);
+        }
+        allow create, update: if owner(uid) && goodPlan(request.resource.data);
+      }
+      match /settings/legacy {
+        function earned(x) { return x.keys().hasOnly(['done', 'badge']) && x.done is bool && x.badge is bool; }
+        function kept(now, old) { return (!old.done || now.done) && (!old.badge || now.badge); }
+        function goodLegacy(d) {
+          return d.keys().hasOnly(['L11', 'L12', 'version', 'updatedAt'])
+            && step(d) && earned(d.L11) && earned(d.L12)
+            && (resource == null || (kept(d.L11, resource.data.L11) && kept(d.L12, resource.data.L12)));
+        }
+        allow create, update: if owner(uid) && goodLegacy(request.resource.data);
+      }
+      match /settings/{name} {
+        allow read: if owner(uid);
+      }
+
+      match /imports/{source} {
+        function goodImport(d) {
+          return d.keys().hasOnly(['sigs', 'version', 'updatedAt'])
+            && step(d) && d.sigs is list && d.sigs.size() <= 6000
+            && (resource == null || d.sigs.size() >= resource.data.sigs.size());
+        }
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && stableId(source) && goodImport(request.resource.data);
+      }
+    }
+  }
+}

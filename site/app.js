@@ -4,7 +4,6 @@
 const main = document.getElementById('main');
 const mistakeCount = document.getElementById('mistake-count');
 const letters = 'ABCD';
-const memory = new Map();
 const ROUND = 7;          // 每關每輪題數
 const FINAL_ROUND = 10;   // 總複習每輪題數
 const pins = {
@@ -14,23 +13,8 @@ const pins = {
 const examMinutes = { L1: 75, L2: 90 };
 
 // ---------- storage ----------
-function read(key, fallback) {
-  if (memory.has(key)) return memory.get(key);
-  try {
-    return JSON.parse(localStorage.getItem('ipas:' + key)) ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-function write(key, value) {
-  memory.set(key, value);
-  try {
-    if (value === null) localStorage.removeItem('ipas:' + key);
-    else localStorage.setItem('ipas:' + key, JSON.stringify(value));
-  } catch {
-    // 私密模式等情況下只留在記憶體
-  }
-}
+// 訪客和登入帳號的切換、存檔與同步都在 store.js
+const read = (key, fallback) => Store.read(key, fallback);
 
 // ---------- question bank ----------
 const loading = {};
@@ -53,6 +37,7 @@ const byId = id => window.ipasBank?.[volOf(id)]?.find(q => q.id === id);
 function route() {
   const [first, id = '', screen = ''] = location.hash.slice(1).split('/');
   if (first === 'plan') return { special: 'plan', id: '' };
+  if (typeof Account !== 'undefined' && (first === 'account' || first === 'history')) return { special: first, id };
   if (first === 'mistakes') return { world: null, special: 'mistakes', id: '', screen: id };
   return { world: worlds[first] ? first : null, special: null, id, screen };
 }
@@ -73,12 +58,14 @@ const roundSize = level => level.kind === 'chapter' ? Math.min(ROUND, level.chap
 const passMark = n => Math.ceil(n * 5 / 7);
 const mastered = level => { const r = record(level.id); return r && r.best >= passMark(r.total); };
 const chapterLevels = book => book.chapters.map(c => parseLevel(c.id));
-// Preserve progress already earned on the original map, once per browser.
-for (const b of [books.L11, books.L12]) {
-  const key = 'before116:' + b.id;
-  if (!read(key, null)) {
+// Preserve progress already earned on the original map, once per browser. 只記在訪客資料，帳號的舊徽章由匯入帶入。
+function keepEarned() {
+  if (Store.mode !== 'guest') return;
+  for (const b of [books.L11, books.L12]) {
+    const key = 'before116:' + b.id;
+    if (read(key, null)) continue;
     const old = chapterLevels(b).filter(l => !l.chapter.new116);
-    write(key, { done: old.every(l => record(l.id)), badge: old.every(mastered) });
+    Store.writeGuest(key, { done: old.every(l => record(l.id)), badge: old.every(mastered) });
   }
 }
 const bookDone = book => read("before116:" + book.id, {})?.done || chapterLevels(book).every(l => record(l.id));
@@ -100,17 +87,6 @@ function shuffle(items) {
 function mistakes() { return read('mistakes', {}); }
 const flags = () => read('unsure', {});
 const reviewIds = () => [...new Set([...Object.keys(flags()), ...Object.keys(mistakes())])];
-function markMistake(id, wrong, picked) {
-  const last = read('lastWrong', {});
-  if (wrong) last[id] = picked ?? null;
-  else if (flags()[id]) last[id] = picked;
-  else delete last[id];
-  write('lastWrong', last);
-  const m = mistakes();
-  if (wrong) m[id] = (m[id] || 0) + 1; else delete m[id];
-  write('mistakes', m);
-  updateMistakeCount();
-}
 function updateMistakeCount() {
   const n = reviewIds().length;
   mistakeCount.hidden = !n;
@@ -149,7 +125,7 @@ function home() {
       <details class="guide panel"><summary>加入手機主畫面與離線練習</summary>
         <p>iPhone 或 iPad 用 Safari 點「分享」→「加入主畫面」。Android 用 Chrome 選單選「安裝應用程式」或「加入主畫面」。第一次請保持連線，等題庫下載完成。</p>
         <p id="offline" role="status">正在確認離線題庫…</p>
-        <p>進度只存在目前瀏覽器，請在私人裝置上作答。清除網站資料會移除進度。</p>
+        <p>未登入時，進度只存在目前瀏覽器，清除網站資料會移除進度。可到<a href="#account">我的紀錄</a>下載備份或登入同步。</p>
       </details>
     </section>`;
 }
@@ -177,7 +153,7 @@ function map(key) {
       ${key === 'L1' ? '<a class="secondary planner-link" href="#plan">116 考程、考綱對照與讀書計畫 →</a>' : ''}
       <details class="guide panel">
         <summary>修練指南</summary>
-        <p>每一章是一關，每次從該章題庫隨機抽 7 題（題庫不足 7 題時全部作答），一輪答對 5／7 以上即精熟。一科的所有章節都精熟就能拿到徽章；所有章節都完成後，會開放該科的「總複習」。「歷屆試卷」可以隨時挑戰，依正式考試的題數與時間計時（初級每科 75 分鐘、中級每科 90 分鐘，每科 70 分及格）。所有紀錄只存在此裝置的瀏覽器。新增關卡後，已取得的徽章及已開放的總複習會保留。</p>
+        <p>每一章是一關，每次從該章題庫隨機抽 7 題（題庫不足 7 題時全部作答），一輪答對 5／7 以上即精熟。一科的所有章節都精熟就能拿到徽章；所有章節都完成後，會開放該科的「總複習」。「歷屆試卷」可以隨時挑戰，依正式考試的題數與時間計時（初級每科 75 分鐘、中級每科 90 分鐘，每科 70 分及格）。未登入時，紀錄只存在此裝置的瀏覽器。新增關卡後，已取得的徽章及已開放的總複習會保留。</p>
       </details>
       <section class="selection" aria-labelledby="stations-title">
         <div class="section-heading">
@@ -268,9 +244,7 @@ function drawRound(level, bank) {
 }
 
 function startDraft(key, level, bank) {
-  const draft = { picks: drawRound(level, bank), index: 0, answers: [], removed: [], started: Date.now() };
-  write(level.id + ':draft', draft);
-  return draft;
+  return Store.start(level.id, { picks: drawRound(level, bank), index: 0, answers: [], removed: [] });
 }
 
 function currentDraft(level, bank) {
@@ -343,6 +317,7 @@ function feedback(q, picked) {
 
 function quiz(key, level, bank) {
   const draft = currentDraft(level, bank) || startDraft(key, level, bank);
+  Store.hold(level.id);
   const total = draft.picks.length;
   const q = byId(draft.picks[draft.index]);
   const picked = draft.answers[draft.index];
@@ -383,11 +358,8 @@ function quiz(key, level, bank) {
     </article>`;
 }
 
-function results(key, level) {
-  const r = record(level.id);
-  if (!r) return null;
-  const exam = level.kind === 'exam';
-  const review = r.picks.map((id, i) => {
+function reviewList(r) {
+  return r.picks.map((id, i) => {
     const q = byId(id);
     if (!q || r.answers[i] === q.answer) return '';
     return `<details><summary>${i + 1}. ${esc(q.ref)}${r.answers[i] === undefined || r.answers[i] === null ? '（未作答）' : ''}</summary>
@@ -395,6 +367,13 @@ function results(key, level) {
       <ol class="review-options" type="A">${q.options.map((o, j) => `<li class="${j === q.answer ? 'right' : j === r.answers[i] ? 'wrong' : ''}">${o}</li>`).join('')}</ol>
       ${feedback(q, r.answers[i])}${coachButton(q, r.answers[i] ?? null)}</details>`;
   }).join('');
+}
+
+function results(key, level) {
+  const r = record(level.id);
+  if (!r) return null;
+  const exam = level.kind === 'exam';
+  const review = reviewList(r);
   const score = exam ? r.score * 2 : r.score;
   const passed = exam ? score >= 70 : r.score >= passMark(r.total);
   return `
@@ -458,11 +437,11 @@ const mistakeLevel = { kind: 'mistakes', id: 'mistakes' };
 function mistakeQuiz() {
   let d = read('mistakes:draft', null);
   if (!d || !d.picks.every(byId)) {
-    const ids = shuffle(reviewIds()).slice(0, 10);
+    const ids = shuffle(reviewIds().filter(byId)).slice(0, 10);
     if (!ids.length) return mistakesPage();
-    d = { picks: ids, index: 0, answers: [], removed: [] };
-    write('mistakes:draft', d);
+    d = Store.start('mistakes', { picks: ids, index: 0, answers: [], removed: [] });
   }
+  Store.hold('mistakes');
   const q = byId(d.picks[d.index]);
   const picked = d.answers[d.index];
   const answered = picked !== undefined && picked !== null;
@@ -499,12 +478,25 @@ async function render(focus = null) {
   const version = ++renderVersion;
   const hash = location.hash;
   clearInterval(timerHandle);
+  if (focus === 'route') Store.release();
+  if (Store.mode === 'wait') {
+    updateMistakeCount();
+    main.innerHTML = Account.waitPage();
+    return;
+  }
+  keepEarned();
   updateMistakeCount();
   const { world, special, id, screen } = route();
   try {
     if (special === 'plan') {
       main.innerHTML = planPage();
       refreshPlan();
+    } else if (special === 'account' || special === 'history') {
+      const html = await (special === 'account' ? Account.page() : Account.historyPage(id));
+      if (version !== renderVersion || hash !== location.hash) return;
+      main.innerHTML = html;
+    } else if (special && screen === 'quiz' && Store.rivals('mistakes').length) {
+      main.innerHTML = Account.rivalPage('mistakes', '#mistakes');
     } else if (special) {
       const picks = read('mistakes:draft', null)?.picks ?? [];
       const volumes = new Set([...reviewIds(), ...picks].map(volOf));
@@ -518,6 +510,8 @@ async function render(focus = null) {
       const level = parseLevel(id);
       if (!level || worldOfBook(level.book.id) !== world || (level.kind === 'final' && !bookDone(level.book))) {
         main.innerHTML = map(world);
+      } else if (screen !== 'results' && Store.rivals(level.id).length) {
+        main.innerHTML = Account.rivalPage(level.id, path(world));
       } else if (screen === 'quiz' || screen === 'results') {
         main.innerHTML = `<p class="loading">${avatar()} 鞋貓正在搬題庫……</p>`;
         const bank = await loadBook(level.book.id);
@@ -559,9 +553,10 @@ function startTimer() {
     if (location.hash !== hash) return;
     const draft = read(id + ':draft', null);
     if (!draft) return;
-    const left = Math.ceil((examDeadline(world, draft) - Date.now()) / 1000);
+    const left = Math.ceil((examDeadline(world, draft) - Store.now()) / 1000);
     if (left <= 0) {
       clearInterval(timerHandle);
+      if (Store.stale === 'ended') return render('route');
       finish(world, level, draft, true);
       return;
     }
@@ -577,28 +572,12 @@ function examDeadline(key, draft) {
 }
 
 function finish(key, level, draft, timedOut = false) {
-  const picks = draft.picks.map(byId);
-  const score = picks.filter((q, i) => draft.answers[i] === q.answer).length;
-  const prev = record(level.id);
   const exam = level.kind === 'exam';
-  if (exam && draft.pending) {
-    const pending = flags();
-    for (const [id, on] of Object.entries(draft.pending)) {
-      if (on) pending[id] = true;
-      else delete pending[id];
-    }
-    write('unsure', pending);
-  }
-  picks.forEach((q, i) => {
-    if (draft.answers[i] !== q.answer && (exam || !draft.logged?.[i])) markMistake(q.id, true, draft.answers[i]);
+  const at = Store.now();
+  Store.finish(level.id, draft, {
+    right: draft.picks.map(id => byId(id).answer), at, timedOut,
+    seconds: exam ? Math.max(0, Math.min(examMinutes[key] * 60, Math.round((at - draft.started) / 1000))) : undefined,
   });
-  write(level.id + ':result', {
-    score, total: picks.length, best: Math.max(prev?.best ?? 0, score),
-    answers: draft.answers, picks: draft.picks, at: Date.now(),
-    seconds: exam ? Math.min(examMinutes[key] * 60, Math.round((Date.now() - draft.started) / 1000)) : undefined,
-    timedOut,
-  });
-  write(level.id + ':draft', null);
   location.hash = path(key, level.id, 'results');
 }
 
@@ -607,6 +586,7 @@ main.addEventListener('click', event => {
   if (!target) return;
   const action = target.dataset.action;
   if (action === 'coach') return copyCoach(target);
+  if (Store.stale === 'ended') return render('route');   // 這輪已在另一台裝置交卷或重抽
   if (action === 'flag' || action === 'learned') {
     const id = target.dataset.id;
     const pending = flags();
@@ -617,21 +597,20 @@ main.addEventListener('click', event => {
       if (!draft) return;
       const on = target.getAttribute('aria-pressed') !== 'true';
       (draft.pending ??= {})[id] = on;
-      write(routeId + ':draft', draft);
+      Store.progress(routeId, draft);
       target.setAttribute('aria-pressed', String(on));
       target.textContent = on ? '★ 交卷後待複習' : '☆ 這題我不確定';
       return;
     }
-    if (action === 'learned' || pending[id]) delete pending[id];
-    else pending[id] = true;
-    write('unsure', pending);
+    const on = action !== 'learned' && !pending[id];
+    Store.flag(id, on);
     updateMistakeCount();
     if (action === 'learned') {
-      write('mistakes:draft', null);
+      Store.abandon('mistakes');
       render();
     } else {
-      target.textContent = pending[id] ? '★ 已列入待複習' : '☆ 這題我不確定';
-      target.setAttribute('aria-pressed', String(!!pending[id]));
+      target.textContent = on ? '★ 已列入待複習' : '☆ 這題我不確定';
+      target.setAttribute('aria-pressed', String(on));
     }
     return;
   }
@@ -641,7 +620,8 @@ main.addEventListener('click', event => {
     return;
   }
   if (action === 'clear-mistakes') {
-    if (confirm('確定要清空所有錯題及待複習標記嗎？')) { write('mistakes', {}); write('lastWrong', {}); write('unsure', {}); write('mistakes:draft', null); render(); }
+    const scope = Store.mode === 'user' ? '清空會同步到你登入的所有裝置，歷史成績不受影響。\n' : '';
+    if (confirm(scope + '確定要清空所有錯題及待複習標記嗎？')) { Store.clearReview(); render(); }
     return;
   }
   const { world, special, id } = route();
@@ -651,21 +631,22 @@ main.addEventListener('click', event => {
     if (!d) return;
     const q = byId(d.picks[d.index]);
     if (target.dataset.choice !== undefined && d.answers[d.index] == null) {
-      d.answers[d.index] = Number(target.dataset.choice);
-      markMistake(q.id, d.answers[d.index] !== q.answer, d.answers[d.index]);
-      write('mistakes:draft', d);
+      const pick = d.answers[d.index] = Number(target.dataset.choice);
+      (d.logged ??= [])[d.index] = true;
+      Store.progress('mistakes', d, { i: d.index, q: q.id, wrong: pick !== q.answer, pick });
+      updateMistakeCount();
       render('.feedback');
     } else if (action === 'hint') {
       d.removed[d.index] = pickWrong(q, d.removed[d.index]);
-      write('mistakes:draft', d);
+      Store.progress('mistakes', d);
       render();
     } else if (action === 'next') {
       if (d.index === d.picks.length - 1) {
-        write('mistakes:draft', null);
+        Store.finish('mistakes', d, { right: d.picks.map(x => byId(x).answer), at: Store.now(), timedOut: false });
         location.hash = '#mistakes';
       } else {
         d.index++;
-        write('mistakes:draft', d);
+        Store.progress('mistakes', d);
         render('.stem');
       }
     }
@@ -675,7 +656,7 @@ main.addEventListener('click', event => {
   const level = parseLevel(id);
   if (!level) return;
   if (action === 'restart' || action === 'again') {
-    write(level.id + ':draft', null);
+    Store.abandon(level.id);
     if (action === 'restart') location.hash = path(world, level.id, 'quiz');
     return;
   }
@@ -683,44 +664,42 @@ main.addEventListener('click', event => {
   if (!draft) return;
   const q = byId(draft.picks[draft.index]);
   const exam = level.kind === 'exam';
-  if (exam && Date.now() >= examDeadline(world, draft)) {
+  if (exam && Store.now() >= examDeadline(world, draft)) {
     finish(world, level, draft, true);
     return;
   }
 
   if (target.dataset.choice !== undefined) {
     if (!exam && draft.answers[draft.index] != null) return;
-    draft.answers[draft.index] = Number(target.dataset.choice);
-    if (!exam) {
-      markMistake(q.id, draft.answers[draft.index] !== q.answer, draft.answers[draft.index]);
-      (draft.logged ??= [])[draft.index] = true;
-    }
-    write(level.id + ':draft', draft);
+    const pick = draft.answers[draft.index] = Number(target.dataset.choice);
+    if (!exam) (draft.logged ??= [])[draft.index] = true;
+    Store.progress(level.id, draft, exam ? null : { i: draft.index, q: q.id, wrong: pick !== q.answer, pick });
+    updateMistakeCount();
     render(exam ? null : '.feedback');
   } else if (target.dataset.jump !== undefined) {
     draft.index = Number(target.dataset.jump);
-    write(level.id + ':draft', draft);
+    Store.progress(level.id, draft);
     render('.stem');
   } else if (action === 'hint' && !exam) {
     draft.removed[draft.index] = pickWrong(q, draft.removed[draft.index]);
-    write(level.id + ':draft', draft);
+    Store.progress(level.id, draft);
     render();
   } else if (action === 'prev' && draft.index > 0) {
     draft.index--;
-    write(level.id + ':draft', draft);
+    Store.progress(level.id, draft);
     render('.stem');
   } else if (action === 'next') {
     if (!exam && draft.index === draft.picks.length - 1) {
       finish(world, level, draft);
     } else if (draft.index < draft.picks.length - 1) {
       draft.index++;
-      write(level.id + ':draft', draft);
+      Store.progress(level.id, draft);
       render('.stem');
     }
   } else if (action === 'submit') {
     const blank = draft.picks.filter((_, i) => draft.answers[i] == null).length;
     const submitted = !blank || confirm(`還有 ${blank} 題沒有作答，確定要交卷嗎？`);
-    const timedOut = Date.now() >= examDeadline(world, draft);
+    const timedOut = Store.now() >= examDeadline(world, draft);
     if (submitted || timedOut) finish(world, level, draft, timedOut);
   }
 });

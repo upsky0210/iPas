@@ -1,6 +1,6 @@
 # 鞋貓劍客 AI 修練場
 
-iPAS「AI 應用規劃師」初級與中級的闖關練習網站，風格仿照 [溪口數位探險隊（XKInfoSec）](https://github.com/upsky0210/XKInfoSec)，主角是羊毛氈風格的鞋貓劍客。不需登入，也不使用 Firebase，紀錄只存在使用者的瀏覽器。
+iPAS「AI 應用規劃師」初級與中級的闖關練習網站，風格仿照 [溪口數位探險隊（XKInfoSec）](https://github.com/upsky0210/XKInfoSec)，主角是羊毛氈風格的鞋貓劍客。不需登入即可練習，紀錄存在使用者的瀏覽器。站主可用 Google 帳號跨裝置同步，設定與說明見 [FIREBASE.md](FIREBASE.md)。
 
 ## 開啟網站
 
@@ -39,7 +39,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 
 - 不確定的題目可標為待複習，總複習優先抽取。原本已得的徽章與開放的總複習會保留。歷屆試卷的標記在交卷後生效。
 - 在錯題本或結算檢討展開題目可複製 AI 教練提示詞。含圖題需另附截圖。網站不向 AI 傳送資料。
-- `#plan` 提供 116 初級考程、新舊主題對照與每週練習安排。以選定科目的全部題數估算，設定存在本機。
+- `#plan` 提供 116 初級考程、新舊主題對照與每週練習安排。以選定科目的全部題數估算，設定存在本機，登入後會同步。
 - 以 HTTPS 或 localhost 首次連線完成下載後，可離線使用。更新後關閉同站所有分頁再開啟。直接開啟本機檔案不支援安裝與離線快取。
 
 ## 題目正確性
@@ -60,6 +60,7 @@ python -I -X utf8 tools/export_site.py     # → site/worlds.js、site/data/*.js
 python -I -X utf8 tools/offline.py        # 每次修改 site 後、提交前更新離線清單
 node tools/check_site.js
 node tools/check_flows.js
+node tools/check_sync.js
 ```
 
 - `source/`：官方試卷（`source/exams/114-4_L11.pdf` 這類檔名）、學習指引（`source/guides/L11_guide.pdf`）、勘誤表與簡章 PDF，從 [iPAS 學習資源](https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources) 下載。不放進 Git。

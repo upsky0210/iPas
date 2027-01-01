@@ -2,5 +2,6 @@
 source/
 repo/
 __pycache__/
+*-debug.log
 *.png
 !site/assets/icon-*.png

@@ -16,6 +16,7 @@ const vm = require('node:vm');
   let tick;
   let time = 10_000;
   const ctx = vm.createContext({
+    crypto: require('node:crypto').webcrypto,
     window: {addEventListener() {}, scrollTo() {}},
     document: {
       getElementById(id) {
@@ -34,7 +35,7 @@ const vm = require('node:vm');
     Date: class extends Date { static now() { return time; } },
     confirm: () => true,
   });
-  for (const file of ['worlds.js', 'data/L11.js', 'data/L12.js', 'data/L21.js', 'plan.js', 'data/L22.js', 'data/L23.js', 'app.js']) {
+  for (const file of ['worlds.js', 'sync-core.js', 'store.js', 'data/L11.js', 'data/L12.js', 'data/L21.js', 'plan.js', 'data/L22.js', 'data/L23.js', 'app.js']) {
     vm.runInContext(fs.readFileSync('site/' + file, 'utf8'), ctx, {filename: file});
   }
   const run = source => vm.runInContext(source, ctx);
