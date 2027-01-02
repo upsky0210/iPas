@@ -1,7 +1,7 @@
 'use strict';
 /* 名詞小教室：#terms 是名詞卡片，#terms/term-001 直接看某一張，#terms/term-001/quiz 練相關題目。
    資料在 data/glossary.js（由 tools/build_glossary.js 產生），用到才載入。作答、錯題和同步沿用 app.js 與 store.js。 */
-const termView = { star: 3, text: '' };      // star：3、2、1、all 全部、todo 還沒懂
+const termView = { middle:false, star: 3, text: '' };      // star：3、2、1、all 全部、todo 還沒懂
 let glossaryLoading = null;
 function loadGlossary() {
   if (window.ipasGlossary) return Promise.resolve(window.ipasGlossary);
@@ -14,8 +14,13 @@ function loadGlossary() {
   });
   return glossaryLoading;
 }
-const allTerms = () => window.ipasGlossary?.groups.flatMap(g => g.terms) ?? [];
-const termOf = id => allTerms().find(t => t.id === id);
+function setTermTrack(id) {
+  const middle = id === 'advanced' || (id.startsWith('term-') && Number(id.slice(5)) >= 201);
+  if (middle !== termView.middle) Object.assign(termView, {middle, star: middle ? 'all' : 3, text:''});
+}
+const termGroups = () => window.ipasGlossary?.groups.filter(g => !!g.middle === termView.middle) ?? [];
+const allTerms = () => termGroups().flatMap(g => g.terms);
+const termOf = id => window.ipasGlossary?.groups.flatMap(g => g.terms).find(t => t.id === id);
 const knownTerms = () => new Set(read('terms', []));
 const starText = n => '★'.repeat(n);
 
@@ -49,7 +54,7 @@ function termCard(t, known) {
 function termList() {
   const known = knownTerms();
   let n = 0;
-  const html = window.ipasGlossary.groups.map(g => {
+  const html = termGroups().map(g => {
     const terms = g.terms.filter(t => termShown(t, known)).sort((a, b) => b.seen - a.seen);
     n += terms.length;
     return terms.length ? `<section class="term-group"><h2>${esc(g.title)}</h2><div class="term-grid">${terms.map(t => termCard(t, known)).join('')}</div></section>` : '';
@@ -67,18 +72,20 @@ const termProgress = () => {
 function termsPage() {
   const all = allTerms(), of = n => all.filter(t => t.star === n).length;
   const tab = (value, label) => `<button type="button" class="secondary" data-action="term-filter" data-star="${value}" aria-pressed="${termView.star === value}">${label}</button>`;
-  return `<article class="inner" data-world="L1">
-    ${back('#L1', worlds.L1.title)}
+  const tier = termView.middle ? 'L2' : 'L1';
+  return `<article class="inner" data-world="${tier}">
+    ${back('#'+tier, worlds[tier].title)}
     <section class="panel mission-panel">
-      <span class="pill">初級兩科・${all.length} 個名詞</span>
+      <span class="pill">${termView.middle?'中級三科':'初級兩科'}・${all.length} 個名詞</span>
       <h1>名詞小教室</h1>
+      <a class="secondary" href="${termView.middle?'#terms':'#terms/advanced'}">切換到${termView.middle?'初級':'中級'}名詞 →</a>
       <p>先看白話解釋和例子，再分清楚容易搞混的名詞，最後練題。能用自己的話講出來，才標記「懂了」。</p>
       <p class="progress-text" id="term-progress" role="status">${termProgress()}</p>
       <div class="term-tools">
         <div class="term-tabs" role="group" aria-label="依重要度篩選">${tab(3, `★★★ 先學（${of(3)}）`)}${tab(2, `★★（${of(2)}）`)}${tab(1, `★（${of(1)}）`)}${tab('all', '全部')}${tab('todo', '還沒懂')}</div>
         <label>搜尋名詞<input type="search" id="term-search" value="${esc(termView.text)}" placeholder="例如 RAG、召回率" autocomplete="off"></label>
       </div>
-      <details class="guide"><summary>星號和解釋是怎麼來的</summary><p>星號依初級題庫中提到這個名詞的題數：★★★ 20 題以上、★★ 8–19 題、★ 7 題以下。題數包含只出現在錯誤選項或解析的情形，不等於考了幾題。白話解釋刻意簡化，不是法規或教科書的正式定義。</p></details>
+      <details class="guide"><summary>星號和解釋是怎麼來的</summary><p>星號依本級題庫中提到這個名詞的題數：★★★ 20 題以上、★★ 8–19 題、★ 7 題以下。題數包含只出現在錯誤選項或解析的情形，不等於考了幾題。白話解釋刻意簡化，不是法規或教科書的正式定義。</p></details>
     </section>
     <div id="term-list">${termList()}</div>
   </article>`;
