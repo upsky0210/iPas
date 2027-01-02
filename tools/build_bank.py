@@ -225,6 +225,22 @@ def main():
             'explain': f"<p>{esc(q['explain'])}</p>",
         })
 
+    for line in (ROOT / 'tools' / 'extension.jsonl').read_text(encoding='utf-8').splitlines():
+        q = json.loads(line)
+        code = q.get('code')
+        stem = f"<p>{esc(q['stem'])}</p>"
+        if code:
+            stem += f'<pre data-lang="{q["lang"]}"><code>{esc(code)}</code></pre>'
+        bank.append({
+            'id': q['id'], 'vol': q['vol'], 'ch': q['ch'], 'src': 'extension',
+            'type': q.get('lang', '情境與觀念'), 'section': '', 'topic': q['topic'],
+            'ref': '116 評鑑範圍延伸自編題 ' + q['id'],
+            'group': f"<p>{esc(q['group'])}</p>" if q.get('group') else '',
+            'stem': stem, 'answer': q['answer'],
+            'options': {k: esc(v) for k, v in zip('ABCD', q['options'], strict=True)},
+            'explain': f"<p>{esc(q['explain'])}</p>",
+        })
+
     # --- explanations written for official questions
     ex_path = B / 'explanations.json'
     if ex_path.exists():

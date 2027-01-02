@@ -36,7 +36,7 @@ const vm = require('node:vm');
     Date: class extends Date { static now() { return time; } },
     confirm: () => true,
   });
-  for (const file of ['worlds.js', 'sync-core.js', 'store.js', 'data/L11.js', 'data/L12.js', 'data/L21.js', 'plan.js', 'data/L22.js', 'data/L23.js', 'data/glossary.js', 'glossary.js', 'app.js']) {
+  for (const file of ['worlds.js', 'sync-core.js', 'store.js', 'data/L11.js', 'data/L12.js', 'data/L21.js', 'plan.js', 'data/L22.js', 'data/L23.js', 'data/glossary.js', 'glossary.js', 'study.js', 'app.js']) {
     vm.runInContext(fs.readFileSync('site/' + file, 'utf8'), ctx, {filename: file});
   }
   const run = source => vm.runInContext(source, ctx);
@@ -84,7 +84,7 @@ const vm = require('node:vm');
   assert.equal(read('unsure')[id], true);
   assert.equal(run("drawRound(parseLevel('L12-final'),window.ipasBank.L12)[0]"), id);
   assert.equal(run("passMark(7)"), 5);
-  assert.match(run('workload(1,8,5,books.L11.chapters.concat(books.L12.chapters))'), /每天約 151 題/);
+  assert.match(run('workload(1,8,5,books.L11.chapters.concat(books.L12.chapters))'), /每天約 163 題/);
   assert.match(run('workload(1,1,5,[])'), /今天考試/);
 
   location.hash = '#L2/L22-exam-115-2/quiz';
@@ -150,6 +150,55 @@ const vm = require('node:vm');
   assert.match(main.innerHTML, /回到這個名詞/);
   run(`Store.term('${rag}', false)`);
   assert.deepEqual(read('terms'), []);
+  location.hash = '#terms/advanced';
+  await run('render()');
+  assert.equal(cards(),36);
+  const practiced = new Set();
+  for (const [vol, bank] of Object.entries(ctx.window.ipasBank)) {
+    for (const q of bank.filter(q => q.src === 'extension')) assert(ctx.window.SyncCore.isQid(q.id));
+    const draw = code => run(`drawRound(parseLevel('${vol}-${code}'),window.ipasBank.${vol}).map(byId)`);
+    for (let i=vol.startsWith('L1')?75:76; i<=79; i++) {
+      const qs = draw('N'+i);
+      assert.equal(new Set(qs).size,7);
+      assert(qs.every(q=>q.src===['new116','sim','guide','official','extension'][i-75]));
+    }
+    for (const exam of run(`books.${vol}.exams`)) {
+      const qs = draw('exam-'+exam);
+      assert.equal(qs.length,50);
+      assert(qs.every((q,i)=>q.src==='official' && q.n===i+1 && q.exam===exam));
+    }
+    if (!['L22','L23'].includes(vol)) continue;
+    for (const [i, [,start,end]] of run(`drills.${vol}.entries()`)) {
+      const qs = draw('N8'+i);
+      assert.equal(qs.length,end-start+1);
+      for (const q of qs) {
+        assert(['Python','SQL'].includes(q.type));
+        practiced.add(q.id);
+      }
+    }
+    for(let i=0;i<100;i++) {
+      const qs = draw('exam-000-'+(i%2+1));
+      assert.equal(new Set(qs).size,50);
+      assert(qs.every(q=>['sim','extension'].includes(q.src)));
+      assert.equal(qs.filter(q=>['Python','SQL'].includes(q.type)).length,12+i%2);
+      assert(!qs.some(q=>q.src==='sim' && /程式/.test(q.type)));
+      const pair = qs.filter(q=>q.src==='extension' && q.group);
+      assert.equal(pair.length,2);
+      assert.equal(qs.indexOf(pair[1]),qs.indexOf(pair[0])+1);
+    }
+  }
+  assert.equal(practiced.size,60);
+  location.hash = '#L2/L23-exam-000-2/quiz';
+  await run('render()');
+  for (const id of read('L23-exam-000-2:draft').picks) {
+    click({choice: String(run(`byId('${id}').answer`))});
+    click({action:'next'});
+  }
+  click({action:'submit'});
+  assert.equal(read('L23-exam-000-2:result').score,50);
+  await run('render()');
+  assert.match(main.innerHTML,/100 分/);
+  console.log('Passed: sources, 19 past papers, 60 programs, 200 mock draws and submission.');
   console.log('Passed: glossary filters, learned marks, practice rounds.');
   console.log('Passed: immediate wrong-answer logging, no double count, review, 50 questions, results, timeout, late-click rejection.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

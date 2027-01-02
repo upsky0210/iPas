@@ -39,6 +39,7 @@ const books = {
     "code": "L11101",
     "title": "AI 的定義與分類",
     "total": 20,
+    "extension": 0,
     "official": 16,
     "sim": 3,
     "guide": 1
@@ -49,7 +50,8 @@ const books = {
     "number": 2,
     "code": "L11102",
     "title": "AI 治理概念",
-    "total": 24,
+    "total": 56,
+    "extension": 32,
     "official": 18,
     "sim": 4,
     "guide": 2
@@ -61,6 +63,7 @@ const books = {
     "code": "L11201",
     "title": "資料基本概念與來源",
     "total": 14,
+    "extension": 0,
     "official": 11,
     "sim": 3,
     "guide": 0
@@ -72,6 +75,7 @@ const books = {
     "code": "L11202",
     "title": "資料整理與分析流程",
     "total": 50,
+    "extension": 0,
     "official": 37,
     "sim": 4,
     "guide": 9
@@ -83,6 +87,7 @@ const books = {
     "code": "L11203",
     "title": "資料隱私與安全",
     "total": 13,
+    "extension": 0,
     "official": 10,
     "sim": 3,
     "guide": 0
@@ -94,6 +99,7 @@ const books = {
     "code": "L11301",
     "title": "機器學習基本原理",
     "total": 52,
+    "extension": 0,
     "official": 42,
     "sim": 4,
     "guide": 6
@@ -105,6 +111,7 @@ const books = {
     "code": "L11302",
     "title": "常見的機器學習模型",
     "total": 68,
+    "extension": 0,
     "official": 56,
     "sim": 4,
     "guide": 8
@@ -116,6 +123,7 @@ const books = {
     "code": "L11401",
     "title": "鑑別式 AI 與生成式 AI 的基本原理",
     "total": 64,
+    "extension": 0,
     "official": 49,
     "sim": 6,
     "guide": 9
@@ -127,6 +135,7 @@ const books = {
     "code": "L11402",
     "title": "鑑別式 AI 與生成式 AI 的整合應用",
     "total": 19,
+    "extension": 0,
     "official": 11,
     "sim": 4,
     "guide": 4
@@ -175,7 +184,7 @@ const books = {
    "115-1",
    "114-4"
   ],
-  "total": 369
+  "total": 401
  },
  "L12": {
   "id": "L12",
@@ -192,6 +201,7 @@ const books = {
     "code": "L12101",
     "title": "No Code / Low Code 的基本概念",
     "total": 31,
+    "extension": 0,
     "official": 20,
     "sim": 3,
     "guide": 8
@@ -203,6 +213,7 @@ const books = {
     "code": "L12102",
     "title": "No Code / Low Code 的優勢與限制",
     "total": 18,
+    "extension": 0,
     "official": 13,
     "sim": 3,
     "guide": 2
@@ -213,7 +224,8 @@ const books = {
     "number": 3,
     "code": "L12201",
     "title": "生成式 AI 應用領域與常見工具",
-    "total": 39,
+    "total": 47,
+    "extension": 8,
     "official": 30,
     "sim": 4,
     "guide": 5
@@ -224,7 +236,8 @@ const books = {
     "number": 4,
     "code": "L12202",
     "title": "如何善用生成式 AI 工具",
-    "total": 111,
+    "total": 123,
+    "extension": 12,
     "official": 101,
     "sim": 8,
     "guide": 2
@@ -235,7 +248,8 @@ const books = {
     "number": 5,
     "code": "L12301",
     "title": "生成式 AI 導入評估",
-    "total": 41,
+    "total": 47,
+    "extension": 6,
     "official": 32,
     "sim": 6,
     "guide": 3
@@ -246,7 +260,8 @@ const books = {
     "number": 6,
     "code": "L12302",
     "title": "生成式 AI 導入規劃",
-    "total": 30,
+    "total": 32,
+    "extension": 2,
     "official": 21,
     "sim": 5,
     "guide": 4
@@ -258,6 +273,7 @@ const books = {
     "code": "L12303",
     "title": "生成式 AI 風險管理",
     "total": 43,
+    "extension": 0,
     "official": 33,
     "sim": 5,
     "guide": 5
@@ -318,7 +334,7 @@ const books = {
    "115-1",
    "114-4"
   ],
-  "total": 383
+  "total": 411
  },
  "L21": {
   "id": "L21",
@@ -335,6 +351,7 @@ const books = {
     "code": "L21101",
     "title": "自然語言處理技術與應用",
     "total": 32,
+    "extension": 0,
     "official": 21,
     "sim": 8,
     "guide": 3
@@ -346,6 +363,7 @@ const books = {
     "code": "L21102",
     "title": "電腦視覺技術與應用",
     "total": 22,
+    "extension": 0,
     "official": 14,
     "sim": 6,
     "guide": 2
@@ -356,7 +374,8 @@ const books = {
     "number": 3,
     "code": "L21103",
     "title": "生成式 AI 技術與應用",
-    "total": 30,
+    "total": 34,
+    "extension": 4,
     "official": 19,
     "sim": 9,
     "guide": 2
@@ -367,7 +386,8 @@ const books = {
     "number": 4,
     "code": "L21104",
     "title": "多模態人工智慧應用",
-    "total": 18,
+    "total": 22,
+    "extension": 4,
     "official": 9,
     "sim": 6,
     "guide": 3
@@ -378,7 +398,8 @@ const books = {
     "number": 5,
     "code": "L21201",
     "title": "AI 導入評估",
-    "total": 21,
+    "total": 29,
+    "extension": 8,
     "official": 11,
     "sim": 7,
     "guide": 3
@@ -389,7 +410,8 @@ const books = {
     "number": 6,
     "code": "L21202",
     "title": "AI 導入規劃",
-    "total": 9,
+    "total": 19,
+    "extension": 10,
     "official": 2,
     "sim": 4,
     "guide": 3
@@ -400,7 +422,8 @@ const books = {
     "number": 7,
     "code": "L21203",
     "title": "AI 風險管理",
-    "total": 25,
+    "total": 31,
+    "extension": 6,
     "official": 15,
     "sim": 7,
     "guide": 3
@@ -412,6 +435,7 @@ const books = {
     "code": "L21301",
     "title": "數據準備與模型選擇",
     "total": 46,
+    "extension": 0,
     "official": 33,
     "sim": 8,
     "guide": 5
@@ -422,7 +446,8 @@ const books = {
     "number": 9,
     "code": "L21302",
     "title": "AI 技術系統集成與部署",
-    "total": 41,
+    "total": 49,
+    "extension": 8,
     "official": 26,
     "sim": 9,
     "guide": 6
@@ -433,7 +458,7 @@ const books = {
    "115-1",
    "114-2"
   ],
-  "total": 244
+  "total": 284
  },
  "L22": {
   "id": "L22",
@@ -450,6 +475,7 @@ const books = {
     "code": "L22101",
     "title": "敘述性統計與資料摘要技術",
     "total": 20,
+    "extension": 0,
     "official": 7,
     "sim": 6,
     "guide": 7
@@ -460,7 +486,8 @@ const books = {
     "number": 2,
     "code": "L22102",
     "title": "機率分佈與資料分佈模型",
-    "total": 16,
+    "total": 20,
+    "extension": 4,
     "official": 10,
     "sim": 4,
     "guide": 2
@@ -471,7 +498,8 @@ const books = {
     "number": 3,
     "code": "L22103",
     "title": "假設檢定與統計推論",
-    "total": 27,
+    "total": 35,
+    "extension": 8,
     "official": 17,
     "sim": 7,
     "guide": 3
@@ -482,7 +510,8 @@ const books = {
     "number": 4,
     "code": "L22201",
     "title": "數據收集與清理",
-    "total": 18,
+    "total": 24,
+    "extension": 6,
     "official": 9,
     "sim": 6,
     "guide": 3
@@ -493,7 +522,8 @@ const books = {
     "number": 5,
     "code": "L22202",
     "title": "數據儲存與管理",
-    "total": 20,
+    "total": 25,
+    "extension": 5,
     "official": 11,
     "sim": 6,
     "guide": 3
@@ -504,7 +534,8 @@ const books = {
     "number": 6,
     "code": "L22203",
     "title": "數據處理技術與工具",
-    "total": 35,
+    "total": 46,
+    "extension": 11,
     "official": 20,
     "sim": 12,
     "guide": 3
@@ -515,7 +546,8 @@ const books = {
     "number": 7,
     "code": "L22301",
     "title": "統計學在大數據中的應用",
-    "total": 24,
+    "total": 30,
+    "extension": 6,
     "official": 14,
     "sim": 8,
     "guide": 2
@@ -527,6 +559,7 @@ const books = {
     "code": "L22302",
     "title": "常見的大數據分析方法",
     "total": 53,
+    "extension": 0,
     "official": 37,
     "sim": 11,
     "guide": 5
@@ -537,7 +570,8 @@ const books = {
     "number": 9,
     "code": "L22303",
     "title": "數據可視化工具",
-    "total": 18,
+    "total": 22,
+    "extension": 4,
     "official": 10,
     "sim": 6,
     "guide": 2
@@ -548,7 +582,8 @@ const books = {
     "number": 10,
     "code": "L22401",
     "title": "大數據與機器學習",
-    "total": 8,
+    "total": 16,
+    "extension": 8,
     "official": 2,
     "sim": 4,
     "guide": 2
@@ -559,7 +594,8 @@ const books = {
     "number": 11,
     "code": "L22402",
     "title": "大數據在鑑別式 AI 中的應用",
-    "total": 11,
+    "total": 17,
+    "extension": 6,
     "official": 4,
     "sim": 6,
     "guide": 1
@@ -570,7 +606,8 @@ const books = {
     "number": 12,
     "code": "L22403",
     "title": "大數據在生成式 AI 中的應用",
-    "total": 9,
+    "total": 17,
+    "extension": 8,
     "official": 3,
     "sim": 4,
     "guide": 2
@@ -581,7 +618,8 @@ const books = {
     "number": 13,
     "code": "L22404",
     "title": "大數據隱私保護、安全與合規",
-    "total": 17,
+    "total": 21,
+    "extension": 4,
     "official": 6,
     "sim": 6,
     "guide": 5
@@ -592,7 +630,7 @@ const books = {
    "115-1",
    "114-2"
   ],
-  "total": 276
+  "total": 346
  },
  "L23": {
   "id": "L23",
@@ -609,6 +647,7 @@ const books = {
     "code": "L23101",
     "title": "機率／統計之機器學習基礎應用",
     "total": 22,
+    "extension": 0,
     "official": 11,
     "sim": 6,
     "guide": 5
@@ -619,7 +658,8 @@ const books = {
     "number": 2,
     "code": "L23102",
     "title": "線性代數之機器學習基礎應用",
-    "total": 16,
+    "total": 28,
+    "extension": 12,
     "official": 8,
     "sim": 6,
     "guide": 2
@@ -630,7 +670,8 @@ const books = {
     "number": 3,
     "code": "L23103",
     "title": "數值優化技術與方法",
-    "total": 26,
+    "total": 34,
+    "extension": 8,
     "official": 16,
     "sim": 6,
     "guide": 4
@@ -642,6 +683,7 @@ const books = {
     "code": "L23201",
     "title": "機器學習原理與技術",
     "total": 19,
+    "extension": 0,
     "official": 9,
     "sim": 5,
     "guide": 5
@@ -652,7 +694,8 @@ const books = {
     "number": 5,
     "code": "L23202",
     "title": "常見機器學習演算法",
-    "total": 21,
+    "total": 25,
+    "extension": 4,
     "official": 12,
     "sim": 6,
     "guide": 3
@@ -663,7 +706,8 @@ const books = {
     "number": 6,
     "code": "L23203",
     "title": "深度學習原理與框架",
-    "total": 43,
+    "total": 47,
+    "extension": 4,
     "official": 32,
     "sim": 8,
     "guide": 3
@@ -674,7 +718,8 @@ const books = {
     "number": 7,
     "code": "L23301",
     "title": "數據準備與特徵工程",
-    "total": 21,
+    "total": 27,
+    "extension": 6,
     "official": 10,
     "sim": 6,
     "guide": 5
@@ -685,7 +730,8 @@ const books = {
     "number": 8,
     "code": "L23302",
     "title": "模型選擇與架構設計",
-    "total": 6,
+    "total": 16,
+    "extension": 10,
     "official": 2,
     "sim": 4,
     "guide": 0
@@ -696,7 +742,8 @@ const books = {
     "number": 9,
     "code": "L23303",
     "title": "模型訓練、評估與驗證",
-    "total": 42,
+    "total": 50,
+    "extension": 8,
     "official": 29,
     "sim": 12,
     "guide": 1
@@ -707,7 +754,8 @@ const books = {
     "number": 10,
     "code": "L23304",
     "title": "模型調整與優化",
-    "total": 21,
+    "total": 29,
+    "extension": 8,
     "official": 10,
     "sim": 9,
     "guide": 2
@@ -718,7 +766,8 @@ const books = {
     "number": 11,
     "code": "L23401",
     "title": "數據隱私、安全與合規",
-    "total": 13,
+    "total": 18,
+    "extension": 5,
     "official": 4,
     "sim": 5,
     "guide": 4
@@ -729,7 +778,8 @@ const books = {
     "number": 12,
     "code": "L23402",
     "title": "演算法偏見與公平性",
-    "total": 18,
+    "total": 23,
+    "extension": 5,
     "official": 7,
     "sim": 5,
     "guide": 6
@@ -740,6 +790,6 @@ const books = {
    "115-1",
    "114-2"
   ],
-  "total": 268
+  "total": 338
  }
 };

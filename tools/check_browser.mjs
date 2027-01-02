@@ -91,6 +91,42 @@ const until = async (what, f) => { for (let i = 0; i < 100; i++) { if (await f()
 const shot = async (p, name) => { if (shots) await p.screenshot({ path: path.join(shots, name + '.png'), fullPage: true }); };
 
 const scenarios = {
+  async '中級延伸題、名詞與模考跨裝置續答'() {
+    const d = await device({ viewport: { width: 320, height: 740 } }), p = d.page;
+    const email = 'extension@gmail.com';
+    const uid = await owner(d, email);
+    const fits = async () => assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), p.url());
+    await go(p, '#plan2'); await p.waitForSelector('#scope');
+    await p.selectOption('#round', '1');
+    if (await p.evaluate(() => todayTW() < examDay(midRounds[1]))) {
+      assert.match(await p.innerText('#workload'), /630 題/);
+      await p.selectOption('#scope','L21,L23');
+      assert.match(await p.innerText('#workload'), /622 題/);
+    }
+    await fits();
+    await go(p,'#formula'); await p.waitForSelector('.math');
+    assert.equal(await p.locator('.math').count(),18); await fits();
+    await go(p,'#terms/advanced'); await p.waitForSelector('#term-201');
+    assert.equal(await p.locator('.term').count(),36); await fits();
+    await p.click('#term-201 [data-action=term-known]');
+    await go(p,'#lab'); await p.waitForSelector('[href="#L2/L22-N80"]'); await fits();
+    await p.click('[href="#L2/L22-N80"]'); await p.click('a[href$="/quiz"]');
+    await p.waitForSelector('.quiz pre'); await fits();
+    await answer(p,false); await next(p);
+    const before = await draft(p,'L22-N80');
+    await go(p,'#lab'); await p.click('[href="#L2/L23-exam-000-1"]'); await p.click('a[href$="/quiz"]');
+    await p.waitForSelector('#timer'); await answer(p); await next(p);
+    await until('兩份新進度', async () => (await cloudList(uid,'attempts')).filter(a=>a.index===1).length===2);
+    const phone = await device(), m = phone.page;
+    await signIn(phone,email,{existing:true});
+    assert(await m.evaluate(() => Store.read('terms',[]).includes('201')));
+    await openQuiz(m,'#L2/L22-N80/quiz');
+    assert.deepEqual((await draft(m,'L22-N80')).picks,before.picks);
+    assert.equal((await draft(m,'L22-N80')).index,1);
+    assert.equal((await draft(m,'L23-exam-000-1')).index,1);
+    assert.deepEqual((await draft(m,'L23-exam-000-1')).picks,(await draft(p,'L23-exam-000-1')).picks);
+    return [d,phone];
+  },
   async '授權、首次匯入、手機續答 L12-N28'() {
     const pc = await device({ viewport: { width: 1280, height: 900 } }), p = pc.page;
     await p.evaluate(() => { localStorage.setItem('ipas:mistakes', JSON.stringify({ 'SIM-L11101-001': 2 })); localStorage.setItem('ipas:before116:L11', JSON.stringify({ done: true, badge: true })); });

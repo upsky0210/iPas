@@ -44,6 +44,7 @@ for v in manifest['volumes']:
         chapters.append({
             'id': f'{vol}-{c["id"]}', 'ch': c['id'], 'number': n, 'code': c['code'], 'title': title,
             'total': count[(vol, c['id'])],
+            'extension': src_count[vol, c['id'], 'extension'],
             'official': src_count[(vol, c['id'], 'official')],
             'sim': src_count[(vol, c['id'], 'sim')], 'guide': src_count[(vol, c['id'], 'guide')],
         })
@@ -62,7 +63,7 @@ for v in manifest['volumes']:
                   'chapters': chapters, 'exams': exams, 'total': sum(c['total'] for c in chapters)}
 
 order = {q['id']: i for i, q in enumerate(sorted(
-    bank, key=lambda q: (q['vol'], q['ch'], {'sim': 0, 'guide': 1, 'official': 2, 'new116': 3}[q['src']], q.get('exam', ''), q.get('n', 0), q['id'])))}
+    bank, key=lambda q: (q['vol'], q['ch'], {'sim': 0, 'guide': 1, 'official': 2, 'new116': 3, 'extension': 4}[q['src']], q.get('exam', ''), q.get('n', 0), q['id'])))}
 (SITE / 'data').mkdir(exist_ok=True)
 for vol in books:
     rows = sorted((q for q in bank if q['vol'] == vol), key=lambda q: order[q['id']])
@@ -78,7 +79,7 @@ for vol in books:
         if q['src'] == 'official':
             item['exam'] = q['exam']
             item['n'] = q['n']
-        if q['src'] in ('official', 'new116') and q.get('topic'):
+        if q['src'] in ('official', 'new116', 'extension') and q.get('topic'):
             item['topic'] = q['topic']
         if q.get('section'):
             item['section'] = q['section']

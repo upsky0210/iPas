@@ -46,10 +46,12 @@ for (const [key, w] of Object.entries(worlds)) {
 vm.runInContext(fs.readFileSync(path.join(site, 'data', 'glossary.js'), 'utf8'), ctx);
 const { groups, pairs } = ctx.window.ipasGlossary;
 const terms = groups.flatMap(g => g.terms), termIds = new Set(terms.map(t => t.id));
-const questions = new Set(['L11', 'L12'].flatMap(vol => ctx.window.ipasBank[vol].map(q => q.id)));
+const questions = new Set(Object.keys(books).flatMap(vol => ctx.window.ipasBank[vol].map(q => q.id)));
 assert.equal(termIds.size, terms.length, '名詞編號重複');
 for (const t of terms) {
   assert(/^\d{3}$/.test(t.id) && t.name && t.plain && t.example && [1, 2, 3].includes(t.star), `名詞 ${t.id} 內容不完整`);
+  const tier = +t.id >= 201 ? /L2[123]/ : /L1[12]/;
+  assert(t.picks.every(id => tier.test(id)), `名詞 ${t.name} 的題目級別錯誤`);
   assert(t.picks.length && t.picks.every(id => questions.has(id)), `名詞 ${t.name} 的題目不存在，請重跑 build_glossary.js`);
   assert(pairs.some(p => p[0] === t.id || p[1] === t.id), `名詞 ${t.name} 沒有比較`);
 }

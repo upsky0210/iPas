@@ -21,6 +21,19 @@ const out = groups.map(([title, terms]) => ({ title, terms: terms.map(([id, name
   const picks = core.length >= 3 ? core : hits;
   return { id, name, en, plain, example, seen: hits.length, star: hits.length >= 20 ? 3 : hits.length >= 8 ? 2 : 1, picks: picks.map(q => q.id) };
 }) }));
+const middle = ['L21','L22','L23'].flatMap(vol => {
+  (0, eval)(fs.readFileSync(path.join(data, vol + '.js'), 'utf8'));
+  return window.ipasBank[vol].map(q => ({id:q.id, text:text([q.stem,q.topic,q.options[q.answer],q.explain])}));
+});
+for (const [title, entries] of require('./middle_terms.js')) {
+  const terms = entries.map(([n,name,en,rule,plain,example,contrast],i) => {
+    const picks = middle.filter(q => rule.test(q.text)).map(q => q.id);
+    if (i%2) pairs.push([String(entries[i-1][0]),String(n),entries[i-1][6],contrast]);
+    const seen = picks.length;
+    return {id:String(n),name,en,plain,example,picks,seen,star:seen>=20?3:seen>=8?2:1};
+  });
+  out.push({title,terms,middle:true});
+}
 const all = out.flatMap(g => g.terms), ids = new Set(all.map(t => t.id));
 assert.equal(ids.size, all.length, '編號重複');
 for (const [a, b] of pairs) assert(ids.has(a) && ids.has(b) && a !== b, `比較的編號不存在：${a} ${b}`);

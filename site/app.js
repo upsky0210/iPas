@@ -36,6 +36,7 @@ const byId = id => window.ipasBank?.[volOf(id)]?.find(q => q.id === id);
 // #home · #terms[/term-001[/quiz|/results]] · #L1 · #L1/L11-ch01[/quiz|/results] · #L1/L11-final · #L1/L11-exam-115-4 · #mistakes[/quiz|/results]
 function route() {
   const [first, id = '', screen = ''] = location.hash.slice(1).split('/');
+  if (['formula','lab','plan2'].includes(first)) return {special:first,id:''};
   if (first === 'plan') return { special: 'plan', id: '' };
   if (typeof Account !== 'undefined' && (first === 'account' || first === 'history')) return { special: first, id };
   if (first === 'mistakes') return { world: null, special: 'mistakes', id: '', screen: id };
@@ -51,6 +52,8 @@ const parseLevel = id => {
   const m = id.match(/^(L\d\d)-(ch\d\d|N\d\d|final|exam-(\d{3}-\d))$/);
   if (!m || !books[m[1]]) return null;
   const book = books[m[1]];
+  const special = specialLevel(book, m[2]);
+  if (special) return { ...special, book, id };
   if (m[2] === 'final') return { kind: 'final', book, id };
   if (m[3]) return book.exams.includes(m[3]) ? { kind: 'exam', book, exam: m[3], id } : null;
   const chapter = book.chapters.find(c => c.id === id);
@@ -58,7 +61,7 @@ const parseLevel = id => {
 };
 
 const record = id => read(id + ':result', null);
-const roundSize = level => level.kind === 'term' ? Math.min(ROUND, level.term.picks.length) : level.kind === 'chapter' ? Math.min(ROUND, level.chapter.total) : level.kind === 'final' ? FINAL_ROUND : 50;
+const roundSize = level => level.kind === 'practice' ? (level.size || ROUND) : level.kind === 'term' ? Math.min(ROUND, level.term.picks.length) : level.kind === 'chapter' ? Math.min(ROUND, level.chapter.total) : level.kind === 'final' ? FINAL_ROUND : 50;
 const passMark = n => Math.ceil(n * 5 / 7);
 const mastered = level => { const r = record(level.id); return r && r.best >= passMark(r.total); };
 const chapterLevels = book => book.chapters.map(c => parseLevel(c.id));
@@ -96,7 +99,7 @@ function updateMistakeCount() {
   mistakeCount.hidden = !n;
   mistakeCount.textContent = n;
 }
-const sourceLabel = q => q.src === 'new116' ? '116 新綱自編題' : q.src === 'official' ? '公告試題' : q.src === 'guide' ? '學習指引' : '模擬題';
+const sourceLabel = q => q.src === 'extension' ? '範圍延伸・自編' + (q.type === '情境與觀念' ? '' : '・' + q.type) : q.src === 'new116' ? '116 新綱自編題' : q.src === 'official' ? '公告試題' : q.src === 'guide' ? '學習指引' : '模擬題';
 const formatTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 // ---------- screens ----------
@@ -112,7 +115,8 @@ function home() {
       </div>
       <div class="hero-art"><img src="assets/puss.svg" alt="鞋貓劍客，戴羽毛帽、披紅圍巾，一手舉木劍、一手拿著寫有 AI 的卷軸" width="420" height="500"></div>
     </section>
-    <a class="term-banner panel" href="#terms"><span aria-hidden="true">📖</span><span><strong>名詞小教室</strong><small>初級 132 個名詞：白話解釋、例子、易混淆比較，看完馬上練題</small></span><i aria-hidden="true">→</i></a>
+    <a class="term-banner panel" href="#terms"><span aria-hidden="true">📖</span><span><strong>名詞小教室</strong><small>初級 132 個、中級 36 個名詞・白話解釋、例子、易混淆比較，看完馬上練題</small></span><i aria-hidden="true">→</i></a>
+    <div class="quick-study"><a href="#lab">中級程式與模考</a><a href="#formula">公式速查</a><a href="#plan2">中級讀書計畫</a></div>
     <section class="selection" id="worlds" aria-labelledby="worlds-title">
       <div class="section-heading"><h2 id="worlds-title" tabindex="-1">選擇鑑定級別</h2>
         <p>共 ${Object.values(books).reduce((n, b) => n + b.total, 0)} 題</p></div>
@@ -155,7 +159,7 @@ function map(key) {
           </nav>
         </div>
       </section>
-      ${key === 'L1' ? '<a class="secondary planner-link" href="#plan">116 考程、考綱對照與讀書計畫 →</a> <a class="secondary planner-link" href="#terms">📖 名詞小教室 →</a>' : ''}
+      ${key === 'L1' ? '<a class="secondary planner-link" href="#plan">116 考程、考綱對照與讀書計畫 →</a> <a class="secondary planner-link" href="#terms">📖 名詞小教室 →</a>' : advancedNav()}
       <details class="guide panel">
         <summary>修練指南</summary>
         <p>每一章是一關，每次從該章題庫隨機抽 7 題（題庫不足 7 題時全部作答），一輪答對 5／7 以上即精熟。一科的所有章節都精熟就能拿到徽章；所有章節都完成後，會開放該科的「總複習」。「歷屆試卷」可以隨時挑戰，依正式考試的題數與時間計時（初級每科 75 分鐘、中級每科 90 分鐘，每科 70 分及格）。未登入時，紀錄只存在此裝置的瀏覽器。新增關卡後，已取得的徽章及已開放的總複習會保留。</p>
@@ -188,6 +192,7 @@ function zone(key, b, i) {
       }).join('')}
       ${finalOpen ? `<a class="mission-link final" href="${path(key, b.id + '-final')}"><span><strong>🏆 ${b.title}總複習</strong><small>全科 ${FINAL_ROUND} 題・待複習優先</small></span><span class="state">${record(b.id + '-final') ? (mastered(parseLevel(b.id + '-final')) ? '★ 精熟' : '✓ 完成') : '→'}</span></a>`
         : `<div class="locked"><span><strong>🏆 ${b.title}總複習</strong><small>完成全部章節後開放</small></span><span aria-hidden="true">🔒</span></div>`}
+      ${sourceMenu(key,b)}
       <details class="exams"><summary>📜 歷屆試卷（${b.exams.length} 份）</summary>
         ${b.exams.map(e => {
           const r = record(`${b.id}-exam-${e}`);
@@ -199,6 +204,8 @@ function zone(key, b, i) {
 
 const chapterTitle = c => c.new116 ? `${c.code}　${esc(c.title)}` : `第 ${c.number} 章　${esc(c.title)}`;
 function levelTitle(level) {
+  if (level.mock) return `${level.book.short} · 模擬考 ${level.mock === 12 ? 'A' : 'B'}`;
+  if (level.kind === 'practice') return level.title;
   if (level.kind === 'chapter') return chapterTitle(level.chapter);
   if (level.kind === 'term') return `名詞・${esc(level.term.name)}`;
   if (level.kind === 'final') return `${level.book.title}總複習`;
@@ -208,18 +215,20 @@ function levelTitle(level) {
 function intro(key, level) {
   const draft = read(level.id + ':draft', null);
   const r = record(level.id);
-  const n = roundSize(level);
+  const n = draft?.picks.length || roundSize(level);
   const c = level.chapter;
-  const desc = level.kind === 'chapter'
-    ? `本章題庫共 ${c.total} 題：${c.new116 ? '116 新綱自編補充題，非官方試題' : `公告試題 ${c.official} 題、學習指引 ${c.guide} 題、模擬題 ${c.sim} 題`}。每次隨機抽 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
+  const desc = level.kind === 'practice'
+    ? `本輪 ${n} 題，答對 ${passMark(n)} 題即精熟。${level.first ? '依序判讀程式，題組共用情境。' : '依題源隨機抽題。'}本練習不影響章節徽章。`
+    : level.kind === 'chapter'
+    ? `本章題庫共 ${c.total} 題：${c.new116 ? '116 新綱自編補充題，非官方試題' : `公告試題 ${c.official} 題、學習指引 ${c.guide} 題、模擬題 ${c.sim} 題、範圍延伸 ${c.extension || 0} 題`}。每次隨機抽 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
     : level.kind === 'final'
       ? `從《${level.book.title}》全部 ${level.book.total} 題中優先抽待複習題，隨機補滿 ${n} 題，答對 ${passMark(n)} 題以上即精熟。`
-      : `50 題單選、限時 ${examMinutes[key]} 分鐘、每題 2 分，單科 70 分及格。時間到自動交卷，交卷後可看成績與解析。`;
+      : `${level.mock ? '非官方模擬卷，含 ' + level.mock + ' 題程式。' : ''}50 題單選、限時 ${examMinutes[key]} 分鐘、每題 2 分，單科 70 分及格。時間到自動交卷，交卷後可看成績與解析。`;
   return `
     <article class="inner narrow" data-world="${key}">
-      ${back(path(key), worlds[key].title)}
+      ${level.first || level.mock ? back('#lab','程式判讀與模擬考') : back(path(key), worlds[key].title)}
       <section class="panel mission-panel">
-        <span class="pill">${level.book.short}・${level.kind === 'chapter' ? level.chapter.code : level.kind === 'final' ? '總複習' : '歷屆試卷'}</span>
+        <span class="pill">${level.book.short}・${level.mock ? '模擬考' : level.kind === 'practice' ? '專題練習' : level.kind === 'chapter' ? level.chapter.code : level.kind === 'final' ? '總複習' : '歷屆試卷'}</span>
         <h1>${levelTitle(level)}</h1>
         <p>${desc}</p>
         ${say(level.kind === 'exam' ? '這是正式比試！不會提示，交卷後我再陪你檢討喵。' : '卡住的時候可以叫我出劍，幫你刪掉一個錯誤選項喵！')}
@@ -235,6 +244,8 @@ function intro(key, level) {
 
 // ---------- drawing a round ----------
 function drawRound(level, bank) {
+  if (level.mock) return drawMock(level, bank);
+  if (level.kind === 'practice') return drawPractice(level, bank);
   if (level.kind === 'exam') {
     return bank.filter(q => q.src === 'official' && q.exam === level.exam).sort((a, b) => a.n - b.n).map(q => q.id);
   }
@@ -383,10 +394,10 @@ function results(key, level) {
   const review = reviewList(r);
   const score = exam ? r.score * 2 : r.score;
   const passed = exam ? score >= 70 : r.score >= passMark(r.total);
-  const term = level.term, home = term ? path(key, level.id) : path(key);
+  const term = level.term, home = term ? path(key, level.id) : level.first || level.mock ? '#lab' : path(key);
   return `
     <article class="inner narrow" data-world="${key}">
-      ${back(home, term ? '名詞小教室' : worlds[key].title)}
+      ${back(home, term ? '名詞小教室' : home === '#lab' ? '程式判讀與模擬考' : worlds[key].title)}
       <section class="panel results">
         <span class="pill">${levelTitle(level)}</span>
         <img class="result-art" src="assets/puss.svg" alt="" width="140" height="167">
@@ -394,7 +405,7 @@ function results(key, level) {
         <p class="score">${exam ? `${score} 分` : `${r.score} / ${r.total}`}</p>
         <p class="muted">${exam ? `${r.timedOut ? '時間到，已自動交卷。' : ''}答對 ${r.score} / 50 題，用時 ${formatTime(r.seconds || 0)}，最佳 ${r.best * 2} 分。${passed ? '' : '70 分及格，再練一下就到了！'}` : `本次答對 ${r.score} 題，最佳 ${r.best} 題。${passed ? '' : `答對 ${passMark(r.total)} 題以上就能精熟。`}`}答錯的題目已收進錯題本。</p>
         <div class="actions">
-          <a class="button" href="${home}">${term ? '回到這個名詞' : '回到地圖'} →</a>
+          <a class="button" href="${home}">${term ? '回到這個名詞' : home === '#lab' ? '回練習專區' : '回到地圖'} →</a>
           <a class="secondary" href="${path(key, level.id, 'quiz')}" data-action="again">再次挑戰</a>
           ${term ? knownButton(term, knownTerms().has(term.id)) : ''}
         </div>
@@ -497,7 +508,14 @@ async function render(focus = null) {
   updateMistakeCount();
   const { world, special, id, screen } = route();
   try {
-    if (special === 'plan') {
+    if (special === 'lab') {
+      main.innerHTML = labPage();
+    } else if (special === 'formula') {
+      main.innerHTML = formulaPage();
+    } else if (special === 'plan2') {
+      main.innerHTML = middlePlanPage();
+      refreshPlan();
+    } else if (special === 'plan') {
       main.innerHTML = planPage();
       refreshPlan();
     } else if (special === 'account' || special === 'history') {
@@ -514,11 +532,15 @@ async function render(focus = null) {
       main.innerHTML = screen === 'quiz' ? mistakeQuiz() : mistakesPage();
     } else if (world === 'terms') {
       await loadGlossary();
+      if (version !== renderVersion || hash !== location.hash) return;
+      setTermTrack(id);
       const level = parseLevel(id);
       if (level && screen && Store.rivals(level.id).length && screen !== 'results') {
         main.innerHTML = Account.rivalPage(level.id, path('terms', level.id));
       } else if (level && (screen === 'quiz' || screen === 'results')) {
-        const bank = (await Promise.all([...new Set(level.term.picks.map(volOf))].map(loadBook))).flat();
+        const saved = read(id + (screen === 'quiz' ? ':draft' : ':result'), null);
+        const volumes = new Set([...level.term.picks, ...(saved?.picks || [])].map(volOf));
+        const bank = (await Promise.all([...volumes].map(loadBook))).flat();
         if (version !== renderVersion || hash !== location.hash) return;
         main.innerHTML = (screen === 'quiz' ? quiz(world, level, bank) : results(world, level)) ?? termsPage();
       } else {
